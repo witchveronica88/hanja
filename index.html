@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>한자 500자 외우기</title>
+<title>한자 외우기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
    IDEA: 한자 연습 공책 — 하루 한 줄씩 채워 가는 붉은 田자 칸과 낙관 도장.
    PICTURE: 오늘 배울 글자들이 공책 한 줄처럼 田자 칸에 놓인 "오늘의 새 한자" 카드.
    COLOUR and TYPE: 흰 종이, 먹 검정, 인주 빨강, 쪽빛 / Noto Serif KR + IBM Plex Sans KR.
-   LAYOUT: 먹색 머리띠, 폰은 아래 탭(오늘·계획·연습·자료), 넓은 화면은 오늘 카드 왼쪽·복습과 진도 오른쪽. */
+   LAYOUT: 먹색 머리띠, 폰은 아래 탭(오늘·계획·연습·시험대비·자료), 넓은 화면은 오늘 카드 왼쪽·복습과 진도 오른쪽. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#141312);--ink:light-dark(#1a1815,#eeebe5);--mute:light-dark(#69635a,#a8a298);--line:light-dark(#e4dfd6,#35322e);--soft:light-dark(#f4f2ee,#201f1d);--red:light-dark(#c3341e,#f26c53);--blue:light-dark(#21457c,#4a7bc4);--guide:light-dark(#f0bcb1,#6b3329);--top:light-dark(#1a1815,#0b0a09)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -58,7 +58,7 @@ h3{font-size:18px;margin:0 0 4px}
 .seg button small{display:block;font-size:12px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 .seg button[aria-pressed=true] small{color:inherit;opacity:.75}
-.seg.sub button{min-height:42px}
+.seg.segs button{min-height:42px}
 .tgrid{display:grid;gap:16px;padding-top:20px}
 @media(min-width:900px){.tgrid{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}}
 .lesson{border:1px solid var(--line);border-radius:18px;padding:20px}
@@ -169,97 +169,81 @@ footer{border-top:1px solid var(--line);color:var(--mute);font-size:13px;padding
 @media(max-width:420px){.seal{width:70px;height:70px}.seal b{font-size:22px}.seg button{font-size:13px}.opt.h{font-size:34px}.task{flex-direction:column;align-items:stretch}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+.sec{font-size:14px;font-weight:600;color:var(--blue);margin:0 0 8px;text-align:center}
+.qa{min-height:64px}
+.inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:440px;margin:0 auto}
+.inrow input{font:inherit;font-size:20px;padding:10px 14px;min-height:56px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);text-align:center}
+.inrow input:focus{border-color:var(--blue);outline:0}
+.inrow .btn{min-height:56px}
+.qdk{display:block;margin:12px auto 0}
+.qp .word{font-size:min(24vw,108px);letter-spacing:.06em}
+.opt.hw{font:700 30px/1 "Noto Serif KR",serif}
+.wpad{position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:min(90vw,calc(var(--n) * 150px));margin:0 auto;border:2px solid var(--red);touch-action:none}
+.wpad .wc{aspect-ratio:1;display:grid;place-items:center;border-left:1px solid var(--red);background:linear-gradient(var(--guide),var(--guide)) center/100% 1px no-repeat,linear-gradient(var(--guide),var(--guide)) center/1px 100% no-repeat,var(--bg)}
+.wpad .wc:first-child{border-left:0}
+.wpad .wc span{font-size:min(30vw,110px);color:var(--red);opacity:0;transition:opacity .2s}
+.wpad.show .wc span{opacity:.32}
+.wpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--ink)}
+.egrid{display:grid;gap:16px}
+@media(min-width:900px){.egrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.box2 p{margin:8px 0}.box2 ul,.box2 ol{padding-left:20px;margin:8px 0}.box2 li{margin:4px 0}
+.etypes{border-top:1px solid var(--line);margin-top:8px}
+.et{display:grid;grid-template-columns:4.4em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 2px;border-bottom:1px solid var(--line)}
+.et .en{font-size:13px;color:var(--mute);white-space:nowrap}
+.et b{font-size:16px}.et small{display:block;color:var(--mute);font-size:13px;line-height:1.4}
+.et small.ex{color:var(--ink);font-size:15px;font-weight:700;margin-top:3px;line-height:1.3}
+.words{color:var(--blue)!important}.words .nw{display:inline-block;margin-right:6px}
+@media(max-width:699px){nav a{font-size:14px}}
 </style>
 </head>
 <body>
 <header>
   <div class="wrap top-in">
     <div>
-      <h1>한자 500자 외우기</h1>
-      <p class="sub">한국어문회 <span class="nw">6급(2027년 5월)</span> → <span class="nw">5급(11월)</span></p>
+      <h1>한자 외우기</h1>
+      <p class="sub" id="hsub"></p>
       <p class="streak" id="streak"></p>
     </div>
-    <div class="seal" id="seal" title="지금까지 배운 글자"><b id="sealN">0</b><span>/500<br>배움</span></div>
+    <div class="seal" id="seal" title="지금까지 배운 글자"><b id="sealN">0</b><span id="sealT"></span></div>
   </div>
 </header>
-<nav id="tabs" aria-label="메뉴"><a href="#today">오늘</a><a href="#plan">계획</a><a href="#practice">연습</a><a href="#ref">자료</a></nav>
+<nav id="tabs" aria-label="메뉴"><a href="#today">오늘</a><a href="#plan">계획</a><a href="#practice">연습</a><a href="#exam">시험대비</a><a href="#ref">자료</a></nav>
 <main class="wrap">
   <section class="view" id="v-today"></section>
-  <section class="view" id="v-plan"></section>
+  <section class="view" id="v-plan" hidden></section>
   <section class="view stage" id="v-lesson" hidden></section>
   <section class="view stage" id="v-review" hidden></section>
   <section class="view stage" id="v-practice" hidden></section>
+  <section class="view" id="v-exam" hidden></section>
+  <section class="view stage" id="v-drill" hidden></section>
+  <section class="view stage" id="v-mock" hidden></section>
   <section class="view" id="v-ref" hidden>
     <div class="stage" style="max-width:none;padding-top:18px"><div class="seg" id="refSeg"></div></div>
     <div id="r-list">
       <div class="tbar"><input type="search" id="lQ" placeholder="검색: 한자, 뜻, 음 (예: 학교, 교)" aria-label="검색"><label><input type="checkbox" id="lHide"> 훈음 가리기</label></div>
       <div id="lG"></div>
     </div>
-    <div id="r-yak" hidden>
-      <div class="tbar"><label><input type="checkbox" id="yHide"> 약자 가리기</label></div>
-      <div id="yG"></div>
-      <p class="meta">약체 표시(者·練·節·無)는 점·획만 살짝 다른 글자라 글꼴로는 보이지 않아요. 약자는 일본·중국 자형이 섞여 있으니 시험 전 공식 약자표로 모양을 확인하세요.</p>
-    </div>
     <div id="r-pairs" hidden>
       <div class="tbar"><label><input type="checkbox" id="pHide"> 오른쪽 가리기</label></div>
       <div id="pG"></div>
-      <p class="meta">賣價(팔 매)↔買價(살 매)처럼 소리는 같고 뜻이 반대인 짝에 주의하세요. 賣는 위에 士가 있어요.</p>
+      <p class="meta">賣價(팔 매)↔買價(살 매)처럼 소리는 같고 뜻이 반대인 짝에 주의하세요.</p>
     </div>
     <div id="r-idioms" hidden>
       <div class="tbar"><label><input type="checkbox" id="iHr"> 독음 가리기</label><label><input type="checkbox" id="iHm"> 뜻 가리기</label></div>
       <p class="meta">카드를 누르면 가린 부분과 글자별 훈음이 나와요.</p>
       <div id="iG"></div>
     </div>
-    <div id="r-info" class="prose" hidden>
-      <h2>시험 한눈에</h2>
-      <table class="stack">
-        <thead><tr><th>급수</th><th class="n">읽기</th><th class="n">쓰기</th><th class="n">문항</th><th class="n">시간</th><th class="n">합격</th></tr></thead>
-        <tbody>
-          <tr><td>6급 (2027년 5월 목표)</td><td class="n">300자</td><td class="n">150자</td><td class="n">90</td><td class="n">50분</td><td class="n">63문항</td></tr>
-          <tr><td>5급 (2027년 11월 목표)</td><td class="n">500자</td><td class="n">300자</td><td class="n">100</td><td class="n">50분</td><td class="n">70문항</td></tr>
-        </tbody>
-      </table>
-      <h2>500자, 세 덩어리</h2>
-      <ol>
-        <li><b>8급~7급 150자</b>: 6급 쓰기 범위. 읽고 쓸 줄 알아야 해요.</li>
-        <li><b>6급Ⅱ·6급 150자</b>: 6급에서는 읽기만, 5급에서는 쓰기까지.</li>
-        <li><b>5급Ⅱ·5급 200자</b>: 5급에서 읽기만. 훈음·독음·약자·상대어에 집중.</li>
-      </ol>
-      <h2>답 쓰는 법</h2>
-      <ul>
-        <li>독음·훈음·뜻풀이는 <b>한글</b>로 써요.</li>
-        <li>한자 쓰기·반의어·사자성어 완성·약자는 <b>한자</b>로 써요.</li>
-        <li>객관식은 필순 문제뿐이에요. 거의 다 주관식이라 눈으로만 보지 말고 직접 써 보세요.</li>
-        <li>훈 안의 띄어쓰기(귀밝을/귀 밝을)는 둘 다 정답으로 쳐요.</li>
-      </ul>
-      <h2>헷갈리는 다음자(多音字)</h2>
-      <p>讀 읽을 독·구절 두 · 樂 즐길 락·노래 악·좋아할 요 · 省 살필 성·덜 생 · 度 법도 도·헤아릴 탁 · 行 다닐 행·항렬 항 · 畫 그림 화·그을 획 · 北 북녘 북·달아날 배 · 金 쇠 금·성 김 · 車 수레 거·차 · 便 편할 편·똥오줌 변 · 洞 골 동·밝을 통. 樂山樂水는 "요산요수"로 읽어요.</p>
-      <h2>필순 기본 원칙</h2>
-      <ol>
-        <li>위에서 아래로: 三, 言, 王</li>
-        <li>왼쪽에서 오른쪽으로: 川, 林, 明</li>
-        <li>가로획 먼저, 세로획 나중: 十, 土 (예외: 田)</li>
-        <li>삐침(丿) 먼저, 파임(乀) 나중: 人, 父, 文</li>
-        <li>바깥쪽 먼저, 안쪽 나중: 日, 國, 回</li>
-        <li>안을 채운 뒤 아래를 마지막에 닫기: 日, 口, 國</li>
-        <li>가운데 먼저, 양쪽 나중: 小, 水, 山</li>
-        <li>꿰뚫는 획은 마지막에: 中, 車, 女</li>
-      </ol>
-      <p>자주 틀리는 글자: 害의 획순, 田, 母, 馬, 車. 헷갈리면 네이버 한자사전 획순으로 확인하세요.</p>
-      <h2>일정과 접수</h2>
-      <ul>
-        <li>2027년 정기시험 일정은 자료 작성 때(2026년 11월) 아직 공고 전이에요. 보통 2·5·8·11월에 치러요.</li>
-        <li>접수는 시험 약 한 달 전 평일 5일뿐이에요. 회원가입을 미리 하고 첫날 오전에 접수하세요.</li>
-        <li>5월 6급이 끝나면 1~2주만 쉬고, 6월부터 6급Ⅱ·6급 150자 쓰기를 시작하세요.</li>
-        <li>공식 누리집: <a href="https://www.hanja.re.kr">한국한자능력검정회 hanja.re.kr</a></li>
-      </ul>
+    <div id="r-yak" hidden>
+      <div class="tbar"><label><input type="checkbox" id="yHide"> 약자 가리기</label></div>
+      <div id="yG"></div>
+      <p class="meta">약자는 5급부터 시험에 나와요. 약체 표시(者·練·節·無)는 점·획만 살짝 다른 글자라 글꼴로는 보이지 않아요. 시험 전 공식 약자표로 모양을 확인하세요.</p>
     </div>
   </section>
 </main>
 <footer class="wrap">
-  자료: 업로드한 「한국어문회 6급·5급 배정한자 500자 총정리」. 배우는 순서는 낮은 급수부터, 같은 급수 안에서는 획수 적은 글자부터예요. 6급·5급Ⅱ·5급 275자의 훈음과 "보충" 표시 성어 뜻은 문서에 없어서 대표훈음으로 채웠어요. 시험 전에 공식 배정한자표로 한 번 확인하세요. 공부 기록은 이 기기의 이 브라우저에만 저장돼요.
+  자료: 업로드한 「한국어문회 6급·5급 배정한자 500자 총정리」, 한국어문회 6급 기출문제(제66회·제108회). 배우는 순서는 낮은 급수부터, 같은 급수 안에서는 획수 적은 글자부터예요. 문서에 없던 275자의 훈음, "보충" 표시 성어 뜻, 단어 445개와 뜻풀이는 따로 채운 거라 시험 전에 공식 배정한자표와 교재로 한 번 확인하세요. 공부 기록은 이 기기의 이 브라우저에만 저장돼요.
 </footer>
-<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="글자 자세히"></div></div>
+<div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="자세히"></div></div>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
 {
@@ -832,111 +816,619 @@ const I=[
 ["格物致知","격물치지","실제 사물의 이치를 연구해 지식을 완전하게 함 (보충)",5],
 ["見物生心","견물생심","물건을 보면 갖고 싶은 욕심이 생김 (보충)",5],
 ["敬老孝親","경로효친","어른을 공경하고 부모에게 효도함 (보충)",5]];
+const V=[
+["學校","학교","학생을 가르치는 곳"],
+["校長","교장","학교의 최고 책임자"],
+["校門","교문","학교의 문"],
+["校歌","교가","학교를 상징하는 노래"],
+["校內","교내","학교의 안"],
+["校外","교외","학교의 밖"],
+["母校","모교","자기가 졸업한 학교"],
+["休校","휴교","학교가 수업을 쉼"],
+["全校","전교","학교 전체"],
+["入學","입학","학교에 들어감"],
+["敎室","교실","수업을 하는 방"],
+["敎育","교육","지식과 기술을 가르침"],
+["入場","입장","장내로 들어감"],
+["工場","공장","물건을 만드는 곳"],
+["市場","시장","물건을 사고파는 곳"],
+["市長","시장","시를 대표하는 우두머리"],
+["市民","시민","시에 사는 사람"],
+["市內","시내","도시의 안"],
+["市立","시립","시에서 세움"],
+["國立","국립","나라에서 세움"],
+["自立","자립","남에게 기대지 않고 스스로 섬"],
+["直立","직립","꼿꼿하게 바로 섬"],
+["國家","국가","나라"],
+["國歌","국가","나라를 상징하는 노래"],
+["國民","국민","나라를 이루는 사람"],
+["國語","국어","자기 나라의 말"],
+["國旗","국기","나라를 상징하는 깃발"],
+["外國","외국","다른 나라"],
+["全國","전국","온 나라"],
+["韓國","한국","대한민국"],
+["萬物","만물","세상에 있는 모든 것"],
+["萬一","만일","만에 하나"],
+["千萬","천만","만의 천 배, 아주"],
+["百姓","백성","나라의 일반 국민"],
+["姓名","성명","성과 이름"],
+["有名","유명","이름이 널리 알려져 있음"],
+["名物","명물","그 지방의 이름난 물건"],
+["名所","명소","경치나 유적으로 이름난 곳"],
+["住所","주소","사는 곳"],
+["住民","주민","그 지역에 사는 사람"],
+["場所","장소","어떤 일이 이루어지는 곳"],
+["所有","소유","가지고 있음"],
+["安住","안주","자리 잡고 편안히 삶"],
+["安心","안심","걱정 없이 마음을 편히 가짐"],
+["安全","안전","위험하지 않음"],
+["不安","불안","마음이 편하지 않음"],
+["平安","평안","걱정 없이 평온함"],
+["便安","편안","편하고 걱정 없음"],
+["便紙","편지","소식을 적어 보내는 글"],
+["不便","불편","편하지 않음"],
+["平生","평생","세상에 살아 있는 동안"],
+["生日","생일","태어난 날"],
+["生活","생활","살아서 활동함"],
+["生命","생명","목숨"],
+["出生","출생","세상에 태어남"],
+["先生","선생","학생을 가르치는 사람"],
+["先祖","선조","먼 윗대의 조상"],
+["祖上","조상","돌아가신 윗대 어른"],
+["一生","일생","태어나서 죽을 때까지"],
+["空白","공백","아무것도 없이 비어 있음"],
+["空間","공간","아무것도 없는 빈 곳"],
+["空中","공중","하늘과 땅 사이의 빈 곳"],
+["空氣","공기","지구를 둘러싼 기체"],
+["氣色","기색","얼굴에 드러나는 마음의 상태"],
+["電話","전화","전화기로 말을 주고받음"],
+["電氣","전기","빛이나 열을 내는 에너지"],
+["電力","전력","전기의 힘"],
+["電車","전차","전기의 힘으로 달리는 차"],
+["全力","전력","가진 모든 힘"],
+["人力","인력","사람의 힘"],
+["自力","자력","자기 혼자의 힘"],
+["重力","중력","지구가 물체를 끌어당기는 힘"],
+["火力","화력","불의 힘"],
+["秋夕","추석","음력 8월 15일 명절"],
+["夕食","석식","저녁 식사"],
+["出動","출동","일정한 목적으로 나감"],
+["活動","활동","몸을 움직여 행동함"],
+["動物","동물","움직이며 사는 생물"],
+["植物","식물","뿌리를 내리고 사는 생물"],
+["植木","식목","나무를 심음"],
+["三面","삼면","세 방면"],
+["方面","방면","어떤 방향이나 분야"],
+["地方","지방","서울 이외의 지역"],
+["四方","사방","동서남북 네 방향"],
+["八方","팔방","여러 방향"],
+["命中","명중","겨냥한 곳에 바로 맞음"],
+["世上","세상","사람이 살고 있는 사회"],
+["後世","후세","다음에 오는 세상"],
+["自足","자족","스스로 넉넉하게 여김"],
+["不足","부족","모자람"],
+["手足","수족","손과 발"],
+["王室","왕실","임금의 집안"],
+["室內","실내","방이나 건물의 안"],
+["女王","여왕","여자 임금"],
+["王子","왕자","임금의 아들"],
+["午前","오전","밤 12시부터 낮 12시까지"],
+["午後","오후","낮 12시부터 밤 12시까지"],
+["正午","정오","낮 12시"],
+["每日","매일","날마다"],
+["每年","매년","해마다"],
+["來日","내일","오늘의 다음 날"],
+["來年","내년","올해의 다음 해"],
+["休日","휴일","일을 하지 않고 쉬는 날"],
+["日記","일기","날마다 겪은 일을 적은 글"],
+["記入","기입","적어 넣음"],
+["記事","기사","사실을 알리는 글"],
+["後記","후기","본문 뒤에 덧붙인 글"],
+["時間","시간","어떤 때부터 어떤 때까지의 사이"],
+["同時","동시","같은 때"],
+["人間","인간","사람"],
+["間食","간식","끼니 사이에 먹는 음식"],
+["食事","식사","끼니로 음식을 먹음"],
+["食口","식구","한집에서 함께 사는 사람"],
+["草食","초식","풀을 먹고 삶"],
+["人口","인구","일정 지역에 사는 사람의 수"],
+["入口","입구","들어가는 곳"],
+["出口","출구","나가는 곳"],
+["出入","출입","나가고 들어옴"],
+["外出","외출","볼일을 보러 밖에 나감"],
+["日出","일출","해가 떠오름"],
+["家門","가문","조상 때부터 이어 온 집안"],
+["家事","가사","집안일"],
+["家長","가장","한 집안을 이끄는 사람"],
+["外家","외가","어머니의 친정"],
+["大門","대문","집의 큰 문"],
+["正門","정문","건물 정면의 문"],
+["後門","후문","뒤쪽에 있는 문"],
+["同門","동문","같은 학교를 졸업한 사람"],
+["名門","명문","이름난 학교나 집안"],
+["農事","농사","곡식이나 채소를 기르는 일"],
+["農村","농촌","농사짓는 사람이 사는 마을"],
+["江村","강촌","강가에 있는 마을"],
+["山林","산림","산과 숲"],
+["江山","강산","강과 산, 나라의 땅"],
+["山川","산천","산과 내, 자연"],
+["草木","초목","풀과 나무"],
+["花草","화초","꽃이 피는 풀과 나무"],
+["登山","등산","산에 오름"],
+["下山","하산","산에서 내려옴"],
+["火山","화산","땅속 마그마가 터져 나와 생긴 산"],
+["天地","천지","하늘과 땅"],
+["天下","천하","하늘 아래 온 세상"],
+["地下","지하","땅의 속"],
+["土地","토지","땅"],
+["平地","평지","바닥이 평평한 땅"],
+["天然","천연","사람의 손이 가지 않은 그대로의 상태"],
+["自然","자연","저절로 이루어진 그대로의 세계"],
+["正直","정직","마음이 바르고 곧음"],
+["正答","정답","옳은 답"],
+["問答","문답","묻고 대답함"],
+["主人","주인","물건이나 집을 가진 사람"],
+["民主","민주","주권이 국민에게 있음"],
+["孝心","효심","효도하는 마음"],
+["孝道","효도","부모를 잘 섬기는 일"],
+["不孝","불효","부모를 잘 섬기지 않음"],
+["車道","차도","차가 다니는 길"],
+["人道","인도","사람이 다니는 길"],
+["下車","하차","차에서 내림"],
+["海軍","해군","바다를 지키는 군대"],
+["軍人","군인","군대에서 일하는 사람"],
+["海水","해수","바닷물"],
+["海外","해외","바다 건너 다른 나라"],
+["東海","동해","동쪽 바다"],
+["西海","서해","서쪽 바다"],
+["文字","문자","글자"],
+["漢字","한자","중국에서 만들어 쓰는 글자"],
+["文語","문어","글에서만 쓰는 말"],
+["口語","구어","입으로 하는 말"],
+["算數","산수","수의 셈을 배우는 과목"],
+["數學","수학","수와 양을 연구하는 학문"],
+["歌手","가수","노래 부르는 것이 직업인 사람"],
+["木手","목수","나무로 집이나 물건을 만드는 사람"],
+["春秋","춘추","봄과 가을, 어른의 나이"],
+["立春","입춘","봄이 시작되는 절기"],
+["立冬","입동","겨울이 시작되는 절기"],
+["洞口","동구","동네 어귀"],
+["洞長","동장","동의 행정을 맡은 사람"],
+["邑內","읍내","읍의 안"],
+["里長","이장","마을 일을 맡아보는 사람"],
+["老人","노인","나이가 많은 사람"],
+["老少","노소","늙은이와 젊은이"],
+["少年","소년","어린 사내아이"],
+["年少","연소","나이가 어림"],
+["靑年","청년","젊은 사람"],
+["年金","연금","일정 기간마다 받는 돈"],
+["百年","백년","백 해, 오랜 세월"],
+["父母","부모","아버지와 어머니"],
+["父子","부자","아버지와 아들"],
+["母女","모녀","어머니와 딸"],
+["兄弟","형제","형과 아우"],
+["男女","남녀","남자와 여자"],
+["長男","장남","맏아들"],
+["長女","장녀","맏딸"],
+["同生","동생","아우나 손아래 누이"],
+["三寸","삼촌","아버지의 형제"],
+["寸數","촌수","친척 사이의 멀고 가까운 정도"],
+["夫人","부인","남의 아내를 높여 이르는 말"],
+["男便","남편","결혼한 여자의 짝인 남자"],
+["工夫","공부","학문이나 기술을 배움"],
+["白紙","백지","아무것도 쓰지 않은 흰 종이"],
+["色紙","색지","물감을 들인 종이"],
+["五色","오색","다섯 가지 빛깔"],
+["六月","유월","일 년 중 여섯째 달"],
+["十月","시월","일 년 중 열째 달"],
+["東西","동서","동쪽과 서쪽"],
+["南北","남북","남쪽과 북쪽"],
+["左右","좌우","왼쪽과 오른쪽"],
+["上下","상하","위와 아래"],
+["內外","내외","안과 밖"],
+["前後","전후","앞과 뒤"],
+["中心","중심","한가운데"],
+["重心","중심","무게의 중심"],
+["主力","주력","중심이 되는 힘"],
+["道內","도내","도의 안"],
+["全然","전연","전혀"],
+["答紙","답지","답을 쓰는 종이"],
+["海女","해녀","바닷속에서 해산물을 따는 여자"],
+["各界","각계","사회의 여러 분야"],
+["各自","각자","각각의 사람"],
+["角度","각도","각의 크기"],
+["世界","세계","지구 위의 모든 나라"],
+["計算","계산","수를 헤아림"],
+["時計","시계","시간을 재는 기계"],
+["合計","합계","한데 합하여 계산함"],
+["集計","집계","모아서 계산함"],
+["家計","가계","한 집안의 살림살이"],
+["高級","고급","품질이 뛰어남"],
+["高速","고속","매우 빠른 속도"],
+["公園","공원","여러 사람이 쉬도록 꾸민 곳"],
+["公開","공개","여러 사람에게 널리 드러냄"],
+["公平","공평","어느 쪽으로도 치우치지 않음"],
+["共同","공동","둘 이상이 함께함"],
+["共用","공용","함께 씀"],
+["成功","성공","목적한 바를 이룸"],
+["果樹","과수","과일나무"],
+["科目","과목","공부할 분야를 나눈 것"],
+["光明","광명","밝고 환한 빛"],
+["野球","야구","공을 치고 달리는 경기"],
+["地球","지구","우리가 사는 별"],
+["電球","전구","전기로 빛을 내는 기구"],
+["今年","금년","올해"],
+["今日","금일","오늘"],
+["急行","급행","급히 감"],
+["急速","급속","몹시 빠름"],
+["長短","장단","긴 것과 짧은 것"],
+["短命","단명","목숨이 짧음"],
+["食堂","식당","식사를 하는 곳"],
+["書堂","서당","예전에 한문을 가르치던 곳"],
+["代理","대리","남을 대신하여 일을 처리함"],
+["時代","시대","역사적으로 구분한 기간"],
+["對話","대화","마주 대하여 이야기를 주고받음"],
+["反對","반대","어떤 의견에 맞서 거스름"],
+["圖書","도서","책"],
+["地圖","지도","땅의 모습을 줄여 그린 그림"],
+["讀書","독서","책을 읽음"],
+["讀者","독자","책이나 신문을 읽는 사람"],
+["童話","동화","어린이를 위해 지은 이야기"],
+["童心","동심","어린아이의 마음"],
+["等級","등급","높고 낮음의 차이를 나눈 단계"],
+["音樂","음악","소리로 나타내는 예술"],
+["樂園","낙원","걱정 없이 즐겁게 살 수 있는 곳"],
+["苦樂","고락","괴로움과 즐거움"],
+["便利","편리","편하고 쉬움"],
+["利用","이용","필요에 따라 이롭게 씀"],
+["道理","도리","사람이 마땅히 지켜야 할 바른길"],
+["明白","명백","의심할 여지 없이 뚜렷함"],
+["新聞","신문","새로운 소식을 알리는 간행물"],
+["反省","반성","자기의 언행을 돌이켜 봄"],
+["班長","반장","반을 대표하는 사람"],
+["發明","발명","아직 없던 것을 새로 만들어 냄"],
+["發表","발표","어떤 사실을 세상에 널리 알림"],
+["放學","방학","일정 기간 수업을 쉬는 일"],
+["放心","방심","마음을 놓아 버림"],
+["部分","부분","전체를 이루는 작은 범위"],
+["部下","부하","남의 아래에서 지시를 받는 사람"],
+["分別","분별","서로 다른 것을 구별하여 가름"],
+["社會","사회","사람들이 모여 사는 공동체"],
+["會社","회사","이익을 위해 만든 단체"],
+["會話","회화","만나서 이야기를 주고받음"],
+["集會","집회","여러 사람이 모임"],
+["朝會","조회","아침에 모두 모이는 일"],
+["書信","서신","편지"],
+["線路","선로","기차나 전차가 다니는 길"],
+["大雪","대설","아주 많이 내린 눈"],
+["白雪","백설","흰 눈"],
+["成長","성장","자라서 점점 커짐"],
+["消火","소화","불을 끔"],
+["消失","소실","사라져 없어짐"],
+["美術","미술","아름다움을 표현하는 예술"],
+["手術","수술","몸의 일부를 째고 고치는 일"],
+["始作","시작","처음으로 함"],
+["身體","신체","사람의 몸"],
+["自身","자신","그 사람 자신"],
+["自信","자신","스스로 믿음"],
+["神童","신동","재주가 남달리 뛰어난 아이"],
+["神話","신화","신에 대한 옛이야기"],
+["信號","신호","미리 정한 방법으로 뜻을 알림"],
+["新年","신년","새해"],
+["新綠","신록","늦봄이나 초여름 새잎의 푸른빛"],
+["強弱","강약","강함과 약함"],
+["強風","강풍","세게 부는 바람"],
+["弱者","약자","힘이 약한 사람"],
+["藥草","약초","약으로 쓰는 풀"],
+["藥水","약수","먹으면 약이 되는 샘물"],
+["農藥","농약","농작물에 쓰는 약품"],
+["事業","사업","일정한 목적을 가지고 하는 일"],
+["勇氣","용기","씩씩하고 굳센 기운"],
+["使用","사용","물건을 쓰거나 사람을 부림"],
+["運動","운동","몸을 단련하려고 움직임"],
+["幸運","행운","좋은 운수"],
+["不幸","불행","행복하지 않음"],
+["多幸","다행","뜻밖에 일이 잘되어 운이 좋음"],
+["飮食","음식","먹고 마시는 것"],
+["意外","의외","뜻밖"],
+["注意","주의","마음에 새겨 조심함"],
+["作文","작문","글을 지음"],
+["昨年","작년","지난해"],
+["昨今","작금","어제와 오늘, 요즈음"],
+["天才","천재","타고난 뛰어난 재주를 가진 사람"],
+["休戰","휴전","전쟁을 얼마 동안 멈춤"],
+["勝戰","승전","싸움에서 이김"],
+["家庭","가정","가족이 함께 생활하는 곳"],
+["校庭","교정","학교의 마당"],
+["庭園","정원","집 안의 뜰"],
+["第一","제일","여럿 가운데 첫째"],
+["題目","제목","글이나 작품의 이름"],
+["問題","문제","해답을 요구하는 물음"],
+["注入","주입","흘러 들어가도록 부어 넣음"],
+["集中","집중","한곳으로 모음"],
+["窓門","창문","빛이나 바람이 들어오도록 낸 문"],
+["同窓","동창","같은 학교에서 공부한 사이"],
+["淸明","청명","날씨가 맑고 밝음"],
+["體育","체육","몸을 튼튼하게 하는 교육"],
+["表現","표현","생각이나 느낌을 드러냄"],
+["表紙","표지","책의 겉장"],
+["風車","풍차","바람의 힘으로 돌리는 기계"],
+["現在","현재","지금"],
+["現金","현금","지금 가지고 있는 돈"],
+["形式","형식","겉으로 드러나는 모양"],
+["平和","평화","전쟁 없이 평온함"],
+["和答","화답","시나 노래로 응답함"],
+["感動","감동","깊이 느껴 마음이 움직임"],
+["所感","소감","마음에 느낀 바"],
+["開學","개학","방학을 마치고 수업을 시작함"],
+["開花","개화","꽃이 핌"],
+["上京","상경","지방에서 서울로 감"],
+["古今","고금","옛날과 지금"],
+["苦生","고생","어렵고 고된 일을 겪음"],
+["苦待","고대","몹시 기다림"],
+["交通","교통","사람이나 물건이 오고 감"],
+["區別","구별","차이에 따라 갈라놓음"],
+["區分","구분","기준에 따라 나눔"],
+["郡民","군민","군에 사는 사람"],
+["根本","근본","사물의 본바탕"],
+["近來","근래","가까운 요즈음"],
+["學級","학급","한 교실에서 공부하는 학생 집단"],
+["多數","다수","수가 많음"],
+["溫度","온도","덥고 찬 정도"],
+["速度","속도","빠르기"],
+["頭目","두목","패거리의 우두머리"],
+["先頭","선두","맨 앞"],
+["口頭","구두","입으로 직접 하는 말"],
+["例文","예문","본보기가 되는 문장"],
+["先例","선례","앞서 있었던 사례"],
+["禮服","예복","예식 때 입는 옷"],
+["道路","도로","사람이나 차가 다니는 길"],
+["通路","통로","지나다니는 길"],
+["綠色","녹색","풀의 빛깔과 같은 색"],
+["目前","목전","눈앞"],
+["美人","미인","얼굴이 아름다운 사람"],
+["白米","백미","희게 찧은 쌀"],
+["番號","번호","차례를 나타내는 숫자"],
+["每番","매번","번번이"],
+["特別","특별","보통과 구별되게 다름"],
+["特色","특색","보통의 것과 다른 점"],
+["別名","별명","본래 이름 외에 지어 부르는 이름"],
+["病席","병석","병을 앓아 누워 있는 자리"],
+["問病","문병","아픈 사람을 찾아가 위로함"],
+["衣服","의복","옷"],
+["洋服","양복","서양식 옷"],
+["本然","본연","본디 생긴 그대로"],
+["使命","사명","맡겨진 임무"],
+["死力","사력","죽을힘"],
+["生死","생사","삶과 죽음"],
+["出席","출석","어떤 자리에 나감"],
+["石油","석유","땅속에서 뽑아낸 기름"],
+["子孫","자손","자식과 손자"],
+["樹木","수목","살아 있는 나무"],
+["植樹","식수","나무를 심음"],
+["學習","학습","배워서 익힘"],
+["自習","자습","스스로 익혀 공부함"],
+["勝利","승리","겨루어서 이김"],
+["式場","식장","식을 올리는 곳"],
+["方式","방식","일정한 방법이나 형식"],
+["失手","실수","조심하지 않아 잘못함"],
+["失言","실언","실수로 잘못 말함"],
+["愛國","애국","나라를 사랑함"],
+["夜間","야간","해가 진 뒤부터 해가 뜨기 전까지"],
+["野外","야외","집 밖이나 들"],
+["野生","야생","산이나 들에서 저절로 나서 자람"],
+["太陽","태양","해"],
+["夕陽","석양","저녁때의 해"],
+["海洋","해양","넓고 큰 바다"],
+["東洋","동양","아시아의 동쪽과 남쪽 지역"],
+["西洋","서양","유럽과 아메리카 지역"],
+["言語","언어","생각이나 느낌을 전하는 말"],
+["名言","명언","이치에 맞는 훌륭한 말"],
+["英才","영재","뛰어난 재주를 가진 사람"],
+["英語","영어","영국과 미국 등에서 쓰는 말"],
+["永遠","영원","끝없이 이어짐"],
+["溫水","온수","따뜻한 물"],
+["花園","화원","꽃을 심은 동산"],
+["遠近","원근","멀고 가까움"],
+["自由","자유","남에게 얽매이지 않고 자기 뜻대로 함"],
+["理由","이유","어떤 일이 생긴 까닭"],
+["銀行","은행","돈을 맡거나 빌려주는 곳"],
+["金銀","금은","금과 은"],
+["名醫","명의","병을 잘 고쳐 이름난 의사"],
+["記者","기자","기사를 취재하고 쓰는 사람"],
+["學者","학자","학문을 연구하는 사람"],
+["文章","문장","생각을 글로 나타낸 것"],
+["在學","재학","학교에 다니고 있음"],
+["安定","안정","바뀌지 않고 일정하게 유지됨"],
+["朝夕","조석","아침과 저녁"],
+["家族","가족","부부와 자녀로 이루어진 집단"],
+["民族","민족","같은 언어와 문화를 가진 집단"],
+["晝間","주간","낮 동안"],
+["晝夜","주야","낮과 밤"],
+["母親","모친","어머니"],
+["親庭","친정","결혼한 여자의 부모님 집"],
+["太古","태고","아득한 옛날"],
+["通話","통화","전화로 말을 주고받음"],
+["合同","합동","둘 이상이 모여 함께함"],
+["行動","행동","몸을 움직여 동작을 함"],
+["方向","방향","향하거나 나아가는 쪽"],
+["向上","향상","실력 따위가 나아짐"],
+["記號","기호","어떤 뜻을 나타내는 표시"],
+["畫家","화가","그림을 그리는 사람"],
+["計畫","계획","앞으로 할 일을 미리 정함"],
+["黃金","황금","누런빛의 금"],
+["敎訓","교훈","가르치고 깨우침"],
+["訓長","훈장","글방의 선생"],
+["半月","반월","반달"],
+["代代","대대","여러 대에 걸쳐 이어 내려옴"],
+["千年","천년","천 해, 오랜 세월"]];
 const LV={80:'8급',72:'7급Ⅱ',70:'7급',62:'6급Ⅱ',60:'6급',52:'5급Ⅱ',50:'5급'},LVS=[80,72,70,62,60,52,50],IV=[1,3,7,14,30],KEY='hanja500v2';
 const byH=new Map(C.map(c=>[c[0],c])),yakOf=new Map(Y.map(y=>[y[0],y]));
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const reads=c=>c[1].split(' / ').map(s=>s.trim().split(' ').pop());
+const norm=s=>String(s).replace(/[\s.,·]/g,'');
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);
 const md=n=>{const d=new Date(n*864e5);return`${d.getUTCMonth()+1}월 ${d.getUTCDate()}일`};
 const ymd=n=>`${new Date(n*864e5).getUTCFullYear()}년 ${md(n)}`;
-let st={n:10,L:{},wrong:[],act:[],cur:0,ps:'learned',pm:'cards',qt:'h2m',ref:'list'};
+let st={n:10,L:{},wrong:[],act:[],cur:0,ps:'learned',pm:'cards',qt:'h2m',ref:'list',goal:6,exs:'all',dr:'read',mk:[]};
 try{Object.assign(st,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const wrong=new Set(st.wrong);
 const save=()=>{st.wrong=[...wrong];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const nLearned=()=>Object.keys(st.L).length;
+let ACT=[],AC=[],ASET=new Set();
+function setGoal(){ACT=st.goal===5?LVS:LVS.slice(0,5);AC=C.filter(c=>ACT.includes(c[2]));ASET=new Set(AC.map(c=>c[0]))}
+const C6=C.filter(c=>c[2]>=60),S6=new Set(C6.map(c=>c[0]));
+const nLearned=()=>AC.filter(c=>st.L[c[0]]).length;
 const scope=lv=>lv>=70?'6급·5급 모두 쓰기':lv>=60?'5급 쓰기 · 6급은 읽기만':'읽기만';
-const scopeNote=lv=>lv>=70?'6급·5급 시험에서 직접 써야 하는 글자예요.':lv>=60?'6급에선 읽기만, 5급에선 쓰기까지 나와요.':'5급 시험에서 읽기만 나와요.';
+const scopeNote=lv=>lv>=70?'6급 시험에서 읽고, 직접 써야 하는 글자예요.':lv>=60?'6급 시험에서는 읽기만 나와요(쓰기는 5급에서).':'5급 시험에서 읽기만 나와요.';
 const meta=c=>[LV[c[2]],c[3]?`${c[3]}부 ${c[4]}획`:'',scope(c[2]),c[5]?'훈음 보충':''].filter(Boolean).join(' · ');
-const idiomsOf=h=>I.filter(i=>i[0].includes(h));
+const inSet=(s,set)=>[...s].every(h=>set.has(h));
+const idiomsOf=h=>I.filter(i=>i[0].includes(h)&&inSet(i[0],ASET));
+const lvI=h=>LVS.indexOf(byH.get(h)[2]);
+const wordsOf=(h,max=9)=>V.filter(v=>v[0].includes(h)&&[...v[0]].every(x=>lvI(x)<=max)).slice(0,3);
 const setWrong=(h,w)=>{w?wrong.add(h):wrong.delete(h);save()};
 function act(){const t=today();if(!st.act.includes(t))st.act=[...st.act,t].slice(-400);save()}
 function streak(){const s=new Set(st.act);let t=today(),n=0;if(!s.has(t))t--;while(s.has(t)){n++;t--}return n}
+/* 반대·비슷한 글자 */
+const OPP='大小 上下 前後 左右 內外 出入 東西 南北 父母 兄弟 男女 老少 長短 強弱 先後 春秋 夏冬 天地 手足 心身 問答 古今 生死 死活 苦樂 多少 遠近 晝夜 朝夕 日月 水火 江山 分合 敎學 言行 祖孫 物心 和戰 新古'.split(' ');
+const SIM='家室堂 村里洞 社會集 算數計 分別班 靑綠 身體 樹木 言語話 文章書 圖畫 道路 海洋 衣服 土地 根本 學習 敎訓 正直 急速 事業 科目 運動 名號 便安 永遠 光明 共同'.split(' ');
+const partners=h=>new Set(OPP.filter(p=>p.includes(h)).map(p=>p.replace(h,'')));
+const simOf=h=>new Set(SIM.filter(g=>g.includes(h)).join('').replace(new RegExp(h,'g'),''));
 
-/* 일차 나누기: 급수별로 하루 st.n자씩, 적은 덩어리가 앞에 */
+/* 일차 */
 let LES=[];
-function build(){LES=[];for(const lv of LVS){const cs=C.filter(c=>c[2]===lv),k=Math.ceil(cs.length/st.n);let i=0;for(let j=0;j<k;j++){const z=Math.floor((cs.length-i)/(k-j));LES.push({i:LES.length,lv,cs:cs.slice(i,i+z)});i+=z}}}
+function build(){LES=[];for(const lv of ACT){const cs=C.filter(c=>c[2]===lv),k=Math.ceil(cs.length/st.n);let i=0;for(let j=0;j<k;j++){const z=Math.floor((cs.length-i)/(k-j));LES.push({i:LES.length,lv,cs:cs.slice(i,i+z)});i+=z}}}
 const isDone=l=>l.cs.every(c=>st.L[c[0]]);
 const doneOn=l=>isDone(l)?Math.max(...l.cs.map(c=>st.L[c[0]][2])):-1;
 const nextIdx=()=>LES.findIndex(l=>!isDone(l));
 const lesOf=h=>LES.find(l=>l.cs.some(c=>c[0]===h));
 function plan(){const t=today(),s=LES.some(l=>doneOn(l)===t)?t+1:t,m=new Map();let k=0;for(const l of LES)if(!isDone(l))m.set(l.i,s+k++);return m}
-const due=()=>{const t=today();return Object.entries(st.L).filter(([,r])=>r[0]<IV.length&&t>=r[1]+IV[r[0]]).sort((a,b)=>a[1][1]-b[1][1]).map(([h])=>byH.get(h)).filter(Boolean)};
+const due=()=>{const t=today();return Object.entries(st.L).filter(([h,r])=>ASET.has(h)&&r[0]<IV.length&&t>=r[1]+IV[r[0]]).sort((a,b)=>a[1][1]-b[1][1]).map(([h])=>byH.get(h)).filter(Boolean)};
 
-function drawHead(pop){$('sealN').textContent=nLearned();const s=streak();$('streak').textContent=s?`연속 ${s}일째 공부 중`:'오늘 첫 공부를 시작해 볼까요';
+function drawHead(pop){
+  $('hsub').innerHTML=st.goal===5?'한국어문회 <span class="nw">6급(2027년 5월)</span> → <span class="nw">5급(11월)</span>':'한국어문회 <span class="nw">6급 시험 준비</span> · <span class="nw">2027년 5월</span>';
+  $('sealN').textContent=nLearned();$('sealT').innerHTML=`/${AC.length}<br>배움`;
+  const s=streak();$('streak').textContent=s?`연속 ${s}일째 공부 중`:'오늘 첫 공부를 시작해 볼까요';
   if(pop){const e=$('seal');e.classList.remove('pop');void e.offsetWidth;e.classList.add('pop')}}
 
 /* 문제 만들기 */
 const pick=(arr,n,ok)=>{const out=[];for(const x of shuf(arr.slice())){if(out.length>=n)break;if(ok(x,out))out.push(x)}return out};
+const fbC=c=>`${c[0]} ${c[1]}`;
 function mkQ(c,m,src){
-  if(src.length<8)src=C;
+  if(src.length<8)src=AC;
   if(m==='h2r'){const rs=reads(c),seen=new Set(rs);const d=pick(src,3,x=>{const v=reads(x)[0];if(seen.has(v))return false;seen.add(v);return true}).map(x=>reads(x)[0]);
-    return{c,p:`<span class="han">${esc(c[0])}</span>`,o:shuf([{t:rs[0],ok:1},...d.map(t=>({t}))]),h:0}}
+    return{k:'mc',c,fb:fbC(c),p:`<span class="han">${esc(c[0])}</span>`,o:shuf([{t:rs[0],ok:1},...d.map(t=>({t}))])}}
   const d=pick(src,3,(x,out)=>x[0]!==c[0]&&x[1]!==c[1]&&!out.some(y=>y[1]===x[1]));
-  if(m==='m2h')return{c,p:`<span class="txt">${esc(c[1])}</span>`,o:shuf([{t:c[0],ok:1},...d.map(x=>({t:x[0]}))]),h:1};
-  return{c,p:`<span class="han">${esc(c[0])}</span>`,o:shuf([{t:c[1],ok:1},...d.map(x=>({t:x[1]}))]),h:0};
+  if(m==='m2h')return{k:'mc',c,fb:fbC(c),h:1,p:`<span class="txt">${esc(c[1])}</span>`,o:shuf([{t:c[0],ok:1},...d.map(x=>({t:x[0]}))])};
+  return{k:'mc',c,fb:fbC(c),p:`<span class="han">${esc(c[0])}</span>`,o:shuf([{t:c[1],ok:1},...d.map(x=>({t:x[1]}))])};
 }
 function mkIdQ(i,src){
   const pos=Math.random()*4|0,ch=i[0][pos],c=byH.get(ch),d=pick(src,3,x=>!i[0].includes(x[0]));
   const blank=[...i[0]].map((x,k)=>k===pos?'<em>□</em>':esc(x)).join('');
-  return{c,i,p:`<span class="han idq">${blank}</span><span class="mean">${esc(i[2])}</span>`,o:shuf([{t:ch,ok:1},...d.map(x=>({t:x[0]}))]),h:1};
+  return{k:'mc',c,i,h:1,fb:`${i[0]} ${i[1]}`,p:`<span class="han idq">${blank}</span><span class="mean">${esc(i[2])}</span>`,o:shuf([{t:ch,ok:1},...d.map(x=>({t:x[0]}))])};
 }
-const badList=b=>b.length?`<div class="pairs" style="justify-content:center">${b.map(q=>`<button class="pair" data-sheet="${esc(q.c[0])}">${esc(q.i?q.i[0]:q.c[0])} <small>${esc(q.i?q.i[1]:q.c[1])}</small></button>`).join('')}</div>`:'';
+function hunAcc(c){const out=[];let prev=[];for(const part of c[1].split(' / ')){const t=part.trim().split(' '),r=t.pop(),ms=t.length?t.join('').split('/'):prev;prev=ms;
+  for(const m of ms)out.push(m.replace(/\(.*?\)/g,'')+r,m.replace(/[()]/g,'')+r)}return[...new Set(out)]}
+/* 시험 유형별 문제 */
+const G={
+  read:(n,cs,ws)=>shuf(ws.slice()).slice(0,n).map(w=>({k:'in',w,ans:[w[1]],ph:'읽는 소리 (예: 학교)',fb:`${w[0]} ${w[1]}`,p:`<span class="han word">${esc(w[0])}</span>`})),
+  hun:(n,cs)=>shuf(cs.slice()).slice(0,n).map(c=>({k:'in',c,ans:hunAcc(c),ph:'뜻과 소리 (예: 학교 교)',fb:fbC(c),p:`<span class="han">${esc(c[0])}</span>`})),
+  opp:(n,cs)=>{const set=new Set(cs.map(c=>c[0])),ps=shuf(OPP.filter(p=>inSet(p,set)));return ps.slice(0,n).map(p=>{const[a,b]=Math.random()<.5?[p[0],p[1]]:[p[1],p[0]],pa=partners(a),c=byH.get(a);
+    const d=pick(cs,3,x=>x[0]!==a&&!pa.has(x[0]));return{k:'mc',c,h:1,fb:`${a} ↔ ${b} (${byH.get(b)[1]})`,p:`<span class="han">${esc(a)}</span><span class="mean">뜻이 반대(또는 상대)되는 글자는?</span>`,o:shuf([{t:b,ok:1},...d.map(x=>({t:x[0]}))])}})},
+  sim:(n,cs)=>{const set=new Set(cs.map(c=>c[0])),gs=[];for(const g of SIM){const m=[...g].filter(h=>set.has(h));for(const a of m)for(const b of m)if(a!==b)gs.push([a,b])}
+    return shuf(gs).filter((x,k,arr)=>arr.findIndex(y=>y[0]===x[0])===k).slice(0,n).map(([a,b])=>{const sa=simOf(a),d=pick(cs,3,x=>x[0]!==a&&!sa.has(x[0]));
+      return{k:'mc',c:byH.get(a),h:1,fb:`${a} ≈ ${b} (${byH.get(b)[1]})`,p:`<span class="han">${esc(a)}</span><span class="mean">뜻이 같거나 비슷한 글자는?</span>`,o:shuf([{t:b,ok:1},...d.map(x=>({t:x[0]}))])}})},
+  same:(n,cs)=>{const hs=shuf(cs.filter(c=>cs.some(x=>x!==c&&reads(x).some(r=>reads(c).includes(r)))));return hs.slice(0,n).map(c=>{const rc=reads(c),ys=cs.filter(x=>x!==c&&reads(x).some(r=>rc.includes(r))),y=ys[Math.random()*ys.length|0];
+    const d=pick(cs,3,x=>x!==c&&!reads(x).some(r=>rc.includes(r)));return{k:'mc',c,h:1,fb:`${fbC(c)} · ${fbC(y)}`,p:`<span class="han">${esc(c[0])}</span><span class="mean">소리는 같고 뜻이 다른 글자는?</span>`,o:shuf([{t:y[0],ok:1},...d.map(x=>({t:x[0]}))])}})},
+  idi:(n,cs)=>{const set=new Set(cs.map(c=>c[0]));let ids=I.filter(i=>inSet(i[0],set));if(ids.length<n)ids=I.filter(i=>inSet(i[0],S6));return shuf(ids.slice()).slice(0,n).map(i=>mkIdQ(i,cs.length>=8?cs:C6))},
+  mean:(n,cs,ws)=>shuf(ws.slice()).slice(0,n).map(w=>{const d=pick(ws,3,(x,out)=>x[0]!==w[0]&&x[2]!==w[2]&&!out.some(y=>y[2]===x[2]));
+    return{k:'mc',w,hw:1,fb:`${w[0]} ${w[1]}: ${w[2]}`,p:`<span class="txt" style="font-size:24px">${esc(w[2])}</span><span class="mean">뜻에 맞는 한자어는?</span>`,o:shuf([{t:w[0],ok:1},...d.map(x=>({t:x[0]}))])}}),
+  write:(n,cs,ws)=>shuf(ws.filter(w=>inSet(w[0],new Set(C.filter(c=>c[2]>=70).map(c=>c[0])))).slice()).slice(0,n).map(w=>({k:'self',w,fb:`${w[1]} → ${w[0]}`,p:`<span class="txt">${esc(w[1])}</span><span class="mean">${esc(w[2])}</span>`}))
+};
+const ETYPES=[['read','1~33','독음','33','단어를 읽고 한글로 쓰기','校門 → 교문'],['hun','34~55','훈음','22','글자의 뜻과 소리를 한글로 쓰기','校 → 학교 교'],
+  ['opp','56~58','반대 글자','3','뜻이 반대인 글자 고르기','內 ↔ 外'],['sim','59~60','비슷한 글자','2','뜻이 비슷한 글자 고르기','樹 ≈ 木'],
+  ['same','61~62','소리 같은 글자','2','소리는 같고 뜻이 다른 글자 고르기','長(긴 장) → 場(마당 장)'],['idi','63~65','사자성어 빈칸','3','빈칸에 들어갈 글자 고르기','百(　)百中 → 發'],
+  ['mean','66~67','뜻에 맞는 단어','2','뜻을 보고 단어 고르기','산에 오름 → 登山'],['write','68~87','한자 쓰기','20','한글 단어를 한자로 쓰기 (8급~7급 150자만)','학교 → 學校'],
+  ['','88~90','필순','3','진하게 표시한 획이 몇 번째인지 고르기','이 페이지엔 없어요. 기출로 연습']];
+const SECS=[['read',33,'[1~33] 다음 漢字語의 讀音(읽는 소리)을 쓰세요.'],['hun',22,'[34~55] 다음 漢字의 訓(뜻)과 音(소리)을 쓰세요.'],['opp',3,'[56~58] 뜻이 반대(또는 상대)되는 漢字를 고르세요.'],
+  ['sim',2,'[59~60] 뜻이 같거나 비슷한 漢字를 고르세요.'],['same',2,'[61~62] 소리(音)는 같으나 뜻(訓)이 다른 漢字를 고르세요.'],['idi',3,'[63~65] 사자성어의 (  ) 안에 알맞은 漢字를 고르세요.'],
+  ['mean',2,'[66~67] 다음 뜻에 맞는 漢字語를 고르세요.'],['write',20,'[68~87] 다음 한자어를 漢字로 써 보세요.']];
+function exPool(){let cs=C6,note='';if(st.exs==='learned'){const l=C6.filter(c=>st.L[c[0]]);if(l.length>=20)cs=l;else note='배운 글자가 아직 20자가 안 돼서 6급 300자 전체로 내요.'}
+  const set=new Set(cs.map(c=>c[0]));return{cs,ws:V.filter(w=>inSet(w[0],set)),note}}
+const badList=b=>b.length?`<div class="pairs" style="justify-content:center">${b.map(q=>q.w?`<button class="pair" data-word="${esc(q.w[0])}">${esc(q.w[0])} <small>${esc(q.w[1])}</small></button>`:`<button class="pair" data-sheet="${esc(q.c[0])}">${esc(q.i?q.i[0]:q.c[0])} <small>${esc(q.i?q.i[1]:q.c[1])}</small></button>`).join('')}</div>`:'';
 
-/* 엔진: 카드 · 퀴즈 · 쓰기 */
-let KEYH=null,roPad=null;
+/* 엔진 */
+let KEYH=null,roPad=null,tick=0;
+function padOn(cv){const cx=cv.getContext('2d');let drawing=false;
+  const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;
+    cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=Math.max(5,Math.min(r.width,r.height)/30);cx.strokeStyle=getComputedStyle(cv).color};
+  roPad&&roPad.disconnect();roPad=new ResizeObserver(fit);roPad.observe(cv);
+  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()};
+  cv.onpointermove=e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()};
+  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
+  return()=>cx.clearRect(0,0,cv.width,cv.height)}
 function runCards(box,list,o){
   let q=list.slice(),yes=0,no=[];const total=list.length;
   box.innerHTML=`<div class="bar"><span class="cp"></span>${o.shuffle?'<button class="btn sm cs">다시 섞기</button>':''}</div>
-    <button class="card" aria-label="카드 뒤집기"><div class="cell"><span class="han ch"></span></div><div class="back2 hid"><div class="hun"></div><div class="meta cm"></div><div class="idi"></div><div class="hint">눌러서 뜻 보기</div></div></button>
+    <button class="card" aria-label="카드 뒤집기"><div class="cell"><span class="han ch"></span></div><div class="back2 hid"><div class="hun"></div><div class="meta cm"></div><div class="words cw"></div><div class="hint">눌러서 뜻 보기</div></div></button>
     <div class="row"><button class="btn no">몰라요</button><button class="btn yes">알아요</button></div>`;
   const g=s=>box.querySelector(s),kh=e=>{if(e.key===' '){e.preventDefault();flip()}else if(e.key==='ArrowLeft')markC(false);else if(e.key==='ArrowRight')markC(true)};
   function draw(){if(!q.length){if(KEYH===kh)KEYH=null;o.onEnd({yes,no,total});return}
     const c=q[0];g('.cp').textContent=o.repeat?`남은 카드 ${q.length}장 · "알아요"를 누르면 빠져요`:`${total-q.length+1} / ${total}`;
     g('.ch').textContent=c[0];g('.hun').textContent=c[1];g('.cm').textContent=meta(c);
-    g('.idi').textContent=idiomsOf(c[0]).slice(0,2).map(i=>`${i[0]} ${i[1]}`).join(' · ');g('.back2').classList.add('hid')}
+    g('.cw').textContent=wordsOf(c[0],o.max??9).map(w=>`${w[0]} ${w[1]}`).join(' · ');g('.back2').classList.add('hid')}
   function markC(k){const c=q.shift();if(!c)return;o.onMark&&o.onMark(c,k);if(k)yes++;else{no.push(c);if(o.repeat)q.push(c)}draw()}
   const flip=()=>g('.back2').classList.toggle('hid');
   g('.card').onclick=flip;g('.btn.yes').onclick=()=>markC(true);g('.btn.no').onclick=()=>markC(false);
   if(o.shuffle)g('.cs').onclick=()=>{q=shuf(list.slice());yes=0;no=[];draw()};
   KEYH=kh;draw();
 }
-function runQuiz(box,qs,o){
-  let i=0,sc=0,bad=[],done=false,t=0;
-  box.innerHTML=`<div class="bar"><span class="qpos"></span><span class="qsc"></span></div><div class="qp"></div><div class="opts"></div><div class="fb"></div><div class="row qn" hidden><span></span><button class="btn yes">다음</button></div>`;
-  const g=s=>box.querySelector(s),kh=e=>{if(/^[1-4]$/.test(e.key))ans(+e.key-1);else if(e.key==='Enter'&&done){e.preventDefault();next()}};
-  function draw(){done=false;if(i>=qs.length){if(KEYH===kh)KEYH=null;o.onEnd({sc,bad,total:qs.length});return}
-    const q=qs[i];g('.qpos').textContent=`${i+1} / ${qs.length}`;g('.qsc').textContent=`맞음 ${sc}`;g('.qp').innerHTML=q.p;
-    g('.opts').innerHTML=q.o.map((x,k)=>`<button class="opt${q.h?' h':''}" data-k="${k}">${esc(x.t)}</button>`).join('');
-    g('.fb').textContent='';g('.fb').className='fb';g('.qn').hidden=true}
-  function ans(k){if(done||!qs[i])return;done=true;const q=qs[i],ok=!!q.o[k].ok,bs=g('.opts').children;
-    q.o.forEach((x,j)=>{if(x.ok)bs[j].classList.add('ok');else if(j===k)bs[j].classList.add('bad')});
-    const full=q.i?`${q.i[0]} ${q.i[1]} · ${q.c[0]} ${q.c[1]}`:`${q.c[0]} ${q.c[1]}`;
-    o.onAns&&o.onAns(q.c,ok);
-    if(ok){sc++;g('.fb').textContent='맞았어요 · '+full;t=setTimeout(next,900)}
-    else{bad.push(q);g('.fb').textContent='정답: '+full;g('.fb').className='fb bad';g('.qn').hidden=false;g('.qn .btn').focus()}
-    g('.qsc').textContent=`맞음 ${sc}`}
+function runItems(box,qs,o={}){
+  let i=0,sc=0,bad=[],done=false,t=0,clr=null;const end=Date.now()+(o.secs||0)*1000;
+  box.innerHTML=`<div class="bar"><span class="qpos"></span><span class="qsc"></span></div><p class="sec" hidden></p><div class="qp"></div><div class="qa"></div><div class="fb"></div>
+    <div class="row qn" hidden><button class="btn qok" hidden>내 답도 맞아요</button><button class="btn yes qnx" style="grid-column:2">다음</button></div>${o.stop?'<button class="btn sm qstop" style="display:block;margin:18px auto 0">그만 풀고 채점하기</button>':''}`;
+  const g=s=>box.querySelector(s);
+  const kh=e=>{const q=qs[i];if(!q)return;if(q.k==='mc'&&!done&&/^[1-4]$/.test(e.key))ans(+e.key-1);else if(e.key==='Enter'&&done){e.preventDefault();next()}};
+  const score=()=>{g('.qsc').textContent=o.secs?(()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));return s?`남은 시간 ${s/60|0}:${String(s%60).padStart(2,'0')}`:'시간 끝! (계속 풀어도 돼요)'})():`맞음 ${sc}`};
+  if(o.secs){clearInterval(tick);tick=setInterval(()=>{if(!box.isConnected){clearInterval(tick);return}score()},1000)}
+  function draw(){done=false;if(i>=qs.length)return finish();
+    const q=qs[i];g('.qpos').textContent=`${i+1} / ${qs.length}`;score();
+    if(q.sec){g('.sec').hidden=false;g('.sec').textContent=q.sec}
+    g('.qp').innerHTML=q.p;g('.fb').textContent='';g('.fb').className='fb';g('.qn').hidden=true;g('.qok').hidden=true;
+    if(q.k==='in'){g('.qa').innerHTML=`<form class="inrow"><input class="qin" lang="ko" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="${esc(q.ph||'')}" aria-label="답"><button class="btn yes" type="submit">확인</button></form><button class="btn sm qdk" type="button">모르겠어요</button>`;
+      const inp=g('.qin');g('.inrow').onsubmit=e=>{e.preventDefault();if(norm(inp.value))ans(norm(inp.value))};g('.qdk').onclick=()=>ans(null);inp.focus({preventScroll:true})}
+    else if(q.k==='self'){const w=q.w[0];g('.qa').innerHTML=`<p class="lead" style="text-align:center">종이나 아래 칸에 한자로 써 본 뒤 정답을 보세요.</p><div class="wpad" style="--n:${w.length}">${[...w].map(x=>`<div class="wc"><span class="han">${esc(x)}</span></div>`).join('')}<canvas></canvas></div>
+      <div class="row"><button class="btn wcl">지우기</button><button class="btn yes wsh">정답 보기</button></div><div class="row sg" hidden><button class="btn no">틀렸어요</button><button class="btn yes">맞게 썼어요</button></div>`;
+      const clear=padOn(g('.wpad canvas'));g('.wcl').onclick=clear;g('.wsh').onclick=()=>{g('.wpad').classList.add('show');g('.sg').hidden=false;g('.wsh').disabled=true};
+      g('.sg .no').onclick=()=>ans(false);g('.sg .yes').onclick=()=>ans(true)}
+    else g('.qa').innerHTML=`<div class="opts">${q.o.map((x,k)=>`<button class="opt${q.h?' h':q.hw?' hw':''}" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>`;
+  }
+  function ans(v){if(done||!qs[i])return;done=true;const q=qs[i];let ok;
+    if(q.k==='mc'){ok=!!q.o[v].ok;const bs=g('.opts').children;q.o.forEach((x,j)=>{if(x.ok)bs[j].classList.add('ok');else if(j===v)bs[j].classList.add('bad')})}
+    else if(q.k==='in'){ok=v!=null&&q.ans.includes(v);g('.qin').disabled=true;g('.inrow button').disabled=true;g('.qdk').hidden=true}
+    else ok=v;
+    q.ok=ok;if(ok)sc++;else bad.push(q);o.onAns&&o.onAns(q,ok);
+    if(ok){g('.fb').textContent=(o.quiet?'':'맞았어요 · ')+q.fb;if(q.k==='self')return next();t=setTimeout(next,o.quiet?500:900)}
+    else{g('.fb').textContent=(v==null?'정답: ':'정답: ')+q.fb;g('.fb').className='fb bad';if(q.k==='self')return next();g('.qn').hidden=false;if(q.k==='in'&&v!=null)g('.qok').hidden=false;g('.qnx').focus({preventScroll:true})}
+    score()}
   function next(){clearTimeout(t);if(!box.isConnected)return;i++;draw()}
-  g('.opts').onclick=e=>{const b=e.target.closest('[data-k]');if(b)ans(+b.dataset.k)};
-  g('.qn .btn').onclick=next;KEYH=kh;draw();
+  function finish(){if(KEYH===kh)KEYH=null;clearInterval(tick);o.onEnd({sc,bad,total:Math.min(i,qs.length),qs:qs.slice(0,i)})}
+  g('.qa').onclick=e=>{const b=e.target.closest('[data-k]');if(b)ans(+b.dataset.k)};
+  g('.qnx').onclick=next;
+  g('.qok').onclick=()=>{const q=qs[i];q.ok=true;sc++;bad.pop();o.onAns&&o.onAns(q,true);g('.qok').hidden=true;g('.fb').textContent='맞음으로 바꿨어요 · '+q.fb;g('.fb').className='fb';score()};
+  if(o.stop)g('.qstop').onclick=()=>{clearTimeout(t);if(done)i++;finish()};
+  KEYH=kh;draw();
 }
 function runWrite(box,list,o){
-  let q=list.slice(),i=0,drawing=false;
+  let q=list.slice(),i=0;
   box.innerHTML=`<p class="lead" style="text-align:center">훈음을 보고 칸에 손가락(마우스)으로 써 본 뒤 정답과 비교하세요.</p>
     <div class="bar"><span class="wp"></span><span class="wl"></span></div><div class="wq"></div>
     <div class="cell pad"><span class="han ghost"></span><canvas></canvas></div>
     <div class="row"><button class="btn wc">지우기</button><button class="btn ws">정답 보기</button></div>
     <div class="row wg" hidden><button class="btn no">틀렸어요</button><button class="btn yes">맞게 썼어요</button></div>`;
-  const g=s=>box.querySelector(s),cv=g('canvas'),cx=cv.getContext('2d');
-  const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;
-    cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=Math.max(5,r.width/30);cx.strokeStyle=getComputedStyle(cv).color};
-  roPad&&roPad.disconnect();roPad=new ResizeObserver(fit);roPad.observe(cv);
-  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
-  cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()};
-  cv.onpointermove=e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()};
-  cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
-  const clear=()=>cx.clearRect(0,0,cv.width,cv.height);
+  const g=s=>box.querySelector(s),clear=padOn(g('canvas'));
   function draw(){if(i>=q.length){if(o.loop){q=shuf(q);i=0}else{roPad.disconnect();o.onEnd();return}}
     const c=q[i];g('.wp').textContent=`${i+1} / ${q.length}`;g('.wl').textContent=LV[c[2]];g('.wq').textContent=c[1];
     g('.ghost').textContent=c[0];g('.pad').classList.remove('show');g('.wg').hidden=true;clear()}
@@ -950,7 +1442,7 @@ function runWrite(box,list,o){
 function drawToday(){
   const ni=nextIdx(),t=today(),du=due(),todays=LES.filter(l=>doneOn(l)===t),pm=plan();
   let main;
-  if(ni<0)main=`<div class="lesson"><p class="k">축하해요</p><h2>500자를 모두 배웠어요</h2><p>이제 복습과 연습 탭에서 쓰기와 사자성어를 다져요.</p><a class="btn yes big" href="#practice">연습하러 가기</a></div>`;
+  if(ni<0)main=`<div class="lesson"><p class="k">축하해요</p><h2>${AC.length}자를 모두 배웠어요</h2><p>${st.goal===6?'이제 시험대비 탭에서 단어 문제와 모의고사로 실력을 다져요.':'이제 연습 탭에서 쓰기와 사자성어를 다져요.'}</p><a class="btn yes big" href="#${st.goal===6?'exam':'practice'}">${st.goal===6?'시험대비 하러 가기':'연습하러 가기'}</a></div>`;
   else{const l=LES[ni],dn=todays.length;
     main=`<div class="lesson"><p class="k">${dn?`오늘 ${todays.map(x=>x.i+1+'일차').join('·')} 끝! 내일 배울 글자`:'오늘의 새 한자'}</p>
       <h2>${ni+1}일차 <small>${LV[l.lv]} · ${l.cs.length}자</small></h2>
@@ -959,23 +1451,29 @@ function drawToday(){
       <button class="btn ${dn?'':'yes '}big" data-les="${ni}">${dn?'미리 하기':'시작하기'}</button></div>`}
   const rv=du.length?`<div class="task"><div><p class="k">먼저 복습</p><h3>복습할 글자 ${du.length}자</h3><p class="meta">잊어버리기 전에 다시 볼 차례예요.</p></div><button class="btn yes" data-go="review">복습하기</button></div>`
     :`<div class="task"><div><p class="k">복습</p><h3>${nLearned()?'오늘 복습은 끝':'복습은 내일부터'}</h3><p class="meta">배운 글자는 1·3·7·14·30일 뒤에 다시 나와요.</p></div></div>`;
-  const bars=`<div class="box2"><h3>진도 <small>${nLearned()}/500자</small></h3><div class="bars">${LVS.map(lv=>{const cs=C.filter(c=>c[2]===lv),n=cs.filter(c=>st.L[c[0]]).length;
+  const bars=`<div class="box2"><h3>진도 <small>${nLearned()}/${AC.length}자</small></h3><div class="bars">${ACT.map(lv=>{const cs=C.filter(c=>c[2]===lv),n=cs.filter(c=>st.L[c[0]]).length;
     return`<div class="brow"><span>${LV[lv]}</span><div class="track"><i style="width:${n/cs.length*100}%"></i></div><span class="n">${n}/${cs.length}</span></div>`}).join('')}</div></div>`;
   const ms=(l,lab)=>isDone(l)?`<li><b>${lab}</b>: 다 배웠어요!</li>`:`<li><b>${lab}</b>: ${ymd(pm.get(l.i))}</li>`;
-  const goal=`<div class="box2"><h3>이대로 매일 하면</h3><ul class="ms">${ms(LES.filter(l=>l.lv===60).pop(),'6급 범위 300자')}${ms(LES[LES.length-1],'5급 범위 500자')}</ul><p class="meta">하루 ${st.n}자 기준이에요. <a href="#plan">계획에서 바꾸기</a></p></div>`;
-  $('v-today').innerHTML=`<div class="tgrid"><div style="display:grid;gap:16px">${du.length?rv:''}${main}</div><div style="display:grid;gap:16px">${du.length?'':rv}${bars}${goal}</div></div>`;
+  const goal=`<div class="box2"><h3>이대로 매일 하면</h3><ul class="ms">${ms(LES.filter(l=>l.lv===60).pop(),'6급 300자 다 배우는 날')}${st.goal===5?ms(LES[LES.length-1],'5급 500자 다 배우는 날'):''}</ul>
+    <p class="meta">하루 ${st.n}자 기준이에요. <a href="#plan">계획에서 바꾸기</a>${st.goal===6?'<br>다 배운 뒤에는 시험대비 탭에서 기출 유형과 모의고사로 다져요.':''}</p></div>`;
+  const ex=st.goal===6?`<a class="task" href="#exam" style="text-decoration:none;color:inherit"><div><p class="k">시험대비</p><h3>6급 문제는 이렇게 나와요</h3><p class="meta">90문항 유형 9가지, 유형별 연습, 실전 모의고사</p></div><span class="btn">보기</span></a>`:'';
+  $('v-today').innerHTML=`<div class="tgrid"><div style="display:grid;gap:16px">${du.length?rv:''}${main}</div><div style="display:grid;gap:16px">${du.length?'':rv}${ex}${bars}${goal}</div></div>`;
 }
 
 /* 계획 */
 function drawPlan(){
   const pm=plan(),ni=nextIdx(),dt=LES.some(l=>doneOn(l)===today());
-  let h=`<div class="stage" style="max-width:none"><h2 style="margin-top:4px">하루에 새로 배울 글자</h2><div class="seg" id="nSeg" style="max-width:420px">${[5,10,15,20].map(n=>`<button data-n="${n}" aria-pressed="${st.n===n}">${n}자</button>`).join('')}</div>
+  let h=`<div class="stage" style="max-width:none">${st.goal===5?`<div class="task" style="margin-top:4px"><div><p class="k">5급 한자도 보는 중</p><p class="meta">6급 시험 전이라면 6급만 보기로 돌아갈 수 있어요. 기록은 그대로예요.</p></div><button class="btn" id="goal6">6급만 보기</button></div>`:''}
+    <h2 style="margin-top:16px">하루에 새로 배울 글자</h2><div class="seg" id="nSeg" style="max-width:420px">${[5,10,15,20].map(n=>`<button data-n="${n}" aria-pressed="${st.n===n}">${n}자</button>`).join('')}</div>
     <p class="meta">모두 ${LES.length}일차 · 남은 ${pm.size}일차. 낮은 급수부터, 같은 급수 안에서는 획수 적은 글자부터 배워요. 글자 수를 바꿔도 배운 기록은 그대로예요.</p></div>`;
-  for(const lv of LVS){const ls=LES.filter(l=>l.lv===lv);
+  for(const lv of ACT){const ls=LES.filter(l=>l.lv===lv);
     h+=`<h2>${LV[lv]} <small>${ls[0].i+1}~${ls[ls.length-1].i+1}일차 · ${scope(lv)}</small></h2><div class="days">${ls.map(l=>{const d=isDone(l),nx=l.i===ni;
       return`<button class="day${d?' done':''}${nx?' next':''}" data-les="${l.i}"><span class="dn">${l.i+1}일차</span><span class="dh han">${l.cs.map(c=>esc(c[0])).join('')}</span><span class="ds">${d?'완료':nx?(dt?'내일':'오늘'):md(pm.get(l.i))}</span></button>`}).join('')}</div>`}
+  if(st.goal===6)h+=`<div class="task" style="margin-top:28px"><div><p class="k">5급은 나중에</p><h3>5급 한자 200자는 숨겨 두었어요</h3><p class="meta">6급 시험이 끝나면 여기서 5급 공부를 시작하세요.</p></div><button class="btn" id="goal5">5급도 보기</button></div>`;
   $('v-plan').innerHTML=h;
   $('nSeg').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;st.n=+b.dataset.n;save();build();drawPlan()};
+  if($('goal5'))$('goal5').onclick=()=>confirmBox('5급 한자도 볼까요?','5급Ⅱ·5급 200자가 계획 뒤쪽에 붙고, 목록·연습에도 나와요. 6급 공부 기록은 그대로이고, 언제든 "6급만 보기"로 돌아올 수 있어요.','5급도 보기',()=>{st.goal=5;save();setGoal();build();drawHead();drawPlan()});
+  if($('goal6'))$('goal6').onclick=()=>{st.goal=6;if(!['learned','e6','w6','wrong'].includes(st.ps))st.ps='learned';if(st.ref==='yak')st.ref='list';save();setGoal();build();drawHead();drawPlan()};
 }
 
 /* 일차 공부 */
@@ -984,26 +1482,26 @@ function openLesson(i){st.cur=i;LS=1;save();go('lesson')}
 function setLS(n){LS=n;drawLesson();scrollTo(0,0)}
 function drawLesson(){
   const l=LES[st.cur];if(!l){go('today');return}
-  const steps=['익히기','맞히기','퀴즈',...(l.lv>=60?['쓰기']:[])];
+  const mx=LVS.indexOf(l.lv),steps=['익히기','맞히기','퀴즈',...(l.lv>=(st.goal===6?70:60)?['쓰기']:[])];
   $('v-lesson').innerHTML=`<a class="back" href="#today">← 오늘</a><h2 class="lt">${l.i+1}일차 <small>${LV[l.lv]} · ${l.cs.length}자</small></h2>
     <ol class="steps">${steps.map((s,k)=>`<li class="${k+1===LS?'on':k+1<LS?'ok':''}">${k+1}. ${s}</li>`).join('')}</ol><div id="lBox"></div>`;
   const box=$('lBox');
-  if(LS===1){box.innerHTML=`<p class="lead">소리 내어 읽으며 눈에 익혀요. ${scopeNote(l.lv)} 글자를 누르면 자세히 볼 수 있어요.</p>
-      <div class="learn">${l.cs.map(c=>{const y=yakOf.get(c[0]);return`<button class="li" data-sheet="${esc(c[0])}"><span class="mini han">${esc(c[0])}</span><span><b>${esc(c[1])}</b><small>${esc([c[3]?`${c[3]}부 ${c[4]}획`:'',y&&y[2]?'약자 '+y[2]:''].filter(Boolean).join(' · ')||LV[c[2]])}</small></span></button>`}).join('')}</div>
+  if(LS===1){box.innerHTML=`<p class="lead">소리 내어 읽으며 눈에 익혀요. ${scopeNote(l.lv)} 시험엔 단어로 많이 나오니 아래 단어도 같이 읽어 보세요.</p>
+      <div class="learn">${l.cs.map(c=>{const ws=wordsOf(c[0],mx).slice(0,2);return`<button class="li" data-sheet="${esc(c[0])}"><span class="mini han">${esc(c[0])}</span><span><b>${esc(c[1])}</b><small class="words">${ws.map(w=>`<span class="nw">${esc(w[0])} ${esc(w[1])}</span>`).join(' ')||'&nbsp;'}</small></span></button>`}).join('')}</div>
       <button class="btn yes big" id="toS2">다 봤어요 · 맞히기 →</button>`;
     $('toS2').onclick=()=>setLS(2)}
-  else if(LS===2)runCards(box,shuf(l.cs.slice()),{repeat:true,onEnd:()=>{box.innerHTML=`<p class="empty">${l.cs.length}자 모두 "알아요"! 이제 퀴즈로 확인해요.</p><button class="btn yes big" id="toS3">퀴즈 풀기 →</button>`;$('toS3').onclick=()=>setLS(3)}});
-  else if(LS===3){const src=C.filter(c=>LVS.indexOf(c[2])<=LVS.indexOf(l.lv));
-    runQuiz(box,shuf(l.cs.slice()).map((c,k)=>mkQ(c,k%2?'m2h':'h2m',src)),{onAns:(c,ok)=>setWrong(c[0],!ok),onEnd:r=>lessonEnd(l,r,box)})}
+  else if(LS===2)runCards(box,shuf(l.cs.slice()),{repeat:true,max:mx,onEnd:()=>{box.innerHTML=`<p class="empty">${l.cs.length}자 모두 "알아요"! 이제 퀴즈로 확인해요.</p><button class="btn yes big" id="toS3">퀴즈 풀기 →</button>`;$('toS3').onclick=()=>setLS(3)}});
+  else if(LS===3){const src=C.filter(c=>LVS.indexOf(c[2])<=mx);
+    runItems(box,shuf(l.cs.slice()).map((c,k)=>mkQ(c,k%2?'m2h':'h2m',src)),{onAns:(q,ok)=>setWrong(q.c[0],!ok),onEnd:r=>lessonEnd(l,r,box)})}
   else runWrite(box,shuf(l.cs.slice()),{onGrade:(c,ok)=>setWrong(c[0],!ok),onEnd:()=>{box.innerHTML=`<p class="empty">쓰기 연습 끝! 수고했어요.</p><div class="stackb">${nextBtns(l)}</div>`}});
 }
 const nextBtns=l=>{const n=LES[l.i+1];return`<a class="btn big" href="#today">오늘 화면으로</a>${n?`<button class="btn big" data-les="${n.i}">${n.i+1}일차도 하기</button>`:''}`};
 function lessonEnd(l,r,box){
-  const need=Math.ceil(r.total*.8),pass=r.sc>=need;
+  const need=Math.ceil(r.total*.8),pass=r.sc>=need,hasW=l.lv>=(st.goal===6?70:60);
   if(pass){const t=today(),b=nLearned();for(const c of l.cs)if(!st.L[c[0]])st.L[c[0]]=[0,t,t];act();drawHead(nLearned()>b)}
   box.innerHTML=`<div class="score">${r.sc}/${r.total}</div><p class="res">${pass?`<b>${l.i+1}일차 완료!</b> 내일 첫 복습이 나와요.`:`${need}개 이상 맞히면 완료돼요. 한 번만 더 해 봐요.`}</p>${badList(r.bad)}
-    <div class="stackb">${pass?(l.lv>=60?`<button class="btn yes big" id="toS4">쓰기 연습하기 →</button>`:'')+nextBtns(l):`<button class="btn yes big" id="reS2">카드로 다시 보기</button><button class="btn big" id="reS3">퀴즈 다시 풀기</button>`}</div>`;
-  if(pass&&l.lv>=60)$('toS4').onclick=()=>setLS(4);
+    <div class="stackb">${pass?(hasW?`<button class="btn yes big" id="toS4">쓰기 연습하기 →</button>`:'')+nextBtns(l):`<button class="btn yes big" id="reS2">카드로 다시 보기</button><button class="btn big" id="reS3">퀴즈 다시 풀기</button>`}</div>`;
+  if(pass&&hasW)$('toS4').onclick=()=>setLS(4);
   if(!pass){$('reS2').onclick=()=>setLS(2);$('reS3').onclick=()=>setLS(3)}
 }
 
@@ -1013,89 +1511,172 @@ function drawReview(){
   $('v-review').innerHTML=`<a class="back" href="#today">← 오늘</a><h2 class="lt">복습 <small>${list.length}자</small></h2><div id="rBox"></div>`;
   const box=$('rBox');
   if(!list.length){box.innerHTML=`<p class="empty">지금은 복습할 글자가 없어요.</p><a class="btn big" href="#today">오늘 화면으로</a>`;return}
-  runQuiz(box,list.map((c,k)=>mkQ(c,k%2?'m2h':'h2m',C.filter(x=>st.L[x[0]]))),{
-    onAns:(c,ok)=>{const r=st.L[c[0]];r[0]=ok?Math.min(r[0]+1,IV.length):0;r[1]=today();setWrong(c[0],!ok)},
+  runItems(box,list.map((c,k)=>mkQ(c,k%2?'m2h':'h2m',AC.filter(x=>st.L[x[0]]))),{
+    onAns:(q,ok)=>{const r=st.L[q.c[0]];r[0]=ok?Math.min(r[0]+1,IV.length):0;r[1]=today();setWrong(q.c[0],!ok)},
     onEnd:r=>{act();drawHead();box.innerHTML=`<div class="score">${r.sc}/${r.total}</div><p class="res">${r.bad.length?'틀린 글자는 내일 다시 나와요.':'모두 맞혔어요! 다음 복습은 더 나중에 나와요.'}</p>${badList(r.bad)}<div class="stackb"><a class="btn yes big" href="#today">오늘 화면으로</a></div>`}});
 }
 
 /* 연습 */
-const SCOPES=[['learned','배운 글자'],['e6','6급 범위'],['e5','5급 범위'],['wrong','틀린 글자']];
-const scopeList=k=>k==='learned'?C.filter(c=>st.L[c[0]]):k==='e6'?C.filter(c=>c[2]>=60):k==='e5'?C:C.filter(c=>wrong.has(c[0]));
+const scopes=()=>st.goal===5?[['learned','배운 글자'],['e6','6급 300자'],['e5','5급 500자'],['wrong','틀린 글자']]:[['learned','배운 글자'],['e6','6급 300자'],['w6','쓰기 150자'],['wrong','틀린 글자']];
+const scopeList=k=>k==='learned'?AC.filter(c=>st.L[c[0]]):k==='e6'?C6:k==='w6'?C.filter(c=>c[2]>=70):k==='e5'?C:AC.filter(c=>wrong.has(c[0]));
 function drawPractice(){
-  const v=$('v-practice'),seg=(id,key,items)=>`<div class="seg${id==='qtSeg'?' sub':''}" id="${id}">${items.map(([k,l,s])=>`<button data-v="${k}" aria-pressed="${st[key]===k}">${l}${s!=null?`<small>${s}자</small>`:''}</button>`).join('')}</div>`;
-  v.innerHTML=`<p class="k">어떤 글자로?</p>${seg('psSeg','ps',SCOPES.map(([k,l])=>[k,l,scopeList(k).length]))}
+  if(!scopes().some(([k])=>k===st.ps))st.ps='learned';
+  const v=$('v-practice'),seg=(id,key,items)=>`<div class="seg${id==='qtSeg'?' segs':''}" id="${id}">${items.map(([k,l,s])=>`<button data-v="${k}" aria-pressed="${st[key]===k}">${l}${s!=null?`<small>${s}자</small>`:''}</button>`).join('')}</div>`;
+  v.innerHTML=`<p class="k">어떤 글자로?</p>${seg('psSeg','ps',scopes().map(([k,l])=>[k,l,scopeList(k).length]))}
     <p class="k">어떻게?</p>${seg('pmSeg','pm',[['cards','카드'],['quiz','퀴즈'],['write','쓰기'],['idi','성어 빈칸']])}
     ${st.pm==='quiz'?seg('qtSeg','qt',[['h2m','한자→훈음'],['m2h','훈음→한자'],['h2r','한자→음']]):''}<div id="pBox"></div>`;
   for(const [id,key] of [['psSeg','ps'],['pmSeg','pm'],['qtSeg','qt']])if($(id))$(id).onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st[key]=b.dataset.v;save();drawPractice()};
   const list=scopeList(st.ps),box=$('pBox'),again=()=>{$('pAgain').onclick=drawPractice};
   const endQ=r=>{box.innerHTML=`<div class="score">${r.sc}/${r.total}</div><p class="res">${r.sc===r.total?'모두 맞혔어요!':'틀린 문제는 "틀린 글자"에 모였어요.'}</p>${badList(r.bad)}<div class="stackb"><button class="btn yes big" id="pAgain">새 문제</button></div>`;again()};
-  if(!list.length&&st.pm!=='idi'){box.innerHTML=`<p class="empty">${st.ps==='learned'?'아직 배운 글자가 없어요. 오늘 탭에서 1일차부터 시작하거나, 위에서 6급 범위를 골라 보세요.':'틀린 글자가 없어요. 잘하고 있어요!'}</p>`;return}
+  const onAns=(q,ok)=>q.c&&setWrong(q.c[0],!ok);
+  if(!list.length&&st.pm!=='idi'){box.innerHTML=`<p class="empty">${st.ps==='learned'?'아직 배운 글자가 없어요. 오늘 탭에서 1일차부터 시작하거나, 위에서 다른 범위를 골라 보세요.':'틀린 글자가 없어요. 잘하고 있어요!'}</p>`;return}
   if(st.pm==='cards')runCards(box,shuf(list.slice()),{shuffle:true,onMark:(c,k)=>setWrong(c[0],!k),onEnd:r=>{box.innerHTML=`<div class="score">${r.yes}/${r.total}</div><p class="res">몰라요 ${r.no.length}자</p>${badList(r.no.map(c=>({c})))}<div class="stackb"><button class="btn yes big" id="pAgain">다시 하기</button></div>`;again()}});
-  else if(st.pm==='quiz')runQuiz(box,shuf(list.slice()).slice(0,20).map(c=>mkQ(c,st.qt,list)),{onAns:(c,ok)=>setWrong(c[0],!ok),onEnd:endQ});
+  else if(st.pm==='quiz')runItems(box,shuf(list.slice()).slice(0,20).map(c=>mkQ(c,st.qt,list)),{onAns,onEnd:endQ});
   else if(st.pm==='write')runWrite(box,shuf(list.slice()),{loop:true,onGrade:(c,ok)=>setWrong(c[0],!ok)});
-  else{const set=new Set(list.map(c=>c[0]));let ids=I.filter(i=>[...i[0]].every(h=>set.has(h))),note='';
-    if(ids.length<4){ids=I.filter(i=>i[3]===6);note='<p class="meta" style="text-align:center">고른 범위의 글자로 된 성어가 아직 적어서 6급 성어 전체로 풀어요.</p>'}
+  else{const set=new Set(list.map(c=>c[0]));let ids=I.filter(i=>inSet(i[0],set)),note='';
+    if(ids.length<4){ids=I.filter(i=>inSet(i[0],S6));note='<p class="meta" style="text-align:center">고른 범위의 글자로 된 성어가 아직 적어서 6급 성어 전체로 풀어요.</p>'}
     box.innerHTML=note+'<div id="pq"></div>';
-    runQuiz($('pq'),shuf(ids.slice()).slice(0,20).map(i=>mkIdQ(i,list.length>=8?list:C)),{onAns:(c,ok)=>setWrong(c[0],!ok),onEnd:endQ})}
+    runItems($('pq'),shuf(ids.slice()).slice(0,20).map(i=>mkIdQ(i,list.length>=8?list:C6)),{onAns,onEnd:endQ})}
+}
+
+/* 시험대비 */
+function drawExam(){
+  const mk=st.mk.slice(-5).reverse();
+  $('v-exam').innerHTML=`<h2 style="margin-top:22px">6급 시험대비</h2>${st.goal===5?'<p class="meta">5급 시험대비는 6급 시험이 끝난 뒤에 따로 만들어요. 지금은 6급 기준이에요.</p>':''}
+  <div class="egrid">
+   <div class="box2"><h3>한자만 외우면 될까요?</h3>
+      <p><b>반은 맞아요.</b> 문제는 6급 배정한자 300자 안에서만 나와요. 그런데 90문항 가운데 53문항이 <b>단어(한자어)</b>로 나와요.</p>
+      <ul><li><b>독음 33문항</b>: 校門 같은 단어를 보고 읽는 소리를 한글로 써요.</li><li><b>한자 쓰기 20문항</b>: "교문"을 보고 校門으로 써요. 8급~7급 150자로 된 단어만 나와요.</li><li>나머지는 훈음 22문항과 번호 고르기 15문항이에요.</li></ul>
+      <p>그래서 글자를 배울 때 단어도 같이 보여 드려요. 유형마다 "연습" 버튼으로 따로 연습할 수 있어요.</p></div>
+   <div class="box2"><h3>문제는 이렇게 나와요 <small>제108회(2025년 2월) 기출 기준</small></h3>
+     <div class="etypes">${ETYPES.map(([k,no,name,n,how,ex])=>`<div class="et"><span class="en">${no}번</span><span><b>${name} <small style="display:inline">${n}문항</small></b><small>${how}</small><small class="han ex">${esc(ex)}</small></span>${k?`<button class="btn sm" data-dr="${k}">연습</button>`:'<span></span>'}</div>`).join('')}</div>
+     <p class="meta">모두 90문항, 50분. 63개(70%) 이상 맞히면 합격이에요. 독음·훈음·쓰기만 직접 쓰고, 나머지 15문항은 번호를 골라요.</p></div>
+  </div>
+  <div class="egrid" style="margin-top:16px">
+   <div class="box2"><h3>실전 모의고사</h3><p class="meta">기출 순서대로 87문항(필순 3문항 빼고), 50분. 61개 이상이면 합격권(70%)이에요. 문제는 매번 새로 섞여요.</p>
+      <div class="seg segs" id="exsSeg" style="margin:10px 0">${[['all','6급 300자 전체'],['learned','배운 글자만']].map(([k,l])=>`<button data-v="${k}" aria-pressed="${st.exs===k}">${l}</button>`).join('')}</div>
+      <button class="btn yes big" data-go="mock">모의고사 시작</button>
+      ${mk.length?`<p class="meta" style="margin-top:10px">지난 기록: ${mk.map(m=>`${md(m.d)} <b>${m.s}/${m.n}</b>`).join(' · ')}</p>`:''}</div>
+   <div class="box2"><h3>기출문제 풀어 보기</h3>
+     <ul><li><a href="https://www.hanja.re.kr/khes/khPds/lstQst.asp">한국어문회 기출문제 자료실</a> (공식 누리집)</li>
+       <li><a href="https://growing-dude.tistory.com/290">6급 역대 기출 PDF 모음</a> (개인 블로그, 제108회까지 · 2026년 12월 2일 확인)</li>
+       <li>서점의 "한국어문회 6급 기출예상문제집"도 좋아요. 꼭 <b>한국어문회</b> 책인지 확인하세요(대한검정회 등은 시험이 달라요).</li></ul>
+     <p><b>언제?</b> 300자를 다 배운 뒤, 시험 3~4주 전부터 기출 5회분 이상을 50분에 맞춰 풀어 보세요. 틀린 글자는 여기 "연습 → 틀린 글자"로 다시 보면 돼요.</p>
+     <p class="meta">6급과 6급Ⅱ는 다른 급수예요. 기출을 고를 때도, 접수할 때도 "6급"인지 꼭 확인하세요.</p></div>
+   <div class="box2"><h3>일정과 접수</h3>
+     <ul><li><b>2027년 일정은 아직 공고 전</b>이에요(2026년 11월 8일 누리집 기준, 12월 2일 검색에서도 못 찾음). 보통 2·5·8·11월에 치러요.</li>
+       <li>참고로 2026년 5월 시험은 <b>5월 23일(토)</b>, 접수는 4월 20~24일이었어요.</li>
+       <li>접수는 누리집에서 인터넷으로만 해요. 회원가입을 먼저 하고, 접수는 첫날 오전 9시부터 마지막 날 오후 6시까지예요. 고사장은 일찍 마감될 수 있어요.</li>
+       <li>검정료: 6급 25,000원 · 시험 50분 · 시작 20분 전까지 입실</li>
+       <li>답안지에는 유성 싸인펜과 붉은색 필기구를 쓰면 안 돼요.</li></ul>
+     <p class="meta">일정·접수·검정료는 한국어문회 누리집 내용을 정리한 글(육아크루, 2026년 11월 8일 확인) 기준이에요. 접수 전에 누리집 공고를 꼭 다시 보세요.</p></div>
+  </div>
+  <div class="egrid" style="margin-top:16px;padding-bottom:8px">
+   <div class="box2"><h3>답 쓰는 법과 함정</h3>
+     <ul><li>독음·훈음은 <b>한글</b>로, 한자 쓰기는 <b>한자</b>로 써요. 훈 안의 띄어쓰기(귀밝을/귀 밝을)는 둘 다 맞아요.</li>
+       <li>단어 첫소리 주의: 老人 <b>노</b>인, 來日 <b>내</b>일, 綠色 <b>녹</b>색, 例文 <b>예</b>문, 理由 <b>이</b>유, 女王 <b>여</b>왕</li>
+       <li>특별한 소리: 六月 <b>유</b>월, 十月 <b>시</b>월, 不足 <b>부</b>족(不 뒤가 ㄷ·ㅈ이면 "부")</li>
+       <li>소리가 여럿인 글자: 讀(독·두) 樂(락·악·요) 省(성·생) 度(도·탁) 行(행·항) 畫(화·획) 北(북·배) 金(금·김) 車(거·차) 便(편·변) 洞(동·통)</li></ul></div>
+   <div class="box2"><h3>필순 기본 원칙 <small>88~90번</small></h3>
+     <ol><li>위에서 아래로: 三, 言</li><li>왼쪽에서 오른쪽으로: 川, 林</li><li>가로획 먼저, 세로획 나중: 十, 土 (예외: 田)</li><li>삐침(丿) 먼저, 파임(乀) 나중: 人, 父</li><li>바깥쪽 먼저, 안쪽 나중: 日, 國</li><li>안을 채운 뒤 아래를 마지막에 닫기: 日, 國</li><li>가운데 먼저, 양쪽 나중: 小, 水</li><li>꿰뚫는 획은 마지막에: 中, 車</li></ol>
+     <p class="meta">헷갈리면 네이버 한자사전의 획순 보기로 확인하세요.</p></div>
+  </div>`;
+  $('exsSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.exs=b.dataset.v;save();drawExam()};
+}
+function drawDrill(){
+  const k=st.dr,et=ETYPES.find(x=>x[0]===k)||ETYPES[0],{cs,ws,note}=exPool(),v=$('v-drill');
+  v.innerHTML=`<a class="back" href="#exam">← 시험대비</a><h2 class="lt">${et[2]} 연습 <small>시험 ${et[1]}번 · ${et[4]}</small></h2>
+    <div class="seg segs" id="dxSeg">${[['all','6급 300자 전체'],['learned','배운 글자만']].map(([x,l])=>`<button data-v="${x}" aria-pressed="${st.exs===x}">${l}</button>`).join('')}</div>${note?`<p class="meta">${note}</p>`:''}<div id="dBox"></div>`;
+  $('dxSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b)return;st.exs=b.dataset.v;save();drawDrill()};
+  const qs=G[k](10,cs,ws),box=$('dBox');
+  if(!qs.length){box.innerHTML='<p class="empty">문제를 만들 글자가 부족해요. "6급 300자 전체"로 바꿔 보세요.</p>';return}
+  runItems(box,qs,{onAns:(q,ok)=>q.c&&setWrong(q.c[0],!ok),onEnd:r=>{box.innerHTML=`<div class="score">${r.sc}/${r.total}</div><p class="res">${r.sc===r.total?'모두 맞혔어요!':'틀린 문제를 눌러 다시 보세요.'}</p>${badList(r.bad)}<div class="stackb"><button class="btn yes big" id="dAgain">10문제 더</button><a class="btn big" href="#exam">시험대비로</a></div>`;$('dAgain').onclick=drawDrill}});
+}
+function drawMock(){
+  const{cs,ws,note}=exPool(),v=$('v-mock'),ww=G.write(20,cs,ws),used=new Set(ww.map(q=>q.w[0]));
+  const qs=[];for(const[k,n,sec]of SECS){const part=k==='write'?ww:G[k](n,cs,k==='read'?ws.filter(w=>!used.has(w[0])):ws);part.forEach(q=>{q.sec=sec;q.t=k});qs.push(...part)}
+  v.innerHTML=`<a class="back" href="#exam">← 시험대비</a><h2 class="lt">6급 실전 모의고사 <small>${qs.length}문항 · 50분</small></h2>${note?`<p class="meta">${note}</p>`:''}<p class="meta">점수는 끝날 때 보여 드려요. 독음·훈음은 직접 입력하고, 쓰기는 써 본 뒤 스스로 채점해요.</p><div id="mBox"></div>`;
+  const box=$('mBox');
+  runItems(box,qs,{secs:3000,stop:true,quiet:true,onAns:(q,ok)=>q.c&&setWrong(q.c[0],!ok),onEnd:r=>{
+    const pass=Math.ceil(qs.length*.7),done=r.qs;st.mk=[...st.mk,{d:today(),s:r.sc,n:r.total}].slice(-20);act();drawHead();
+    const rows=SECS.map(([k,n,sec])=>{const a=done.filter(q=>q.t===k);return a.length?`<tr><td>${esc(ETYPES.find(x=>x[0]===k)[2])}</td><td class="n">${a.filter(q=>q.ok).length} / ${a.length}</td></tr>`:''}).join('');
+    box.innerHTML=`<div class="score">${r.sc}/${r.total}</div><p class="res">${r.total<qs.length?`${qs.length}문항 중 ${r.total}문항까지 풀었어요. `:''}${r.total===qs.length?(r.sc>=pass?`<b>합격권이에요!</b> (${pass}개 이상)`:`합격권까지 ${pass-r.sc}개 남았어요. (${pass}개 이상)`):''}</p>
+      <table><thead><tr><th>유형</th><th class="n">맞음</th></tr></thead><tbody>${rows}</tbody></table>
+      <p class="meta" style="margin-top:14px">틀린 문제</p>${badList(r.bad)}<div class="stackb"><button class="btn yes big" id="mAgain">새 모의고사</button><a class="btn big" href="#exam">시험대비로</a></div>`;
+    $('mAgain').onclick=drawMock;scrollTo(0,0)}});
 }
 
 /* 자료 */
-const REFS=[['list','전체 목록'],['yak','약자'],['pairs','상대어'],['idioms','사자성어'],['info','시험 안내']];
+const REFS=()=>[['list','전체 목록'],['pairs','반대·비슷'],['idioms','사자성어'],...(st.goal===5?[['yak','약자']]:[])];
 function drawRef(){
-  $('refSeg').innerHTML=REFS.map(([k,l])=>`<button data-r="${k}" aria-pressed="${st.ref===k}">${l}</button>`).join('');
-  for(const [k] of REFS)$('r-'+k).hidden=k!==st.ref;
-  if(st.ref==='list')drawList();
+  if(!REFS().some(([k])=>k===st.ref))st.ref='list';
+  $('refSeg').innerHTML=REFS().map(([k,l])=>`<button data-r="${k}" aria-pressed="${st.ref===k}">${l}</button>`).join('');
+  for(const k of ['list','pairs','idioms','yak'])$('r-'+k).hidden=k!==st.ref;
+  ({list:drawList,pairs:drawPairs,idioms:drawIdioms,yak:drawYak})[st.ref]();
 }
 $('refSeg').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;st.ref=b.dataset.r;save();drawRef()};
 function drawList(){
   const q=$('lQ').value.replace(/\s/g,''),m=c=>!q||c[0].includes(q)||c[1].replace(/\s/g,'').includes(q);
   $('lG').className=$('lHide').checked?'hide':'';
-  const html=LVS.map(lv=>{const cs=C.filter(c=>c[2]===lv&&m(c));if(!cs.length)return'';const ls=LES.filter(l=>l.lv===lv);
+  const html=ACT.map(lv=>{const cs=C.filter(c=>c[2]===lv&&m(c));if(!cs.length)return'';const ls=LES.filter(l=>l.lv===lv);
     return`<h2>${LV[lv]} <small>${cs.length}자 · ${ls[0].i+1}~${ls[ls.length-1].i+1}일차 · ${scope(lv)}</small></h2><div class="grid">${cs.map(c=>`<button class="tile${st.L[c[0]]?' k':''}${wrong.has(c[0])?' w':''}" data-h="${esc(c[0])}"><span class="han">${esc(c[0])}</span><span class="th">${esc(c[1])}</span></button>`).join('')}</div>`}).join('');
   $('lG').innerHTML=html||'<p class="empty">찾는 글자가 없어요.</p>';
 }
 $('lQ').oninput=drawList;$('lHide').onchange=drawList;
 $('lG').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if($('lHide').checked&&!t.classList.contains('open')){t.classList.add('open');return}openSheet(t.dataset.h)};
-$('yG').innerHTML=['8급','7급II','7급','6급II','6급','5급II','5급'].map(g=>{const ys=Y.filter(y=>y[3]===g);
-  return`<h2>${g.replace('II','Ⅱ')} <small>${ys.length}자</small></h2><div class="ygrid">${ys.map(y=>`<button class="yk" data-open><span class="han">${esc(y[0])}</span><i>→</i>${y[2]?`<span class="han b">${esc(y[2])}</span>`:`<span class="b note">${esc(y[4])}<br>교재 확인</span>`}<span class="yh">${esc(byH.get(y[0])?.[1]||y[1])}</span></button>`).join('')}</div>`}).join('');
-$('yHide').onchange=e=>$('yG').classList.toggle('hide',e.target.checked);
-$('pG').innerHTML=P.map(([ax,ps])=>`<h2>${esc(ax)}</h2><div class="pairs">${ps.map(([a,b])=>`<button class="pair" data-open>${esc(a)}<i>↔</i><span class="b">${esc(b)}</span></button>`).join('')}</div>`).join('');
+function drawPairs(){
+  const op=OPP.filter(p=>inSet(p,ASET)),sm=SIM.filter(g=>inSet(g,ASET)),dp=P.map(([ax,ps])=>[ax,ps.filter(([a,b])=>inSet(a+b,ASET))]).filter(x=>x[1].length);
+  $('pG').innerHTML=`<h2>반대(상대) 글자 <small>시험 56~58번</small></h2><div class="pairs">${op.map(p=>`<button class="pair" data-open>${esc(p[0])}<i>↔</i><span class="b">${esc(p[1])}</span></button>`).join('')}</div>
+    <h2>뜻이 비슷한 글자 <small>시험 59~60번</small></h2><div class="pairs">${sm.map(g=>`<button class="pair" data-open>${esc(g[0])}<i>≈</i><span class="b">${esc(g.slice(1))}</span></button>`).join('')}</div>
+    ${dp.length?`<h2>반대 단어 <small>자료집 정리</small></h2>`+dp.map(([ax,ps])=>`<p class="meta">${esc(ax)}</p><div class="pairs">${ps.map(([a,b])=>`<button class="pair" data-open>${esc(a)}<i>↔</i><span class="b">${esc(b)}</span></button>`).join('')}</div>`).join(''):''}`;
+}
 $('pHide').onchange=e=>$('pG').classList.toggle('hide',e.target.checked);
 const idHtml=list=>`<div class="ilist">${list.map(i=>`<button class="it" data-open><span class="han">${esc(i[0])}</span><span class="r">${esc(i[1])}</span><span class="m">${esc(i[2])}</span><span class="hs">${[...i[0]].map(h=>`${esc(h)} ${esc(byH.get(h)?.[1]||'')}`).join(' · ')}</span></button>`).join('')}</div>`;
-$('iG').innerHTML=`<h2>준6급·6급 <small>40선</small></h2>${idHtml(I.filter(i=>i[3]===6))}<h2>5급 <small>${I.filter(i=>i[3]===5).length}선</small></h2>${idHtml(I.filter(i=>i[3]===5))}`;
+function drawIdioms(){const ids=I.filter(i=>inSet(i[0],ASET));$('iG').innerHTML=`<h2>${st.goal===5?'6급·5급':'6급'} 사자성어 <small>${ids.length}개 · 시험 63~65번</small></h2>${idHtml(ids)}`}
 $('iHr').onchange=e=>$('iG').classList.toggle('hr',e.target.checked);
 $('iHm').onchange=e=>$('iG').classList.toggle('hm',e.target.checked);
+function drawYak(){$('yG').innerHTML=['8급','7급II','7급','6급II','6급','5급II','5급'].map(g=>{const ys=Y.filter(y=>y[3]===g);
+  return`<h2>${g.replace('II','Ⅱ')} <small>${ys.length}자</small></h2><div class="ygrid">${ys.map(y=>`<button class="yk" data-open><span class="han">${esc(y[0])}</span><i>→</i>${y[2]?`<span class="han b">${esc(y[2])}</span>`:`<span class="b note">${esc(y[4])}<br>교재 확인</span>`}<span class="yh">${esc(byH.get(y[0])?.[1]||y[1])}</span></button>`).join('')}</div>`}).join('')}
+$('yHide').onchange=e=>$('yG').classList.toggle('hide',e.target.checked);
 
-/* 글자 자세히 */
+/* 자세히 */
 function openSheet(h){
-  const c=byH.get(h);if(!c)return;const y=yakOf.get(h),ids=idiomsOf(h),l=lesOf(h),r=st.L[h];
+  const c=byH.get(h);if(!c)return;const y=yakOf.get(h),ids=idiomsOf(h),l=lesOf(h),r=st.L[h],ws=V.filter(v=>v[0].includes(h)&&inSet(v[0],ASET)).slice(0,6);
   $('panel').innerHTML=`<div class="cell"><span class="han">${esc(h)}</span></div>
     <div class="hun" style="margin-top:14px">${esc(c[1])}</div><div class="meta">${esc(meta(c))}${c[5]?' (공식표 확인)':''}</div>
     <p class="meta">${l?`${l.i+1}일차 글자 · `:''}${r?`${md(r[2])}에 배웠어요`:'아직 안 배웠어요'}</p>
-    ${y?`<p>약자 <span class="han" style="font-size:28px">${esc(y[2]||'—')}</span> ${y[4]?esc(y[4]):''}</p>`:''}
+    ${ws.length?`<div class="idi" style="text-align:left"><b>단어</b> ${ws.map(w=>`<span class="han">${esc(w[0])}</span> ${esc(w[1])}`).join(' · ')}</div>`:''}
+    ${y&&st.goal===5?`<p>약자 <span class="han" style="font-size:28px">${esc(y[2]||'—')}</span> ${y[4]?esc(y[4]):''}</p>`:''}
     ${ids.length?`<div class="idi">${ids.map(i=>`<div><span class="han">${esc(i[0])}</span> ${esc(i[1])}: ${esc(i[2])}</div>`).join('')}</div>`:''}
     <div class="row"><button class="btn${wrong.has(h)?'':' no'}" id="sW">${wrong.has(h)?'틀린 글자에서 빼기':'틀린 글자에 넣기'}</button><button class="btn yes" id="sX">닫기</button></div>`;
-  $('sheet').hidden=false;$('sX').focus();
-  $('sW').onclick=()=>{setWrong(h,!wrong.has(h));closeSheet()};$('sX').onclick=closeSheet;
+  showSheet();$('sW').onclick=()=>{setWrong(h,!wrong.has(h));closeSheet()};
 }
+function openWord(wd){const w=V.find(v=>v[0]===wd);if(!w)return;
+  $('panel').innerHTML=`<div class="han" style="font-size:72px;letter-spacing:.08em;margin:10px 0 12px">${esc(w[0])}</div><div class="hun">${esc(w[1])}</div><p>${esc(w[2])}</p>
+    <div class="idi" style="text-align:left">${[...w[0]].map(h=>`<div><span class="han">${esc(h)}</span> ${esc(byH.get(h)[1])} <small>(${LV[byH.get(h)[2]]})</small></div>`).join('')}</div>
+    <div class="row"><span></span><button class="btn yes" id="sX">닫기</button></div>`;showSheet()}
+function confirmBox(title,body,yes,fn){$('panel').innerHTML=`<h3 style="margin-top:6px">${esc(title)}</h3><p>${esc(body)}</p><div class="row"><button class="btn" id="sX">취소</button><button class="btn yes" id="sY">${esc(yes)}</button></div>`;showSheet();$('sY').onclick=()=>{closeSheet();fn()}}
+function showSheet(){$('sheet').hidden=false;$('sX').onclick=closeSheet;$('sX').focus()}
 function closeSheet(){$('sheet').hidden=true;if(!$('v-ref').hidden&&st.ref==='list')drawList()}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 
 /* 화면 전환 */
-const VIEWS=['today','plan','lesson','review','practice','ref'],NAV={lesson:'today',review:'today'};
-const DRAW={today:drawToday,plan:drawPlan,lesson:drawLesson,review:drawReview,practice:drawPractice,ref:drawRef};
+const VIEWS=['today','plan','lesson','review','practice','exam','drill','mock','ref'],NAV={lesson:'today',review:'today',drill:'exam',mock:'exam'};
+const DRAW={today:drawToday,plan:drawPlan,lesson:drawLesson,review:drawReview,practice:drawPractice,exam:drawExam,drill:drawDrill,mock:drawMock,ref:drawRef};
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 function route(){
-  KEYH=null;const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today',nv=NAV[v]||v;
-  for(const x of VIEWS)$('v-'+x).hidden=x!==v;
+  KEYH=null;clearInterval(tick);const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today',nv=NAV[v]||v;
+  for(const x of VIEWS){$('v-'+x).hidden=x!==v;if(x!==v&&x!=='ref')$('v-'+x).innerHTML=''}
   for(const a of $('tabs').children)a.hash==='#'+nv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   DRAW[v]();scrollTo(0,0);
 }
 addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const l=e.target.closest('[data-les]');if(l){openLesson(+l.dataset.les);return}
+  const d=e.target.closest('[data-dr]');if(d){st.dr=d.dataset.dr;save();go('drill');return}
   const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}
   const s=e.target.closest('[data-sheet]');if(s){openSheet(s.dataset.sheet);return}
+  const w=e.target.closest('[data-word]');if(w){openWord(w.dataset.word);return}
   const o=e.target.closest('[data-open]');if(o)o.classList.toggle('open');
 });
 document.addEventListener('keydown',e=>{
@@ -1103,7 +1684,7 @@ document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,textarea'))return;
   KEYH&&KEYH(e);
 });
-build();drawHead();route();
+setGoal();build();drawHead();route();
 }
 </script>
 </body>
