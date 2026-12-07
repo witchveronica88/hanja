@@ -182,6 +182,8 @@ details.card[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 /* ── 고칠 일이 생기면 여기만 바꾸면 돼요 ───────────────────────── */
 const YEAR=2027;
 const SAM_TOTAL=100;              // 샘터 『잊지 못할 명문장』 꼭지 수
+// 한자: 평일(공휴일 빼고) 하루 5자. 6급 300자 = 1~60일차, 5급 200자 = 61~100일차(H5_START부터)
+const HJ_PER=5,HJ6=60,HJ_ALL=100,H5_START='06-01';
 // 시험·접수 날짜: 공고가 나오면 date에 'YYYY-MM-DD'를 넣어요. 접수는 end도 넣어요.
 const EXAMS=[
   {name:'6급 접수',month:4,date:null,end:null,guess:'4월 하순 예상'},
@@ -196,14 +198,14 @@ const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 �
   '10-09':'한글날','10-11':'대체공휴일','12-25':'성탄절','12-27':'대체공휴일'};
 // 월별 목표 (h 한자 · x 시험 · e 영어 필사 · s 샘터 · a 모두)
 const GOALS={
-  1:[['h','6급 한자 시작 · 하루 10자 + 복습'],['h','월말: 한국어문회 누리집에서 2027년 시험 일정 확인']],
-  2:[['h','2월 초 6급 300자 다 배우기'],['h','그 뒤로는 복습과 틀린 글자']],
-  3:[['h','시험대비 탭에서 유형별 연습'],['h','쓰기 시험 범위 150자 손으로 써 보기']],
-  4:[['h','모의고사 주 2회'],['x','하순: 6급 접수']],
+  1:[['h','6급 한자 시작 · 평일 하루 5자 + 복습'],['h','월말: 한국어문회 누리집에서 2027년 시험 일정 확인']],
+  2:[['h','평일 하루 5자 계속 (7급·6급Ⅱ)']],
+  3:[['h','3월 31일 6급 300자 다 배우기']],
+  4:[['h','시험대비 탭에서 유형별 연습, 쓰기 150자'],['h','모의고사 주 2회'],['x','하순: 6급 접수']],
   5:[['h','기출 5회분 이상을 50분에 맞춰 풀기'],['x','하순: 6급 시험'],['s','5월 31일 샘터 100꼭지 완성']],
-  6:[['h','"5급 한자도 보기" 켜기'],['h','5급 200자 하루 10자 (약 3주)'],['s','샘터 다 쓴 뒤 무엇을 쓸지 정하기']],
-  7:[['h','5급 복습, 약자 익히기']],
-  8:[['h','5급 쓰기 범위 늘리기, 지치면 하루 5자로']],
+  6:[['h','6월 1일 "5급 한자도 보기" 켜고 평일 하루 5자'],['s','샘터 다 쓴 뒤 무엇을 쓸지 정하기']],
+  7:[['h','7월 27일 5급 200자 다 배우기']],
+  8:[['h','5급 복습, 약자, 늘어난 쓰기 범위']],
   9:[['h','5급 기출 유형 연습']],
   10:[['h','모의고사 주 2회'],['x','하순: 5급 접수']],
   11:[['x','하순: 5급 시험']],
@@ -219,10 +221,11 @@ const IC={check:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></sv
 
 /* 1년치 날짜 만들기 */
 const DAYS=[],BY={};
-{let n=0;for(let t=new Date(YEAR,0,1);t.getFullYear()===YEAR;t.setDate(t.getDate()+1)){
-  const m=t.getMonth()+1,d=t.getDate(),w=t.getDay(),md=p2(m)+'-'+p2(d),k=YEAR+'-'+md,hol=HOL[md]||null;
-  let sam=null;if(w>0&&w<6&&!hol&&n<SAM_TOTAL)sam=++n;
-  const o={k,m,d,w,hol,sam,i:DAYS.length};DAYS.push(o);BY[k]=o}}
+{let n=0,h=0;for(let t=new Date(YEAR,0,1);t.getFullYear()===YEAR;t.setDate(t.getDate()+1)){
+  const m=t.getMonth()+1,d=t.getDate(),w=t.getDay(),md=p2(m)+'-'+p2(d),k=YEAR+'-'+md,hol=HOL[md]||null,work=w>0&&w<6&&!hol;
+  let sam=null;if(work&&n<SAM_TOTAL)sam=++n;
+  let hj=null;if(work&&(h<HJ6||(md>=H5_START&&h<HJ_ALL)))hj=++h;
+  const o={k,m,d,w,hol,work,sam,hj,i:DAYS.length};DAYS.push(o);BY[k]=o}}
 const SAM_END=DAYS.filter(x=>x.sam===SAM_TOTAL)[0];
 const SAM_START=DAYS.filter(x=>x.sam===1)[0];
 
@@ -259,7 +262,7 @@ function taskList(o){
   else if(o.sam)samRow=t('s',st.s[o.k],`샘터 명문장 ${o.sam}꼭지`,`${SAM_TOTAL}꼭지 중 ${o.sam}번째`);
   else if(o.k>SAM_END.k)samRow=`<div class="task off"><span class="box"></span><span><b>샘터 명문장</b><small>${SAM_TOTAL}꼭지를 다 썼어요</small></span></div>`;
   else samRow=`<div class="task off"><span class="box"></span><span><b>샘터 쉬는 날</b><small>${o.hol?esc(o.hol):'주말'}</small></span></div>`;
-  const rows=(on('e')?t('e',st.e[o.k],'데일리 필로소피',`${o.m}월 ${o.d}일 글`):'')+samRow+(on('h')?t('h',st.h[o.k],'한자 공부','새 글자 + 복습')+'<a class="go" href="../">한자 외우기 →</a>':'');
+  const rows=(on('e')?t('e',st.e[o.k],'데일리 필로소피',`${o.m}월 ${o.d}일 글`):'')+samRow+(!on('h')?'':o.work?t('h',st.h[o.k],o.hj?`한자 ${o.hj}일차`:'한자 복습',o.hj?`${o.hj<=HJ6?'6급':'5급'} 범위 · 새 글자 ${HJ_PER}자 + 복습`:'복습·시험대비')+'<a class="go" href="../">한자 외우기 →</a>':`<div class="task off"><span class="box"></span><span><b>한자 쉬는 날</b><small>${o.hol?esc(o.hol):'주말'}</small></span></div>`);
   return rows?`<div class="tasks">${rows}</div>`:NONE;
 }
 function evList(o){const ev=events(o);const hol=o.hol?[['hol',o.hol]]:[];const all=hol.concat(ev);
@@ -291,15 +294,15 @@ function drawCal(){
     const ev=events(o).filter(e=>e[0]==='ex');
     return`<button class="day${o.w===0?' sun':o.w===6?' sat':''}${o.hol?' hol':''}${o.k===k?' today':''}" data-day="${o.k}" aria-label="${label(o)}${o.hol?' '+o.hol:''}">
       <span class="dn">${o.d}</span>${o.hol?`<span class="hn">${esc(o.hol)}</span>`:''}
-      <span class="marks">${ev.map(e=>`<span class="mk ev">${esc(e[1].replace(' 기간',''))}</span>`).join('')}${on('e')?`<span class="mk${st.e[o.k]?' done':''}">영</span>`:''}${on('s')&&o.sam?`<span class="mk${st.s[o.k]?' done':''}">샘${o.sam}</span>`:''}${on('h')?`<span class="mk${st.h[o.k]?' done':''}">한</span>`:''}</span></button>`})).join('');
+      <span class="marks">${ev.map(e=>`<span class="mk ev">${esc(e[1].replace(' 기간',''))}</span>`).join('')}${on('e')?`<span class="mk${st.e[o.k]?' done':''}">영</span>`:''}${on('s')&&o.sam?`<span class="mk${st.s[o.k]?' done':''}">샘${o.sam}</span>`:''}${on('h')&&o.work?`<span class="mk${st.h[o.k]?' done':''}">한${o.hj||''}</span>`:''}</span></button>`})).join('');
   const hols=ds.filter(o=>o.hol).map(o=>`${o.d}일(${WD[o.w]}) ${esc(o.hol)}`).join(' · ');
-  const sm=ds.filter(o=>o.sam);
+  const sm=ds.filter(o=>o.sam),hm=ds.filter(o=>o.hj);
   const goals=(GOALS[curM]||[]).filter(([c])=>on(c)).map(([c,s])=>`<li>${esc(s)}</li>`).join('');
   $('v-cal').innerHTML=`<div class="mbar"><button class="nav" id="mPrev" aria-label="이전 달"${curM===1?' disabled':''}>${IC.l}</button><h1>${YEAR}년 ${curM}월</h1><button class="nav" id="mNext" aria-label="다음 달"${curM===12?' disabled':''}>${IC.r}</button></div>
   <div class="cal">${[...WD].map((w,i)=>`<div class="wh${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('')}${cells}</div>
   <div class="card" style="margin-top:14px"><h3>${curM}월</h3><ul>
     ${on('s')?`<li>샘터: ${sm.length?`${sm[0].sam}~${sm[sm.length-1].sam}꼭지 (${sm.length}일)`:curM>SAM_END.m?'다 썼어요':'없음'}</li>`:''}
-    <li>공휴일: ${hols||'없음'}</li>${goals}</ul></div>`;
+    ${on('h')&&hm.length?`<li>한자: ${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)</li>`:''}<li>공휴일: ${hols||'없음'}</li>${goals}</ul></div>`;
   $('mPrev').onclick=()=>{if(curM>1){curM--;drawCal()}};
   $('mNext').onclick=()=>{if(curM<12){curM++;drawCal()}};
 }
@@ -309,13 +312,14 @@ function drawPlan(){
   const fm=focusDay().m,md=s=>+s.slice(5,7)+'월 '+(+s.slice(8))+'일';
   const items=m=>{const r=[];
     const sm=DAYS.filter(o=>o.m===m&&o.sam);if(sm.length)r.push(['s',`${sm[0].sam}~${sm[sm.length-1].sam}꼭지`]);
+    const hm=DAYS.filter(o=>o.m===m&&o.hj);if(hm.length)r.push(['h',`${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)`]);
     for(const e of EXAMS)if(e.month===m)r.push(['x',`${e.name}: ${e.date?md(e.date)+(e.end?' ~ '+md(e.end):''):e.guess}`]);
     for(const g of GOALS[m]||[])if(g[0]!=='x')r.push(g);
     return r.filter(([c])=>on(c))};
   const tag={h:'<span class="tag h">한자</span>',e:'<span class="tag p">영어</span>',s:'<span class="tag p">샘터</span>',a:'<span class="tag p">계획</span>',x:'<span class="tag x">시험</span>'};
   const daily=[on('e')?`<li><b>데일리 필로소피 (영문판 10주년판)</b>: 1월 1일부터 날마다 그날 글. 주말도 포함이에요.</li>`:'',
     on('s')?`<li><b>샘터 『잊지 못할 명문장』</b>: 평일 하루 1꼭지, 공휴일은 쉬어요. ${SAM_START.m}월 ${SAM_START.d}일 시작 → ${SAM_END.m}월 ${SAM_END.d}일 ${SAM_TOTAL}꼭지 완성.</li>`:'',
-    on('h')?`<li><b>한자</b>: <a href="../">한자 외우기</a>로 하루 10자 + 복습.</li>`:''].join('');
+    on('h')?`<li><b>한자</b>: 평일 하루 ${HJ_PER}자 + 복습, 공휴일은 쉬어요. 6급 300자는 1월 4일~3월 31일, 5급 200자는 6월 1일~7월 27일. 그 사이엔 복습과 시험대비. <a href="../">한자 외우기</a> 계획 탭에서 하루 글자 수를 5자로 맞춰 두세요.</li>`:''].join('');
   $('v-plan').innerHTML=`<h1 class="vt solo">1년 일정</h1>
   <div class="cols"><div class="col"><ol class="tl">${[...Array(12)].map((_,i)=>{const m=i+1,it=items(m);return`<li class="tm${m===fm?' now':''}"><span class="mn">${m}월</span>${it.length?`<ul>${it.map(([c,s])=>`<li>${tag[c]}${esc(s)}</li>`).join('')}</ul>`:'<span class="none">—</span>'}</li>`}).join('')}</ol></div>
   <div class="col">
@@ -331,7 +335,7 @@ function drawPlan(){
       <li>맨 위 체크에서 하는 것만 고르면 그것만 보여요. 같이 하는 사람마다 따로 고를 수 있어요.</li>
       <li>오늘 탭에서 그날 할 일을 체크해요. 지난날은 달력에서 날짜를 눌러 체크해요.</li>
       <li>달력 표시: <span class="mk">영</span> 데일리 필로소피, <span class="mk">샘12</span> 샘터 꼭지 번호, <span class="mk">한</span> 한자, <span class="mk done">영</span> 다 한 날.</li>
-      <li>샘터는 평일에만 1꼭지씩이라 주말·공휴일엔 번호가 없어요.</li>
+      <li>샘터와 한자는 평일에만 해서 주말·공휴일엔 표시가 없어요. <span class="mk">한12</span>는 한자 앱의 12일차예요.</li>
       <li>체크 기록은 이 기기의 이 주소에만 저장돼요. 폰과 PC를 오갈 때는 아래 '기록 옮기기'를 쓰세요.</li></ul></div></details>
     <details class="card"><summary>기록 옮기기</summary><div class="dbody"><p class="meta">지금 체크 ${cnt(st.e)+cnt(st.s)+cnt(st.h)}개</p>
       <div class="row"><button class="btn" id="bkOut">백업 코드 만들기</button><button class="btn" id="bkIn">코드로 불러오기</button></div><div id="bkBox"></div></div></details>
