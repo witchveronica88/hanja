@@ -107,7 +107,7 @@ button.mini{padding:0;cursor:pointer}
 .wrow.big{border-bottom:0;padding-top:2px}.wrow.big .wl1 .han{font-size:36px}.wrow.big .wl1 .wr{font-size:20px}.wrow.big .wl2{font-size:16px;color:var(--ink)}
 .fine{font-size:13px;color:var(--mute);margin:12px 0 0;line-height:1.5}
 .idet .idh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 14px}.idet .idh .han{font-size:28px}.idet .idh b{font-size:20px;font-weight:600}
-.idf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.ids .wrow:last-child{border-bottom:0;padding-bottom:2px}
 .isel{box-shadow:0 0 0 2px var(--red) inset}
 .todo{display:flex;align-items:center;gap:14px;background:var(--pribg);border-radius:20px;padding:16px 18px}
 .todo .tn{font-size:34px;font-weight:600;line-height:1;color:var(--link)}
@@ -2194,7 +2194,6 @@ const C6=C.filter(c=>c[2]>=60),S6=new Set(C6.map(c=>c[0])),W150=new Set(C.filter
 const nLearned=()=>AC.filter(c=>st.L[c[0]]).length;
 const scope=lv=>lv>=70?'6급 시험: 읽기·쓰기':lv>=60?'6급 시험: 읽기만':'5급 시험: 읽기만';
 const scopeNote=lv=>lv>=70?'6급 시험에서 읽고, 직접 써야 하는 글자예요.':lv>=60?'6급 시험에서는 읽기만 나와요(쓰기는 5급에서).':'5급 시험에서 읽기만 나와요.';
-const meta=c=>[LV[c[2]],c[3]?`${c[3]}부 ${c[4]}획`:'',scope(c[2])].filter(Boolean).join(' · ');
 const inSet=(s,set)=>[...s].every(h=>set.has(h));
 /* 문서에 뜻이 없어 직접 채운 성어: 뜻 끝의 "(보충)"은 떼고, 작은 회색 글씨로만 알린다 */
 const IBO=new Set();I.forEach(i=>{if(/ \(보충\)$/.test(i[2])){i[2]=i[2].replace(/ \(보충\)$/,'');IBO.add(i[0])}});
@@ -2231,7 +2230,6 @@ function build(){LES=[];for(const lv of ACT){const cs=C.filter(c=>c[2]===lv),k=M
 const isDone=l=>l.cs.every(c=>st.L[c[0]]);
 const doneOn=l=>isDone(l)?Math.max(...l.cs.map(c=>st.L[c[0]][2])):-1;
 const nextIdx=()=>LES.findIndex(l=>!isDone(l));
-const lesOf=h=>LES.find(l=>l.cs.some(c=>c[0]===h));
 function plan(){const t=today(),s=LES.some(l=>doneOn(l)===t)?t+1:t,m=new Map();let k=0;for(const l of LES)if(!isDone(l))m.set(l.i,s+k++);return m}
 const due=()=>{const t=today();return Object.entries(st.L).filter(([h,r])=>ASET.has(h)&&r[0]<IV.length&&t>=r[1]+IV[r[0]]).sort((a,b)=>a[1][1]-b[1][1]).map(([h])=>byH.get(h)).filter(Boolean)};
 function drawHead(){const s=streak(),e=$('streak');e.hidden=!s;e.textContent=`연속 ${s}일`}
@@ -2326,7 +2324,7 @@ function runCards(box,list,o){
     const c=q[0],h=c[0],ex=exOf(h).slice(0,8);o.p&&o.p(total-q.length,total);
     g('.cp').textContent=o.repeat?`남은 카드 ${q.length}장`:`${total-q.length+1} / ${total}`;
     g('.ch').textContent=h;g('.bch').textContent=h;g('.hun').textContent=c[1];
-    g('.cw').innerHTML=ex.map(v=>exChip(v,h)).join('');g('.exl').hidden=!ex.length;g('.exn').textContent=[meta(c),outFine(ex.map(v=>v[0])),ex.length?'단어를 누르면 풀이가 나와요':''].filter(Boolean).join(' · ');show(false)}
+    g('.cw').innerHTML=ex.map(v=>exChip(v,h)).join('');g('.exl').hidden=!ex.length;g('.exn').textContent=ex.length?'단어를 누르면 풀이가 나와요':'';show(false)}
   function markC(k){if(locked())return;lock(280);const c=q.shift();if(!c)return;o.onMark&&o.onMark(c,k);if(k)yes++;else{no.push(c);if(o.repeat)q.push(c)}draw()}
   const flip=()=>show(g('.bk').hidden);
   g('.card2').onclick=flip;g('.bhead').onclick=flip;KEYH=kh;draw();
@@ -2600,20 +2598,14 @@ $('yHide').onchange=e=>$('yG').classList.toggle('hide',e.target.checked);
 
 /* 누른 한자 바로 밑에 펼치는 설명 */
 const wordRow=(w,r,m,h,cls='')=>`<div class="wrow${cls}"><div class="wl1"><span class="han">${wHan(w,h)}</span><span class="wr">${esc(r)}</span></div><div class="wlh">${hunHtml(w,r,h)}</div><div class="wl2">${esc(m)}</div></div>`;
-const outFine=list=>list.some(x=>!inSet(x,ASET))?`흐린 글자는 ${st.goal===5?'5급':'6급'} 시험 범위 밖`:'';
 function charDetail(h,hun){
-  const c=byH.get(h);if(!c)return'';const y=yakOf.get(h),ids=idiomsOf(h),l=lesOf(h),r=st.L[h],ws=exOf(h).slice(0,8),on=wrong.has(h);
-  const fine=[meta(c),c[5]?'훈음은 직접 채움(공식 배정표로 확인)':'',l?`${l.i+1}일차 글자`:'',r?`${md(r[2])}에 배움`:'',outFine(ws.map(w=>w[0])),ids.some(i=>IBO.has(i[0]))?'사자성어 뜻 일부는 직접 보충':''].filter(Boolean).join(' · ');
+  const c=byH.get(h);if(!c)return'';const y=yakOf.get(h),ids=idiomsOf(h),ws=exOf(h).slice(0,8);
   return`${hun?`<p class="idh"><span class="han">${esc(h)}</span><b>${esc(c[1])}</b></p>`:''}
     ${ws.length?`<section class="ids"><h4 class="idt">자주 쓰는 말</h4>${ws.map(w=>wordRow(w[0],w[1],w[2],h)).join('')}</section>`:''}
     ${ids.length?`<section class="ids"><h4 class="idt">사자성어</h4>${ids.map(i=>wordRow(i[0],i[1],i[2],h)).join('')}</section>`:''}
     ${y&&st.goal===5?`<section class="ids"><h4 class="idt">약자</h4><div class="wrow"><div class="wl1"><span class="han">${esc(y[2]||'—')}</span></div>${y[4]?`<div class="wl2">${esc(y[4])}</div>`:''}</div></section>`:''}
-    <p class="fine">${esc(fine)}</p>
-    <div class="idf"><button class="btn sm${on?'':' bad'}" data-wtog="${esc(h)}">${on?'틀린 글자에서 빼기':'틀린 글자에 넣기'}</button><button class="btn sm" data-close>접기</button></div>`}
-function wordDetail(wd,ctx=''){const w=EXW.get(wd);if(!w)return'';const fine=outFine([w[0]]);
-  return`${wordRow(w[0],w[1],w[2],ctx,' big')}
-    ${fine?`<p class="fine">${fine}</p>`:''}
-    <div class="idf"><button class="btn sm" data-close>접기</button></div>`}
+`}
+function wordDetail(wd,ctx=''){const w=EXW.get(wd);return w?wordRow(w[0],w[1],w[2],ctx,' big'):''}
 function closeDetails(){document.querySelectorAll('.idet').forEach(e=>e.remove());document.querySelectorAll('.isel').forEach(e=>{e.classList.remove('isel');e.setAttribute('aria-expanded','false')})}
 function toggleDetail(a,html){
   const key=a.dataset.sheet||a.dataset.word||a.dataset.h||'',box=a.parentElement,open=document.querySelector('.idet'),same=open&&open.parentElement===box&&open.dataset.for===key;
@@ -2660,8 +2652,6 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-mock]')){startSession({type:'mock',back:'exam',run:runMock});return}
   const d=e.target.closest('[data-dr]');if(d){const k=d.dataset.dr;startSession({type:'drill',back:'exam',run(){runDrill(k)}});return}
   if(e.target.closest('[data-wrong]')){st.ps='wrong';save();go('practice');return}
-  if(e.target.closest('[data-close]')){closeDetails();return}
-  const wt=e.target.closest('[data-wtog]');if(wt){const h=wt.dataset.wtog,on=!wrong.has(h);setWrong(h,on);wt.textContent=on?'틀린 글자에서 빼기':'틀린 글자에 넣기';wt.classList.toggle('bad',!on);document.querySelectorAll(`.tile[data-h="${h}"]`).forEach(t=>t.classList.toggle('wr',on));return}
   if(e.target.closest('.idet'))return;
   const s=e.target.closest('[data-sheet]');if(s){toggleDetail(s,charDetail(s.dataset.sheet,s.dataset.hun==='1'));return}
   const w=e.target.closest('[data-word]');if(w){toggleDetail(w,wordDetail(w.dataset.word,w.dataset.ctx||''));return}
