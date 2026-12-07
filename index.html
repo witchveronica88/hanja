@@ -95,6 +95,19 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .hero .btn{margin-top:16px}
 .minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .mini{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--red);border-radius:3px;color:var(--ink);font-size:clamp(24px,7.6vw,42px);background:linear-gradient(var(--guide),var(--guide)) center/100% 1px no-repeat,linear-gradient(var(--guide),var(--guide)) center/1px 100% no-repeat,var(--paper)}
+button.mini{padding:0;cursor:pointer}
+.idet{position:relative;grid-column:1/-1;flex:0 0 100%;width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:16px;padding:14px 16px 12px;margin:6px 0 4px;box-shadow:0 4px 14px rgba(0,0,0,.09);text-align:left;font:400 15px/1.55 "IBM Plex Sans KR",system-ui,sans-serif;letter-spacing:0;animation:idet .18s ease;-webkit-user-select:text;user-select:text}
+.idet::before{content:"";position:absolute;top:-8px;left:calc(var(--ax,50%) - 7px);width:13px;height:13px;background:var(--bg);border-left:1.5px solid var(--line);border-top:1.5px solid var(--line);transform:rotate(45deg)}
+@keyframes idet{from{opacity:0;transform:translateY(-4px)}}
+.idet .idh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;margin:0 0 2px}.idet .idh .han{font-size:28px}.idet .idh b{font-size:20px;font-weight:600}
+.idet .idm{margin:2px 0 8px;font-size:16px}
+.idet h4{font-size:13px;color:var(--mute);margin:12px 0 2px;font-weight:600}
+.idet .ln{padding:6px 0;border-top:1px solid var(--line);font-size:15px}
+.idet .ln .han{font-size:19px;margin-right:6px}
+.idet .ln small{color:var(--mute);font-size:14px}
+.idet .meta{margin:2px 0}
+.idf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.isel{box-shadow:0 0 0 2px var(--red) inset}
 .todo{display:flex;align-items:center;gap:14px;background:var(--pribg);border-radius:20px;padding:16px 18px}
 .todo .tn{font-size:34px;font-weight:600;line-height:1;color:var(--link)}
 .todo div{flex:1}.todo b{display:block;font-size:17px}.todo small{color:var(--mute);font-size:14px}
@@ -2301,9 +2314,9 @@ function drawToday(){
   let hero;
   if(ni<0)hero=`<div class="hero"><p class="hk">축하해요</p><h2 class="ht">${AC.length}자를 모두 배웠어요</h2><p class="hs">${st.goal===6?'이제 시험대비에서 기출 유형과 모의고사로 실력을 다져요.':'이제 연습과 시험대비로 다져요.'}</p><a class="btn light big" href="#exam">시험대비 하러 가기</a></div>`;
   else{const l=LES[ni],dn=todays.length;
-    hero=`<div class="hero"><p class="hk">${dn?`오늘 ${todays.map(x=>x.i+1+'일차').join('·')} 끝! 다음에 배울 글자`:'오늘의 새 한자'}</p>
+    hero=`<div class="hero"><p class="hk">${dn?`오늘 ${todays.map(x=>x.i+1+'일차').join('·')} 끝! 다음에 배울 글자`:'오늘의 새 한자'} · 글자를 누르면 뜻</p>
       <h2 class="ht">${ni+1}일차<small>${LV[l.lv]} · ${l.cs.length}자</small></h2>
-      <div class="minis">${l.cs.map(c=>`<span class="mini han">${esc(c[0])}</span>`).join('')}</div>
+      <div class="minis">${l.cs.map(c=>`<button class="mini han" data-sheet="${esc(c[0])}" data-hun="1" aria-expanded="false">${esc(c[0])}</button>`).join('')}</div>
       <p class="hs hsx">${scopeNote(l.lv)} 익히기 → 맞히기 → 퀴즈 순서로 해요.</p>
       <button class="btn ${dn?'dim':'light'} big" data-les="${ni}">${dn?'내일 분량 미리 하기':'시작하기'}</button></div>`}
   const rv=du.length?`<div class="todo"><span class="tn">${du.length}</span><div><b>복습할 글자</b><small>잊기 전에 먼저 해요</small></div><button class="btn pri" data-review>복습하기</button></div>`:'';
@@ -2498,7 +2511,7 @@ function drawList(){
   $('lG').innerHTML=html||'<p class="note">찾는 글자가 없어요.</p>';
 }
 $('lQ').oninput=drawList;$('lHide').onchange=drawList;
-$('lG').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if($('lHide').checked&&!t.classList.contains('open')){t.classList.add('open');return}openSheet(t.dataset.h)};
+$('lG').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if($('lHide').checked&&!t.classList.contains('open')){t.classList.add('open');return}toggleDetail(t,charDetail(t.dataset.h,true))};
 function drawPairs(){
   const op=OPP.filter(p=>inSet(p,ASET)),sm=SIM.filter(g=>inSet(g,ASET)),dp=P.map(([ax,ps])=>[ax,ps.filter(([a,b])=>inSet(a+b,ASET))]).filter(x=>x[1].length);
   $('pG').innerHTML=`<h2 class="h2s">반대(상대) 글자<small>시험 56~58번</small></h2><div class="pairs">${op.map(p=>`<button class="pair" data-open>${esc(p[0])}<i>↔</i><span class="b">${esc(p[1])}</span></button>`).join('')}</div>
@@ -2513,20 +2526,39 @@ function drawYak(){$('yG').innerHTML=['8급','7급II','7급','6급II','6급','5�
   return`<h2 class="h2s">${g.replace('II','Ⅱ')}<small>${ys.length}자</small></h2><div class="ygrid">${ys.map(y=>`<button class="yk" data-open><span class="han">${esc(y[0])}</span><i>→</i>${y[2]?`<span class="han b">${esc(y[2])}</span>`:`<span class="b note">${esc(y[4])}<br>교재 확인</span>`}<span class="yh">${esc(byH.get(y[0])?.[1]||y[1])}</span></button>`).join('')}</div>`}).join('')}
 $('yHide').onchange=e=>$('yG').classList.toggle('hide',e.target.checked);
 
-/* 자세히 */
-function openSheet(h){
-  const c=byH.get(h);if(!c)return;const y=yakOf.get(h),ids=idiomsOf(h),l=lesOf(h),r=st.L[h],ws=exOf(h).slice(0,10);
-  $('panel').innerHTML=`<div class="psc"><div class="shtop"><div class="cell"><span class="han">${esc(h)}</span></div><div><div class="hun">${esc(c[1])}</div><p class="meta">${esc(meta(c))}${c[5]?' · 훈음 보충(공식표 확인)':''}</p><p class="meta">${l?`${l.i+1}일차 글자 · `:''}${r?`${md(r[2])}에 배웠어요`:'아직 안 배웠어요'}</p></div></div>
-    <div class="shs">${ws.length?`<h4>자주 쓰는 말</h4>${ws.map(w=>`<div class="ln"><span class="han">${wHan(w[0],h)}</span>${esc(w[1])} <small>· ${esc(w[2])}</small></div>`).join('')}${outNote(ws)?`<p class="meta">${outNote(ws)}</p>`:''}`:''}
+/* 누른 한자 바로 밑에 펼치는 설명 */
+function charDetail(h,hun){
+  const c=byH.get(h);if(!c)return'';const y=yakOf.get(h),ids=idiomsOf(h),l=lesOf(h),r=st.L[h],ws=exOf(h).slice(0,8),on=wrong.has(h);
+  return`${hun?`<p class="idh"><span class="han">${esc(h)}</span><b>${esc(c[1])}</b></p>`:''}<p class="meta">${esc(meta(c))}${c[5]?' · 훈음 보충(공식표 확인)':''}</p>
+    <p class="meta">${l?`${l.i+1}일차 글자 · `:''}${r?`${md(r[2])}에 배웠어요`:'아직 안 배웠어요'}</p>
+    ${ws.length?`<h4>자주 쓰는 말</h4>${ws.map(w=>`<div class="ln"><span class="han">${wHan(w[0],h)}</span>${esc(w[1])} <small>· ${esc(w[2])}</small></div>`).join('')}${outNote(ws)?`<p class="meta">${outNote(ws)}</p>`:''}`:''}
     ${y&&st.goal===5?`<h4>약자</h4><div class="ln"><span class="han">${esc(y[2]||'—')}</span>${y[4]?esc(y[4]):''}</div>`:''}
-    ${ids.length?`<h4>사자성어</h4>${ids.map(i=>`<div class="ln"><span class="han">${esc(i[0])}</span>${esc(i[1])} <small>· ${esc(i[2])}</small></div>`).join('')}`:''}</div></div>
-    <div class="pft"><div class="row"><button class="btn${wrong.has(h)?'':' bad'}" id="sW">${wrong.has(h)?'틀린 글자 빼기':'틀린 글자에 넣기'}</button><button class="btn pri" id="sX">닫기</button></div></div>`;
-  showSheet();$('sW').onclick=()=>{setWrong(h,!wrong.has(h));closeSheet()};
+    ${ids.length?`<h4>사자성어</h4>${ids.map(i=>`<div class="ln"><span class="han">${esc(i[0])}</span>${esc(i[1])} <small>· ${esc(i[2])}</small></div>`).join('')}`:''}
+    <div class="idf"><button class="btn sm${on?'':' bad'}" data-wtog="${esc(h)}">${on?'틀린 글자에서 빼기':'틀린 글자에 넣기'}</button><button class="btn sm" data-close>접기</button></div>`}
+function wordDetail(wd){const w=EXW.get(wd);if(!w)return'';
+  return`<p class="idh"><span class="han">${esc(w[0])}</span><b>${esc(w[1])}</b></p><p class="idm">${esc(w[2])}</p>
+    ${[...w[0]].map((h,k)=>{const c=byH.get(h);return`<div class="ln"><span class="han">${esc(h)}</span>${c?`${esc(c[1])} <small>· ${LV[c[2]]}${ASET.has(h)?'':' (지금 범위 밖)'}</small>`:`${esc(w[1][k]||'')} <small>· 6급·5급 배정한자 밖 글자</small>`}</div>`}).join('')}
+    <div class="idf"><button class="btn sm" data-close>접기</button></div>`}
+function closeDetails(){document.querySelectorAll('.idet').forEach(e=>e.remove());document.querySelectorAll('.isel').forEach(e=>{e.classList.remove('isel');e.setAttribute('aria-expanded','false')})}
+function toggleDetail(a,html){
+  const key=a.dataset.sheet||a.dataset.word||a.dataset.h||'',box=a.parentElement,open=document.querySelector('.idet'),same=open&&open.parentElement===box&&open.dataset.for===key;
+  closeDetails();if(same||!html)return;
+  let last=a;for(const e of box.children)if(e!==a&&e.offsetTop===a.offsetTop&&(a.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING))last=e;
+  const d=document.createElement('div');d.className='idet';d.dataset.for=key;d.innerHTML=html;last.after(d);a.classList.add('isel');a.setAttribute('aria-expanded','true');
+  const ar=a.getBoundingClientRect(),dr=d.getBoundingClientRect();d.style.setProperty('--ax',Math.max(20,Math.min(dr.width-20,ar.left+ar.width/2-dr.left))+'px');
+  revealNear(a,d);
 }
-function openWord(wd){const w=V.find(v=>v[0]===wd);if(!w)return;
-  $('panel').innerHTML=`<div class="psc"><div style="text-align:center"><div class="han" style="font-size:64px;letter-spacing:.08em;margin:6px 0 12px">${esc(w[0])}</div><div class="hun">${esc(w[1])}</div><p class="meta">${esc(w[2])}</p></div>
-    <div class="shs"><h4>글자</h4>${[...w[0]].map((h,k)=>{const c=byH.get(h);return`<div class="ln"><span class="han">${esc(h)}</span>${c?`${esc(c[1])} <small>· ${LV[c[2]]}${ASET.has(h)?'':' (지금 범위 밖)'}</small>`:`${esc(w[1][k]||'')} <small>· 6급·5급 배정한자 밖 글자</small>`}</div>`}).join('')}</div></div>
-    <div class="pft"><button class="btn pri big" id="sX">닫기</button></div>`;showSheet()}
+/* 설명이 화면 아래로 넘치면 조금만 올려 보여 주되, 누른 글자는 화면 위에 남겨 둔다 */
+function revealNear(a,d){
+  let sp=null;for(let e=d.parentElement;e;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight){sp=e;break}}
+  const tabs=document.querySelector('.tabs'),bar=document.querySelector('.appbar');
+  const top=sp?sp.getBoundingClientRect().top+8:(bar&&bar.offsetParent?bar.getBoundingClientRect().bottom:0)+8;
+  const bottom=sp?sp.getBoundingClientRect().bottom-8:(tabs&&getComputedStyle(tabs).position==='fixed'&&tabs.offsetParent?tabs.getBoundingClientRect().top:innerHeight)-12;
+  const ar=a.getBoundingClientRect(),dr=d.getBoundingClientRect();let dy=0;
+  if(dr.bottom>bottom)dy=Math.min(dr.bottom-bottom,ar.top-top);
+  if(ar.top<top)dy=ar.top-top;
+  if(Math.abs(dy)>1){const o={top:dy,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'};sp?sp.scrollBy(o):scrollBy(o)}
+}
 function confirmBox(title,body,yes,fn){$('panel').innerHTML=`<div class="psc"><h3 style="margin:4px 0 8px;font-size:19px">${esc(title)}</h3><p style="margin:0">${esc(body)}</p></div><div class="pft"><div class="row"><button class="btn" id="sX">취소</button><button class="btn pri" id="sY">${esc(yes)}</button></div></div>`;showSheet();$('sY').onclick=()=>{closeSheet();fn()}}
 let lastFocus=null;
 function showSheet(){lastFocus=document.activeElement;$('sheet').hidden=false;$('sX').onclick=closeSheet;$('sX').focus()}
@@ -2553,8 +2585,11 @@ document.addEventListener('click',e=>{
   if(e.target.closest('[data-mock]')){startSession({type:'mock',back:'exam',run:runMock});return}
   const d=e.target.closest('[data-dr]');if(d){const k=d.dataset.dr;startSession({type:'drill',back:'exam',run(){runDrill(k)}});return}
   if(e.target.closest('[data-wrong]')){st.ps='wrong';save();go('practice');return}
-  const s=e.target.closest('[data-sheet]');if(s){openSheet(s.dataset.sheet);return}
-  const w=e.target.closest('[data-word]');if(w){openWord(w.dataset.word);return}
+  if(e.target.closest('[data-close]')){closeDetails();return}
+  const wt=e.target.closest('[data-wtog]');if(wt){const h=wt.dataset.wtog,on=!wrong.has(h);setWrong(h,on);wt.textContent=on?'틀린 글자에서 빼기':'틀린 글자에 넣기';wt.classList.toggle('bad',!on);document.querySelectorAll(`.tile[data-h="${h}"]`).forEach(t=>t.classList.toggle('wr',on));return}
+  if(e.target.closest('.idet'))return;
+  const s=e.target.closest('[data-sheet]');if(s){toggleDetail(s,charDetail(s.dataset.sheet,s.dataset.hun==='1'));return}
+  const w=e.target.closest('[data-word]');if(w){toggleDetail(w,wordDetail(w.dataset.word));return}
   const o=e.target.closest('[data-open]');if(o)o.classList.toggle('open');
 });
 document.addEventListener('keydown',e=>{
