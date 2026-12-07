@@ -181,7 +181,7 @@ body.focus main{padding:0}
 .dock{flex:none;padding:10px 0 calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;background:var(--bg)}
 .dock:empty{display:none}
 .steps{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 12px}
-.steps span{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--sf);color:var(--mute)}
+.steps button{font:inherit;font-size:13px;padding:4px 11px;min-height:28px;border:0;border-radius:999px;background:var(--sf);color:var(--mute);cursor:pointer}
 .steps .ok{color:var(--link)}.steps .on{background:var(--ink);color:var(--bg);font-weight:600}
 .pt{font-size:24px;margin:0 0 4px;font-weight:600}.pt small{font-size:15px;color:var(--mute);font-weight:400;margin-left:4px}
 .ptitle{text-align:center;color:var(--mute);font-size:15px;margin:0 0 4px;line-height:1.5}
@@ -2209,7 +2209,7 @@ const hunList=(w,r)=>{const ws=[...w],rs=[...(r||'')];return ws.map((x,k)=>hunOf
 const hunPlain=(w,r)=>hunList(w,r).join(' + ');
 const hunHtml=(w,r,h)=>{const hs=hunList(w,r);return[...w].map((x,k)=>{const t=esc(hs[k]||x);return x===h?`<b class="me">${t}</b>`:ASET.has(x)?t:`<span class="out">${t}</span>`}).join('<i class="pl">+</i>')};
 const wHan=(w,h)=>[...w].map(x=>x===h?`<b class="me">${esc(x)}</b>`:ASET.has(x)?esc(x):`<i class="out">${esc(x)}</i>`).join('');
-const exChip=(v,h)=>`<button class="exc" data-word="${esc(v[0])}" data-ctx="${esc(h)}"><span class="han">${wHan(v[0],h)}</span><span class="er">${esc(v[1])}</span></button>`;
+const exChip=(v,h)=>`<button class="exc" data-word="${esc(v[0])}" data-ctx="${esc(h)}"><span class="han">${wHan(v[0],h)}</span></button>`;
 const outNote=list=>list.some(v=>!inSet(v[0],ASET))?`흐린 글자는 ${st.goal===5?'5급':'6급'} 시험 범위 밖이에요.`:'';
 const setWrong=(h,w)=>{w?wrong.add(h):wrong.delete(h);save()};
 function act(){const t=today();if(!st.act.includes(t))st.act=[...st.act,t].slice(-400);save()}
@@ -2330,7 +2330,7 @@ function runItems(box,qs,o={}){
   const g=s=>box.querySelector(s),dock=g('.dock'),stg=g('.stage');
   const kh=e=>{const q=qs[i];if(!q)return;if(q.k==='mc'&&!done&&/^[1-4]$/.test(e.key))ans(+e.key-1);else if(e.key==='Enter'&&done){e.preventDefault();next()}};
   const tm=()=>{const s=Math.max(0,Math.round((end-Date.now())/1000));prog(null,`${Math.min(i+1,qs.length)} / ${qs.length} · ${s?`${s/60|0}:${String(s%60).padStart(2,'0')}`:'시간 끝'}`)};
-  if(o.secs){clearInterval(tick);tick=setInterval(()=>{if(!box.isConnected){clearInterval(tick);return}tm()},1000)}
+  if(o.secs){clearInterval(tick);tick=setInterval(()=>{if(!stg.isConnected){clearInterval(tick);return}tm()},1000)}
   if(o.stop&&$('pStop')){$('pStop').hidden=false;$('pStop').onclick=()=>{if(locked())return;clearTimeout(t);if(done)i++;finish()}}
   function draw(){done=false;if(i>=qs.length)return finish();lock(250);
     const q=qs[i];o.p&&o.p(i,qs.length);if(o.secs)tm();
@@ -2359,7 +2359,7 @@ function runItems(box,qs,o={}){
     if(ok){mkDock(dock,[['다음','pri',next]]);t=setTimeout(next,o.quiet?650:1000)}
     else{const inp=g('.qin');if(inp)inp.blur();mkDock(dock,q.k==='in'&&v!=null?[['내 답도 맞아요','',override],['다음','pri',next]]:[['다음','pri',next]]);lock(400)}}
   function override(){const q=qs[i];if(!q||q.ok)return;q.ok=true;sc++;bad.splice(bad.indexOf(q),1);o.onAns&&o.onAns(q,true);const fb=g('.fbl');fb.className='fbl good';fb.innerHTML=`<b>맞음으로 바꿨어요</b>${esc(q.fb)}${q.fh?`<small class="fbh">${esc(q.fh)}</small>`:''}`;mkDock(dock,[['다음','pri',next]])}
-  function next(){clearTimeout(t);if(!box.isConnected||!done)return;i++;draw()}
+  function next(){clearTimeout(t);if(!stg.isConnected||!done)return;i++;draw()}
   function finish(){if(KEYH===kh)KEYH=null;clearInterval(tick);if($('pStop'))$('pStop').hidden=true;o.onEnd({sc,bad,total:Math.min(i,qs.length),qs:qs.slice(0,i)})}
   g('.qa').onclick=e=>{const b=e.target.closest('[data-k]');if(b)ans(+b.dataset.k)};
   KEYH=kh;draw();
@@ -2439,8 +2439,9 @@ function lessonQs(l){const mx=LVS.indexOf(l.lv),src=C.filter(c=>LVS.indexOf(c[2]
 function runLesson(S){
   const l=S.l,mx=LVS.indexOf(l.lv),hasW=l.lv>=(st.goal===6?70:60),steps=['익히기','카드','퀴즈',...(hasW?['쓰기']:[])],box=$('pBody');
   const p=(i,n)=>prog(((S.step-1)+(n?i/n:0))/steps.length,`${l.i+1}일차`);
-  const head=`<div class="steps">${steps.map((s,k)=>`<span class="${k+1===S.step?'on':k+1<S.step?'ok':''}">${k+1}. ${s}</span>`).join('')}</div>`;
-  p(0,1);scrollTo(0,0);
+  const head=`<div class="steps">${steps.map((s,k)=>`<button data-step="${k+1}" class="${k+1===S.step?'on':k+1<S.step?'ok':''}"${k+1===S.step?' aria-current="step"':''}>${k+1}. ${s}</button>`).join('')}</div>`;
+  p(0,1);scrollTo(0,0);KEYH=null;
+  box.onclick=e=>{const b=e.target.closest('[data-step]');if(!b||!box.contains(b))return;const k=+b.dataset.step;if(k===S.step)return;S.step=k;runLesson(S)};
   if(S.step===1){box.innerHTML=`<div class="stage">${head}<h1 class="pt">새 한자 ${l.cs.length}자<small>${LV[l.lv]}</small></h1>
       <div class="learn">${l.cs.map(c=>`<button class="li" data-sheet="${esc(c[0])}"><span class="mini han">${esc(c[0])}</span><span class="lh">${esc(c[1])}</span></button>`).join('')}</div></div>
       <div class="dock"><button class="btn pri big" id="toS2">카드로 외우기</button></div>`;
@@ -2448,7 +2449,7 @@ function runLesson(S){
   else if(S.step===2)runCards(box,shuf(l.cs.slice()),{repeat:true,max:mx,head,p,onEnd:()=>{S.step=3;runLesson(S)}});
   else if(S.step===3){const qs=lessonQs(l),need=Math.ceil(qs.length*.8);S.need=need;
     runItems(box,qs,{head,title:`통과 기준 ${need}개`,p,onAns:(q,ok)=>q.c&&setWrong(q.c[0],!ok),onEnd:r=>lessonEnd(S,r)})}
-  else runWrite(box,shuf(l.cs.slice()),{head,p,onGrade:(c,ok)=>setWrong(c[0],!ok),onEnd:()=>endScreen({stamp:true,title:`${l.i+1}일차 완료`,btns:nextBtns(l,true)})});
+  else runWrite(box,shuf(l.cs.slice()),{head,p,onGrade:(c,ok)=>setWrong(c[0],!ok),onEnd:()=>endScreen({stamp:isDone(l),title:isDone(l)?`${l.i+1}일차 완료`:'쓰기 완료',btns:nextBtns(l,true)})});
 }
 function nextBtns(l,first){const n=LES[l.i+1],b=[['오늘 화면으로',first?'pri':'',quit]];if(n)b.push([`${n.i+1}일차도 하기`,'',()=>openLesson(n.i)]);return b}
 function lessonEnd(S,r){
