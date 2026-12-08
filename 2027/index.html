@@ -184,12 +184,14 @@ const YEAR=2027;
 const SAM_TOTAL=100;              // 샘터 『잊지 못할 명문장』 꼭지 수
 // 한자: 평일(공휴일 빼고) 하루 5자. 6급 300자 = 1~60일차, 5급 200자 = 61~100일차(H5_START부터)
 const HJ_PER=5,HJ6=60,HJ_ALL=100,H5_START='06-01';
-// 시험·접수 날짜: 공고가 나오면 date에 'YYYY-MM-DD'를 넣어요. 접수는 end도 넣어요.
-const EXAMS=[
-  {name:'6급 접수',month:4,date:null,end:null,guess:'4월 하순 예상'},
-  {name:'6급 시험',month:5,date:null,guess:'5월 하순 예상'},
-  {name:'5급 접수',month:10,date:null,end:null,guess:'10월 하순 예상'},
-  {name:'5급 시험',month:11,date:null,guess:'11월 하순 예상'}];
+// 한자 시험 (한국어문회 공고). site: 경기 고사장 목록 ('확정 전'이면 접수 전에 다시 확인)
+const TESTS=[
+  {lv:'6급',no:117,reg:['2027-04-26','2027-04-30'],day:'2027-05-29',res:'2027-06-25',site:'확정 전'},
+  {lv:'5급',no:119,reg:['2027-10-18','2027-10-22'],day:'2027-11-13',res:'2027-12-10',site:'확정 전'}];
+const EXAMS=TESTS.flatMap(t=>[
+  {name:t.lv+' 접수',date:t.reg[0],end:t.reg[1]},
+  {name:t.lv+' 시험',no:t.no,date:t.day},
+  {name:t.lv+' 발표',date:t.res}]).map(e=>({...e,month:+e.date.slice(5,7)}));
 // 2027년 공휴일 (우주항공청 월력요항을 정리한 육아크루·KHolidayz 기준, 2026년 12월 7일 확인)
 const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 연휴','02-09':'대체공휴일','03-01':'삼일절',
   '05-01':'노동절','05-03':'대체공휴일','05-05':'어린이날','05-13':'부처님오신날','06-06':'현충일',
@@ -198,17 +200,16 @@ const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 �
   '10-09':'한글날','10-11':'대체공휴일','12-25':'성탄절','12-27':'대체공휴일'};
 // 월별 목표 (h 한자 · x 시험 · e 영어 필사 · s 샘터 · a 모두)
 const GOALS={
-  1:[['h','6급 한자 시작 · 평일 하루 5자 + 복습'],['h','월말: 한국어문회 누리집에서 2027년 시험 일정 확인']],
+  1:[['h','6급 한자 시작 · 평일 하루 5자 + 복습']],
   2:[['h','평일 하루 5자 계속 (7급·6급Ⅱ)']],
   3:[['h','3월 31일 6급 300자 다 배우기']],
-  4:[['h','시험대비 탭에서 유형별 연습, 쓰기 150자'],['h','모의고사 주 2회'],['x','하순: 6급 접수']],
-  5:[['h','기출 5회분 이상을 50분에 맞춰 풀기'],['x','하순: 6급 시험'],['s','5월 31일 샘터 100꼭지 완성']],
+  4:[['x','접수 전 경기 고사장 목록 확인'],['h','시험대비 탭에서 유형별 연습, 쓰기 150자'],['h','모의고사 주 2회']],
+  5:[['h','기출 5회분 이상을 50분에 맞춰 풀기'],['s','5월 31일 샘터 100꼭지 완성']],
   6:[['h','6월 1일 "5급 한자도 보기" 켜고 평일 하루 5자'],['s','샘터 다 쓴 뒤 무엇을 쓸지 정하기']],
   7:[['h','7월 27일 5급 200자 다 배우기']],
   8:[['h','5급 복습, 약자, 늘어난 쓰기 범위']],
   9:[['h','5급 기출 유형 연습']],
-  10:[['h','모의고사 주 2회'],['x','하순: 5급 접수']],
-  11:[['x','하순: 5급 시험']],
+  10:[['x','접수 전 경기 고사장 목록 확인'],['h','모의고사 주 2회']],
   12:[['e','12월 31일 데일리 필로소피 365편 완성'],['a','2028년 계획 세우기']]};
 /* ─────────────────────────────────────────────────────────────── */
 
@@ -216,6 +217,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const p2=n=>String(n).padStart(2,'0');
 const WD='일월화수목금토';
+const md=s=>+s.slice(5,7)+'월 '+(+s.slice(8))+'일';
+const exWhen=e=>e.end?(e.end.slice(5,7)===e.date.slice(5,7)?md(e.date).slice(0,-1)+'~'+(+e.end.slice(8))+'일':md(e.date)+' ~ '+md(e.end)):`${md(e.date)}(${WD[new Date(e.date+'T00:00').getDay()]})`;
+const exName=e=>e.no?`${e.name}(제${e.no}회)`:e.name;
+const exLi=e=>`<li><b>${esc(exName(e))}</b>: ${esc(exWhen(e))}</li>`;
 const IC={check:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
   l:'<svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg>',r:'<svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg>'};
 
@@ -275,8 +280,8 @@ function drawToday(){
   const late=on('s')?DAYS.filter(x=>x.sam&&x.i<upto&&!st.s[x.k]).map(x=>x.sam):[];
   const stat=(n,tot,unit,name)=>`<div class="stat"><b>${n}<small>${tot?' /'+tot:unit}</small></b><small>${name}</small><div class="track"><i style="width:${Math.min(1,n/(tot||DAYS.length))*100}%"></i></div></div>`;
   const stats=(on('e')?stat(cnt(st.e),DAYS.length,'','영어 필사'):'')+(on('s')?stat(cnt(st.s),SAM_TOTAL,'','샘터 꼭지'):'')+(on('h')?stat(cnt(st.h),0,'일','한자 공부'):'');
-  const g=(GOALS[o.m]||[]).filter(([c])=>on(c)&&c!=='x').map(([c,s])=>`<li>${esc(s)}</li>`).join('');
-  const exm=on('h')?EXAMS.filter(e=>e.month===o.m).map(e=>`<li><b>${esc(e.name)}</b>: ${e.date?esc(+e.date.slice(5,7)+'월 '+(+e.date.slice(8))+'일'):esc(e.guess)}</li>`).join(''):'';
+  const g=(GOALS[o.m]||[]).filter(([c])=>on(c)).map(([c,s])=>`<li>${esc(s)}</li>`).join('');
+  const exm=on('h')?EXAMS.filter(e=>e.month===o.m).map(exLi).join(''):'';
   $('v-today').innerHTML=`${canStore?'':'<p class="note">이 화면에서는 체크가 저장되지 않아요. GitHub 주소에서 열어 주세요.</p>'}
   <p class="date">${pre?`2027년까지 D-${dd} · 미리 보기`:post?'2027년 끝 · 수고했어요':label(o)}</p><h1 class="vt">${pre?'1월 1일 할 일':'오늘 할 일'}</h1>
   <div class="cols"><div class="col">${taskList(o)}${evList(o)}
@@ -302,19 +307,19 @@ function drawCal(){
   <div class="cal">${[...WD].map((w,i)=>`<div class="wh${i===0?' sun':i===6?' sat':''}">${w}</div>`).join('')}${cells}</div>
   <div class="card" style="margin-top:14px"><h3>${curM}월</h3><ul>
     ${on('s')?`<li>샘터: ${sm.length?`${sm[0].sam}~${sm[sm.length-1].sam}꼭지 (${sm.length}일)`:curM>SAM_END.m?'다 썼어요':'없음'}</li>`:''}
-    ${on('h')&&hm.length?`<li>한자: ${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)</li>`:''}<li>공휴일: ${hols||'없음'}</li>${goals}</ul></div>`;
+    ${on('h')&&hm.length?`<li>한자: ${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)</li>`:''}${on('h')?EXAMS.filter(e=>e.month===curM).map(exLi).join(''):''}<li>공휴일: ${hols||'없음'}</li>${goals}</ul></div>`;
   $('mPrev').onclick=()=>{if(curM>1){curM--;drawCal()}};
   $('mNext').onclick=()=>{if(curM<12){curM++;drawCal()}};
 }
 
 /* 1년 일정 */
 function drawPlan(){
-  const fm=focusDay().m,md=s=>+s.slice(5,7)+'월 '+(+s.slice(8))+'일';
+  const fm=focusDay().m;
   const items=m=>{const r=[];
     const sm=DAYS.filter(o=>o.m===m&&o.sam);if(sm.length)r.push(['s',`${sm[0].sam}~${sm[sm.length-1].sam}꼭지`]);
     const hm=DAYS.filter(o=>o.m===m&&o.hj);if(hm.length)r.push(['h',`${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)`]);
-    for(const e of EXAMS)if(e.month===m)r.push(['x',`${e.name}: ${e.date?md(e.date)+(e.end?' ~ '+md(e.end):''):e.guess}`]);
-    for(const g of GOALS[m]||[])if(g[0]!=='x')r.push(g);
+    for(const e of EXAMS)if(e.month===m)r.push(['x',`${exName(e)}: ${exWhen(e)}`]);
+    for(const g of GOALS[m]||[])r.push(g);
     return r.filter(([c])=>on(c))};
   const tag={h:'<span class="tag h">한자</span>',e:'<span class="tag p">영어</span>',s:'<span class="tag p">샘터</span>',a:'<span class="tag p">계획</span>',x:'<span class="tag x">시험</span>'};
   const daily=[on('e')?`<li><b>데일리 필로소피 (영문판 10주년판)</b>: 1월 1일부터 날마다 그날 글. 주말도 포함이에요.</li>`:'',
@@ -325,8 +330,9 @@ function drawPlan(){
   <div class="col">
     ${daily?`<details class="card"><summary>매일 하는 일</summary><div class="dbody"><ul>${daily}</ul></div></details>`:''}
     ${on('h')?`<details class="card"><summary>한자 시험 일정</summary><div class="dbody">
-      <ul>${EXAMS.map(e=>`<li>${esc(e.name)}: ${e.date?esc(md(e.date)):esc(e.guess)}</li>`).join('')}</ul>
-      <p class="meta">2027년 일정은 아직 공고 전이에요(2026년 11월 기준). 2026년에는 5월 23일(토)에 시험, 4월 20~24일에 접수했어요.</p>
+      <table><thead><tr><th></th>${TESTS.map(t=>`<th>${t.lv}</th>`).join('')}</tr></thead><tbody>${[
+        ['회차',t=>`제${t.no}회`],['접수',t=>exWhen({date:t.reg[0],end:t.reg[1]})],['시험',t=>exWhen({date:t.day})],
+        ['발표',t=>exWhen({date:t.res})],['경기 고사장',t=>t.site]].map(([h,f])=>`<tr><th>${h}</th>${TESTS.map(t=>`<td>${esc(f(t))}</td>`).join('')}</tr>`).join('')}</tbody></table>
       <p class="meta">접수는 한국어문회 누리집에서만 하고, 고사장이 일찍 찰 수 있어 첫날 접수가 좋아요. 검정료 25,000원.</p></div></details>`:''}
     <details class="card"><summary>2027년 공휴일 (${Object.keys(HOL).length}일)</summary><div class="dbody">
       <table><thead><tr><th>날짜</th><th>이름</th></tr></thead><tbody>${DAYS.filter(o=>o.hol).map(o=>`<tr><td class="n">${o.m}월 ${o.d}일(${WD[o.w]})</td><td>${esc(o.hol)}</td></tr>`).join('')}</tbody></table>
