@@ -101,7 +101,8 @@ main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .ev{display:inline-flex;gap:8px;align-items:baseline;font-size:14px;background:var(--redbg);color:var(--red);border-radius:999px;padding:5px 12px;margin:0}
 .ev.hol{background:var(--pinkbg);color:var(--pri)}
 .ev.ms{background:var(--purbg);color:var(--link)}
-.rest{margin:0;padding:18px;border-radius:20px;background:var(--sf);border:1px solid var(--line);box-shadow:var(--sh);text-align:center;font-size:16px;color:var(--mute)}
+.task.off{cursor:default}
+.task.off b{font-weight:400;color:var(--mute)}
 .late{margin:14px 0 0}
 .lsum{margin-left:auto;font-size:14px;font-weight:400;color:var(--mute)}
 .lr{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:4px 0}
@@ -143,10 +144,10 @@ main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .legend>span{display:inline-flex;align-items:center;gap:5px}
 /* 일정 */
 .tl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.tm{--mc:#fde4ec;display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:14px;align-items:start;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
+.tm{display:grid;grid-template-columns:3.6em minmax(0,1fr);gap:14px;align-items:start;background:var(--sf);border:1px solid var(--line);border-radius:18px;padding:12px 14px;box-shadow:var(--sh)}
 .tm.past{opacity:.55}
 .tm.now{border-color:var(--pri);box-shadow:0 0 0 1px var(--pri),var(--sh)}
-.tm .mn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0 8px;border-radius:12px;background:light-dark(var(--mc),color-mix(in oklab,var(--mc) 14%,#211d26))}
+.tm .mn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:2px 0}
 .tm .mn b{font-family:var(--hd);font-weight:400;font-size:20px;line-height:1.1}
 .tm .mn i{font-style:normal;font-size:18px;line-height:1.1}
 .tm .nowc{font-size:11px;font-weight:600;line-height:1.6;color:var(--onpri);background:var(--pri);border-radius:999px;padding:0 7px;margin-top:2px}
@@ -246,7 +247,6 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
 const p2=n=>String(n).padStart(2,'0');
 const WD='일월화수목금토';
-const MC=['#fde4ec','#e3effb','#fdf3cf','#fde2e8','#e1f4ea','#ece6fb','#fdf1c9','#fde8d7','#dff2ef','#fdeadb','#f3e6fb','#e5f3dc'];
 const EMO=['☃️','🪁','🌱','🌸','🌷','🍒','🍉','🌻','🌕','🍁','🍂','🎄'];
 const md=s=>+s.slice(5,7)+'월 '+(+s.slice(8))+'일';
 const exWhen=e=>e.end?(e.end.slice(5,7)===e.date.slice(5,7)?md(e.date).slice(0,-1)+'~'+(+e.end.slice(8))+'일':md(e.date)+' ~ '+md(e.end)):`${md(e.date)}(${WD[new Date(e.date+'T00:00').getDay()]})`;
@@ -297,13 +297,13 @@ const label=o=>`${o.m}월 ${o.d}일 ${WD[o.w]}요일`;
 
 const APP=`<a class="app" href="../">외우기${IC.r}</a>`;
 function taskList(o,today){
-  const ks=[],t=(c,title)=>{ks.push(c);return`<button class="task" data-t="${c}" data-k="${o.k}" aria-pressed="${!!st[c][o.k]}"><span class="box">${IC.check}</span><b>${title}</b></button>`};
+  const ks=[],t=(c,title)=>{ks.push(c);return`<button class="task" data-t="${c}" data-k="${o.k}" aria-pressed="${!!st[c][o.k]}"><span class="box">${IC.check}</span><b>${title}</b></button>`},off=title=>`<div class="task off"><span></span><b>${title}</b></div>`;
   let rows='';
   if(on('e'))rows+=t('e','데일리 필로소피');
-  if(on('s')&&o.sam)rows+=t('s',`샘터 ${o.sam}꼭지`);
-  if(on('h')&&o.work){const r=t('h',o.hj?`한자 ${o.hj}일차`:'한자 복습');rows+=today?`<div class="tw">${r}${APP}</div>`:r}
-  if(!rows)return on('e')||on('s')||on('h')?'<p class="rest">쉬는 날</p>':NONE;
-  return`<div class="tasks${ks.every(c=>st[c][o.k])?' alldone':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${rows}</div>`;
+  if(on('s'))rows+=o.sam?t('s',`샘터 ${o.sam}꼭지`):off(o.k>SAM_END.k?`샘터 ${SAM_TOTAL}꼭지 완성`:'샘터 쉬는 날');
+  if(on('h')){const r=o.work?t('h',o.hj?`한자 ${o.hj}일차`:'한자 복습'):off('한자 쉬는 날');rows+=today?`<div class="tw">${r}${APP}</div>`:r}
+  if(!rows)return NONE;
+  return`<div class="tasks${ks.length&&ks.every(c=>st[c][o.k])?' alldone':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${rows}</div>`;
 }
 function evList(o,noEx){const all=(o.hol?[['hol',o.hol]]:[]).concat(events(o).filter(e=>!noEx||e[0]!=='ex'));
   return all.length?`<div class="evs">${all.map(([c,s])=>`<p class="ev ${c}">${esc(s)}</p>`).join('')}</div>`:''}
@@ -360,7 +360,7 @@ function drawPlan(){
     on('h')?`<li><b>한자</b>: 평일 하루 ${HJ_PER}자 + 복습, 공휴일은 쉬어요. 6급 300자는 1월 4일~3월 31일, 5급 200자는 6월 1일~7월 27일. 그 사이엔 복습과 시험대비. <a href="../">한자 외우기</a> 계획 탭에서 하루 글자 수를 5자로 맞춰 두세요.</li>`:''].join('');
   const pg=[on('e')&&['e','영어 필사',cnt(st.e),DAYS.length],on('s')&&['s','샘터',cnt(st.s),SAM_TOTAL],on('h')&&['h','한자',cnt(st.h),WORK]].filter(Boolean);
   $('v-plan').innerHTML=`<h1 class="vt solo">1년 일정</h1>${pg.length?`<div class="card prog"><h3>진도</h3>${pg.map(([c,l,n,t])=>`<div class="pr ${c}"><span>${l}</span><span class="track"><i style="width:${Math.min(1,n/t)*100}%"></i></span><b>${n}<small> / ${t}</small></b></div>`).join('')}</div>`:''}
-  <div class="cols"><div class="col"><ol class="tl">${[...Array(12)].map((_,i)=>{const m=i+1,it=items(m);return`<li class="tm${m===fm?' now':m<fm?' past':''}" style="--mc:${MC[i]}"><span class="mn"><b>${m}월</b><i aria-hidden="true">${EMO[i]}</i>${m===fm?'<small class="nowc">이번 달</small>':''}</span>${it.length?`<ul>${it.map(([c,s])=>`<li>${tag[c]}${esc(s)}</li>`).join('')}</ul>`:'<span class="none">—</span>'}</li>`}).join('')}</ol></div>
+  <div class="cols"><div class="col"><ol class="tl">${[...Array(12)].map((_,i)=>{const m=i+1,it=items(m);return`<li class="tm${m===fm?' now':m<fm?' past':''}"><span class="mn"><b>${m}월</b><i aria-hidden="true">${EMO[i]}</i>${m===fm?'<small class="nowc">이번 달</small>':''}</span>${it.length?`<ul>${it.map(([c,s])=>`<li>${tag[c]}${esc(s)}</li>`).join('')}</ul>`:'<span class="none">—</span>'}</li>`}).join('')}</ol></div>
   <div class="col">
     ${daily?`${dt('daily')}<summary>매일 하는 일</summary><div class="dbody"><ul>${daily}</ul></div></details>`:''}
     ${on('h')?`${dt('exam')}<summary>한자 시험 일정</summary><div class="dbody">
