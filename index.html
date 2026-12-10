@@ -85,6 +85,7 @@ main{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .seg button small{display:block;font-size:13px;opacity:.8}
 .seg button[aria-pressed=true]{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .card .seg{background:var(--sf2)}.card .seg button[aria-pressed=true]{background:var(--bg)}
+#refSeg{grid-auto-columns:auto}#refSeg button{white-space:nowrap}
 /* 오늘 */
 .hero{background:var(--top);color:#f4f1ea;border-radius:20px;padding:20px;border:1px solid light-dark(transparent,#2f2c28)}
 .hk{margin:0;color:#c9c2b6;font-size:13px}
@@ -913,7 +914,7 @@ const I=[
 ["人事不省","인사불성","제 몸에 벌어지는 일을 모를 만큼 정신을 잃은 상태",6],
 ["同姓同本","동성동본","성과 본관이 모두 같음",6],
 ["人海戰術","인해전술","다수의 병력을 투입해 적을 압도하는 전술",6],
-["同時多發","동시다발","일이 연이어 발생함",6],
+["同時多發","동시다발","같은 때에 여러 곳에서 연이어 일어남",6],
 ["人命在天","인명재천","사람의 목숨은 하늘에 달려 있음 (보충)",6],
 ["門前成市","문전성시","찾아오는 사람이 많아 집 문 앞이 시장을 이룸",6],
 ["一口二言","일구이언","한 입으로 두 말을 함(이랬다저랬다 말함)",6],
@@ -926,7 +927,7 @@ const I=[
 ["白衣民族","백의민족","흰 옷을 입은 민족(한민족)",6],
 ["一朝一夕","일조일석","하루아침과 하루저녁이라는 뜻으로 짧은 시일",6],
 ["子孫萬代","자손만대","오래도록 내려오는 여러 대",5],
-["八方美人","팔방미인","어느 모로 보나 아름다운 사람",5],
+["八方美人","팔방미인","어느 모로 보나 아름다운 사람, 여러 방면에 능통한 사람",5],
 ["自手成家","자수성가","물려받은 재산 없이 혼자 힘으로 집안을 일으킴",5],
 ["行方不明","행방불명","간 곳이나 방향을 모름",5],
 ["自由自在","자유자재","거침없이 자기 마음대로 할 수 있음",5],
@@ -1470,7 +1471,7 @@ const V=[
 ["日曜日","일요일","일주일의 마지막 날"],
 ["中間","중간","두 사물의 사이, 가운데"],
 ["中學生","중학생","중학교에 다니는 학생"],
-["中國","중국","중국 나라"],
+["中國","중국","우리나라 서쪽에 있는 큰 나라"],
 ["火災","화재","불이 나는 재앙"],
 ["火曜日","화요일","일주일의 둘째 날"],
 ["放火","방화","일부러 불을 지름"],
@@ -1917,7 +1918,7 @@ const V=[
 ["本來","본래","처음부터"],
 ["本人","본인","그 사람 자신"],
 ["本部","본부","중심이 되는 곳"],
-["日本","일본","일본 나라"],
+["日本","일본","우리나라 동쪽 바다 건너에 있는 섬나라"],
 ["石炭","석탄","땅속에서 캐는 검은 연료"],
 ["寶石","보석","귀한 돌"],
 ["化石","화석","옛 생물의 흔적이 남은 돌"],
@@ -3210,7 +3211,7 @@ function setGoal(){ACT=st.goal===5?LVS:LVS.slice(0,5);AC=C.filter(c=>ACT.include
 const C6=C.filter(c=>c[2]>=60),S6=new Set(C6.map(c=>c[0])),W150=new Set(C.filter(c=>c[2]>=70).map(c=>c[0]));
 const nLearned=()=>AC.filter(c=>st.L[c[0]]).length;
 const inSet=(s,set)=>[...s].every(h=>set.has(h));
-/* 문서에 뜻이 없어 직접 채운 성어: 뜻 끝의 "(보충)"은 떼고, 작은 회색 글씨로만 알린다 */
+/* 문서에 뜻이 없어 직접 채운 성어: 뜻 끝의 "(보충)"은 떼고, 자료 출처에만 적는다 */
 const IBO=new Set();I.forEach(i=>{if(/ \(보충\)$/.test(i[2])){i[2]=i[2].replace(/ \(보충\)$/,'');IBO.add(i[0])}});
 const idiomsOf=h=>I.filter(i=>i[0].includes(h)&&inSet(i[0],ASET));
 const lvI=h=>LVS.indexOf(byH.get(h)[2]);
@@ -3277,7 +3278,8 @@ const G={
   sim:(n,cs)=>{const set=new Set(cs.map(c=>c[0])),gs=[];for(const g of SIM){const m=[...g].filter(h=>set.has(h));for(const a of m)for(const b of m)if(a!==b)gs.push([a,b])}
     return shuf(gs).filter((x,k,arr)=>arr.findIndex(y=>y[0]===x[0])===k).slice(0,n).map(([a,b])=>{const sa=simOf(a),d=pick(cs,3,x=>x[0]!==a&&!sa.has(x[0]));
       return{k:'mc',c:byH.get(a),h:1,fb:`${a} ≈ ${b} (${byH.get(b)[1]})`,p:`<span class="han">${esc(a)}</span><span class="mean">비슷한 글자</span>`,o:shuf([{t:b,ok:1},...d.map(x=>({t:x[0]}))])}})},
-  same:(n,cs)=>{const hs=shuf(cs.filter(c=>cs.some(x=>x!==c&&reads(x).some(r=>reads(c).includes(r)))));return hs.slice(0,n).map(c=>{const rc=reads(c),ys=cs.filter(x=>x!==c&&reads(x).some(r=>rc.includes(r))),y=ys[Math.random()*ys.length|0];
+  /* 소리 같은 글자: 정답은 대표음(첫 음)이 같은 글자, 오답은 어느 음도 겹치지 않는 글자 */
+  same:(n,cs)=>{const r0=c=>reads(c)[0],hs=shuf(cs.filter(c=>cs.some(x=>x!==c&&r0(x)===r0(c))));return hs.slice(0,n).map(c=>{const rc=reads(c),ys=cs.filter(x=>x!==c&&r0(x)===rc[0]),y=ys[Math.random()*ys.length|0];
     const d=pick(cs,3,x=>x!==c&&!reads(x).some(r=>rc.includes(r)));return{k:'mc',c,h:1,fb:`${fbC(c)} · ${fbC(y)}`,p:`<span class="han">${esc(c[0])}</span><span class="mean">소리 같은 글자</span>`,o:shuf([{t:y[0],ok:1},...d.map(x=>({t:x[0]}))])}})},
   idi:(n,cs)=>{const set=new Set(cs.map(c=>c[0]));let ids=I.filter(i=>inSet(i[0],set));if(ids.length<n)ids=I.filter(i=>inSet(i[0],S6));return shuf(ids.slice()).slice(0,n).map(i=>mkIdQ(i,cs.length>=8?cs:C6))},
   mean:(n,cs,ws)=>shuf(ws.slice()).slice(0,n).map(w=>{const d=pick(ws,3,(x,out)=>x[0]!==w[0]&&x[2]!==w[2]&&!out.some(y=>y[2]===x[2]));
@@ -3295,7 +3297,7 @@ const ETYPES=[['read','1~33','독음','33','단어 읽고 한글로 쓰기','校
   ['opp','56~58','반대 글자','3','번호 고르기','內 ↔ 外'],['sim','59~60','비슷한 글자','2','번호 고르기','樹 ≈ 木'],
   ['same','61~62','소리 같은 글자','2','번호 고르기','長(긴 장) → 場(마당 장)'],['idi','63~65','사자성어 빈칸','3','번호 고르기','百(　)百中 → 發'],
   ['mean','66~67','뜻에 맞는 단어','2','번호 고르기','산에 오름 → 登山'],['write','68~87','한자 쓰기','20','한글 단어를 한자로 (8~7급 150자)','교문 → 校門'],
-  ['stroke','88~90','필순','3','빨간 획이 몇 번째인지 고르기','右 → 丿 첫 번째']];
+  ['stroke','88~90','필순','3','빨간 획이 몇 번째인지 고르기','右 → 一 두 번째']];
 const SECS=[['read',33,'[1~33] 다음 漢字語의 讀音(읽는 소리)을 쓰세요.'],['hun',22,'[34~55] 다음 漢字의 訓(뜻)과 音(소리)을 쓰세요.'],['opp',3,'[56~58] 뜻이 반대(또는 상대)되는 漢字를 고르세요.'],
   ['sim',2,'[59~60] 뜻이 같거나 비슷한 漢字를 고르세요.'],['same',2,'[61~62] 소리(音)는 같으나 뜻(訓)이 다른 漢字를 고르세요.'],['idi',3,'[63~65] 사자성어의 (  ) 안에 알맞은 漢字를 고르세요.'],
   ['mean',2,'[66~67] 다음 뜻에 맞는 漢字語를 고르세요.'],['write',20,'[68~87] 다음 한자어를 漢字로 써 보세요.'],
@@ -3417,7 +3419,7 @@ function drawToday(){
       <button class="btn ${dn?'dim':'light'} big" data-les="${ni}">${dn?'내일 분량 미리 하기':'시작하기'}</button></div>`}
   const rv=du.length?`<div class="todo"><span class="tn">${du.length}</span><div><b>복습할 글자</b></div><button class="btn pri" data-review>복습하기</button></div>`:'';
   const week=[...Array(7)].map((_,k)=>t-6+k).map(d=>`<div class="wd${acts.has(d)?' on':''}${d===t?' tdy':''}"><span class="ws han">${acts.has(d)?'學':''}</span><small>${d===t?'오늘':wday(d)}</small></div>`).join('');
-  const l6=LES.filter(l=>l.lv===60).pop(),goal=isDone(l6)?'':`6급 300자 완료 예정 <b>${ymd(pm.get(l6.i))}</b>`;
+  const lastOf=lv=>LES.filter(l=>l.lv===lv).pop(),goal=[[60,'6급 300자'],[50,'5급 500자']].map(([lv,t])=>{const l=lastOf(lv);return l&&!isDone(l)?`${t} 완료 예정 <b>${ymd(pm.get(l.i))}</b>`:''}).filter(Boolean).join('<br>');
   $('v-today').innerHTML=`${canStore?'':'<p class="note" style="margin-top:16px">기록 저장 안 됨 · <a href="https://witchveronica88.github.io/hanja/">witchveronica88.github.io/hanja</a></p>'}<p class="date">${md(t)} ${wday(t)}요일</p><h1 class="vt">${du.length||ni>=0&&!todays.length?'오늘 할 일':'오늘 공부 끝!'}</h1>
    <div class="cols"><div class="col">${rv}${hero}</div>
    <div class="col">
@@ -3444,7 +3446,7 @@ function drawPlan(){
     <details class="card"><summary>자료 출처</summary><div class="dbody"><ul>
       <li>배정한자: 업로드한 「한국어문회 6급·5급 배정한자 500자 총정리」.</li>
       <li>시험 유형: 한국어문회 6급 기출문제(제66회·제108회)를 직접 확인했어요.</li>
-      <li>문서에 없던 275자의 훈음, "보충" 표시 성어 뜻, 단어 445개와 뜻풀이, 반대·비슷한 글자 목록은 따로 채웠어요. 시험 전에 공식 배정한자표와 교재로 한 번 확인하세요.</li>
+      <li>문서에 없던 275자의 훈음, 성어 ${IBO.size}개(${[...IBO].join('·')})의 뜻, 단어 ${V.length.toLocaleString('ko-KR')}개와 뜻풀이, 반대·비슷한 글자 목록은 따로 채웠어요. 시험 전에 공식 배정한자표와 교재로 한 번 확인하세요.</li>
       <li>같은 급수 안의 순서는 획수(6급·5급Ⅱ·5급은 유니코드 Unihan 자료)로 정했어요.</li><li>단어 풀이에 나오는 6급·5급 밖 글자 131자의 훈음은 한국어문회 대표훈음을 기준으로 직접 적었어요. 읽는 소리는 libhangul 한자 사전과 모두 대조했지만, 뜻(훈)은 사전마다 조금씩 달라요.</li>
       <li>글자 풀이: 『설문해자』와 자전에 실린 일반적인 풀이를 쉽게 줄여 적었어요. 학자마다 풀이가 갈리는 글자는 "~로 풀이해요"처럼 적었어요. 글자 전체 뜻 아래 칸의 연상 문장은 외우기 쉽게 지은 문장이라 실제 유래와 다를 수 있어요.</li>
       <li>획순: 한국 획순이에요. 순서는 AnimCJK 한국어판(© FM&amp;SH, Arphic Public License)을 따르고, 마법천자문 누리집의 무료 한자연습장(1~30·33·34·41·42권)에 나오는 글자 214자의 필순 칸과 하나씩 대조했어요. 두 자료가 다른 糸·里가 들어간 글자는 한자연습장 순서를 따랐어요(가운데 세로획 먼저).</li>
@@ -3543,7 +3545,7 @@ function drawExam(){
       <ul><li><a href="https://www.hanja.re.kr/khes/khPds/lstQst.asp">한국어문회 기출문제 자료실</a> (공식 누리집)</li>
         <li><a href="https://growing-dude.tistory.com/290">6급 역대 기출 PDF 모음</a> (개인 블로그, 제108회까지 · 2026년 12월 2일 확인)</li>
         <li>서점의 "한국어문회 6급 기출예상문제집"도 좋아요. 대한검정회 등 다른 기관 책은 시험이 달라요.</li></ul>
-      <p><b>언제?</b> 300자를 다 배운 뒤, 시험 3~4주 전부터 기출 5회분 이상을 50분에 맞춰 풀어 보세요.</p>
+      <p><b>풀이 계획</b> 300자 완료 후 · 시험 3~4주 전부터 · 5회분 이상 · 회당 50분</p>
       <p class="meta">6급과 6급Ⅱ는 다른 급수예요. 기출을 고를 때도, 접수할 때도 "6급"인지 꼭 확인하세요.</p></div></details>
     <details class="card"><summary>시험 일정·접수</summary><div class="dbody">
       <table><thead><tr><th></th><th>6급</th><th>5급</th></tr></thead><tbody>
