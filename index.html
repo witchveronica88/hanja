@@ -159,12 +159,34 @@ a.card div{flex:1}a.card svg{color:var(--mute)}
 .code{width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:10px 12px;word-break:break-all;resize:vertical}
 /* 연습 */
 .modes{display:grid;grid-template-columns:1fr;gap:10px}
-@media(min-width:700px){.modes{grid-template-columns:repeat(3,minmax(0,1fr))}}
-.mode{text-align:left;border:0;background:var(--sf);border-radius:16px;padding:16px;display:grid;gap:2px;align-content:start}
-.mode .mx{font-size:17px;margin-bottom:10px;color:var(--red);white-space:nowrap}
-.mode .mx .han{font-size:24px;vertical-align:-3px}
-.mode b{font-size:17px}.mode small{color:var(--mute);font-size:15px;line-height:1.5}
+.mode{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:var(--sf);border-radius:18px;padding:12px 14px 12px 12px}
+.mode .pv{--u:10px;font-size:var(--u);width:10em;aspect-ratio:1;border-radius:12px;background:var(--paper);border:1px solid var(--line);display:grid;place-items:center;align-content:center;gap:.5em;overflow:hidden;line-height:1}
+.mode .mt b{display:block;font-size:18px;font-weight:600;line-height:1.3}
+.mode .mt small{display:block;color:var(--mute);font-size:15px;margin-top:2px}
+.mode .go{width:44px;height:44px;border-radius:50%;background:var(--pri);color:#fff;display:grid;place-items:center}
+.mode .go svg{width:18px;height:18px;fill:currentColor;margin-left:3px}
 .mode:disabled{opacity:.45;cursor:default}
+.mode:disabled .go{background:var(--mute)}
+/* 방식 미리보기: 실제 연습 화면을 줄인 그림 (田자 칸 · 단어와 보기 넷 · 쓰는 중인 칸) */
+.pv .tc{position:relative;width:6em;aspect-ratio:1;border:.15em solid var(--red);border-radius:.3em;display:grid;place-items:center;background:linear-gradient(var(--guide),var(--guide)) center/100% 1px no-repeat,linear-gradient(var(--guide),var(--guide)) center/1px 100% no-repeat,var(--paper)}
+.pv .tc .han{font-size:4.4em}
+.pv-cards>*{grid-area:1/1}
+.pv-cards .tc{transform:rotate(-4deg)}
+.pv-cards .tc.bk{transform:translate(.7em,-.4em) rotate(8deg);border-color:var(--guide)}
+.pv .ww{font-size:2.6em}
+.pv .op{display:grid;grid-template-columns:1fr 1fr;gap:.3em}
+.pv .op i{font-style:normal;font-size:1.05em;padding:.3em .55em;border:1px solid var(--line);border-radius:.4em;background:var(--bg);text-align:center}
+.pv .op i.ok{background:var(--pri);border-color:var(--pri);color:#fff}
+.pv .wq2{font-size:1.3em;font-weight:600}
+.pv-write .tc{width:5.4em}
+.pv-write .tc .han{font-size:3.8em}
+.pv-write .tc svg{position:absolute;width:2.4em;height:2.4em;right:-1.25em;top:2.5em;color:var(--ink);fill:var(--paper);stroke-width:1.6}
+@media(min-width:700px){
+  .modes{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .mode{grid-template-columns:minmax(0,1fr) auto;gap:14px 12px;padding:14px 16px 16px 14px}
+  .mode .pv{grid-column:1/-1;width:100%;aspect-ratio:auto;height:180px;--u:15px}
+}
+@media(max-width:359px){.mode .pv{--u:8.5px}}
 /* 시험대비 */
 .list{background:var(--sf);border-radius:20px;overflow:hidden}
 .et{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);background:none;padding:12px 12px 12px 16px;min-height:60px}
@@ -3505,27 +3527,32 @@ function runReview(){
 /* 연습 */
 const scopes=()=>st.goal===5?[['learned','배운 글자'],['e6','6급 전체'],['e5','5급 전체'],['wrong','틀린 글자']]:[['learned','배운 글자'],['e6','6급 전체'],['w6','쓰기 한자'],['wrong','틀린 글자']];
 const scopeList=k=>k==='learned'?AC.filter(c=>st.L[c[0]]):k==='e6'?C6:k==='w6'?C.filter(c=>c[2]>=70):k==='e5'?C:AC.filter(c=>wrong.has(c[0]));
-const MODES=[['cards','카드','<span class="han">學</span> → 배울 학'],
-  ['wread','단어 읽기','<span class="han">學校</span> → 학교'],
-  ['write','쓰기','배울 학 → <span class="han">學</span>']];
+const MODES=[['cards','글자 카드',30,'장'],['wread','단어 읽기',20,'문제'],['write','글자 쓰기',15,'자']];
+const MPV={cards:'<span class="tc bk"></span><span class="tc"><span class="han">學</span></span>',
+  wread:'<span class="han ww">學校</span><span class="op"><i class="ok">학교</i><i>교실</i><i>학생</i><i>교문</i></span>',
+  write:'<span class="wq2">배울 학</span><span class="tc"><span class="han">學</span><svg viewBox="0 0 24 24"><path d="M15.5 4.5l4 4L9 19l-5 1 1-5z"/><path d="M13 7l4 4"/></svg></span>'};
+const PLAY='<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+const scopeWords=list=>{const set=new Set(list.map(c=>c[0]));return V.filter(w=>inSet(w[0],set))};
 function drawPractice(){
   if(!scopes().some(([k])=>k===st.ps))st.ps='learned';
   if(!scopeList(st.ps).length)st.ps='e6';
+  const list=scopeList(st.ps),cnt={cards:list.length,wread:scopeWords(list).length,write:list.length};
   $('v-practice').innerHTML=`<h1 class="vt">연습</h1>
     <p class="lbl">범위</p><div class="seg" id="psSeg">${scopes().map(([k,l])=>{const n=scopeList(k).length;return`<button data-v="${k}" aria-pressed="${st.ps===k}"${n?'':' disabled'}>${l}<small>${n}자</small></button>`}).join('')}</div>
     <p class="lbl">방식</p>
-    <div class="modes" id="pModes">${MODES.map(([k,t,ex])=>`<button class="mode" data-pm="${k}"><span class="mx">${ex}</span><b>${t}</b></button>`).join('')}</div>`;
+    <div class="modes" id="pModes">${MODES.map(([k,t,max,u])=>{const n=cnt[k],off=k==='wread'&&n<4;
+      return`<button class="mode" data-pm="${k}"${off?' disabled':''}><span class="pv pv-${k}" aria-hidden="true">${MPV[k]}</span><span class="mt"><b>${t}</b><small>${off?'단어 부족':Math.min(n,max)+u}</small></span><span class="go" aria-hidden="true">${PLAY}</span></button>`}).join('')}</div>`;
   $('psSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;st.ps=b.dataset.v;save();drawPractice()};
   $('pModes').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b||b.disabled)return;const m=b.dataset.pm;startSession({type:'prac',back:'practice',run(){runPrac(m)}})};
 }
 function runPrac(m){
-  const list=scopeList(st.ps),box=$('pBody'),p=(i,n)=>prog(i/n,`${i+1} / ${n}`);
+  const list=scopeList(st.ps),box=$('pBody'),p=(i,n)=>prog(i/n,`${i+1} / ${n}`),N=(MODES.find(x=>x[0]===m)||MODES[0])[2];
   const again=[['한 번 더','pri',()=>runPrac(m)],['연습으로','',quit]];
-  if(m==='wread'){const set=new Set(list.map(c=>c[0])),ws=V.filter(w=>inSet(w[0],set));
+  if(m==='wread'){const ws=scopeWords(list);
     if(ws.length<4){endScreen({title:'단어 부족',btns:[['연습으로','pri',quit]]});return}
-    runItems(box,shuf(ws.slice()).slice(0,20).map(w=>mkWordQ(w,ws.length>=8?ws:V)),{p,onEnd:r=>endScreen({stamp:r.total>0&&r.sc===r.total,score:r.sc,total:r.total,title:r.sc===r.total?'만점':'단어 읽기 완료',bad:r.bad,btns:again})})}
-  else if(m==='write')runWrite(box,shuf(list.slice()).slice(0,15),{p,onGrade:(c,ok)=>setWrong(c[0],!ok),onEnd:()=>endScreen({title:'쓰기 완료',btns:again})});
-  else runCards(box,shuf(list.slice()).slice(0,30),{p,onMark:(c,k)=>setWrong(c[0],!k),onEnd:r=>endScreen({score:r.yes,total:r.total,title:'카드 완료',badT:'모른 글자',bad:r.no.map(c=>({c})),btns:again})});
+    runItems(box,shuf(ws.slice()).slice(0,N).map(w=>mkWordQ(w,ws.length>=8?ws:V)),{p,onEnd:r=>endScreen({stamp:r.total>0&&r.sc===r.total,score:r.sc,total:r.total,title:r.sc===r.total?'만점':'단어 읽기 완료',bad:r.bad,btns:again})})}
+  else if(m==='write')runWrite(box,shuf(list.slice()).slice(0,N),{p,onGrade:(c,ok)=>setWrong(c[0],!ok),onEnd:()=>endScreen({title:'쓰기 완료',btns:again})});
+  else runCards(box,shuf(list.slice()).slice(0,N),{p,onMark:(c,k)=>setWrong(c[0],!k),onEnd:r=>endScreen({score:r.yes,total:r.total,title:'카드 완료',badT:'모른 글자',bad:r.no.map(c=>({c})),btns:again})});
 }
 
 /* 시험대비 */
