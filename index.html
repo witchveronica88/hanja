@@ -3446,7 +3446,7 @@ function drawPlan(){
       <li>시험 유형: 한국어문회 6급 기출문제(제66회·제108회)를 직접 확인했어요.</li>
       <li>문서에 없던 275자의 훈음, "보충" 표시 성어 뜻, 단어 445개와 뜻풀이, 반대·비슷한 글자 목록은 따로 채웠어요. 시험 전에 공식 배정한자표와 교재로 한 번 확인하세요.</li>
       <li>같은 급수 안의 순서는 획수(6급·5급Ⅱ·5급은 유니코드 Unihan 자료)로 정했어요.</li><li>단어 풀이에 나오는 6급·5급 밖 글자 131자의 훈음은 한국어문회 대표훈음을 기준으로 직접 적었어요. 읽는 소리는 libhangul 한자 사전과 모두 대조했지만, 뜻(훈)은 사전마다 조금씩 달라요.</li>
-      <li>글자 풀이: 『설문해자』와 자전에 실린 일반적인 풀이를 쉽게 줄여 적었어요. 학자마다 풀이가 갈리는 글자는 "~로 풀이해요"처럼 적었어요. 연상 문장은 외우기 쉽게 지은 문장이라 실제 유래와 다를 수 있어요.</li>
+      <li>글자 풀이: 『설문해자』와 자전에 실린 일반적인 풀이를 쉽게 줄여 적었어요. 학자마다 풀이가 갈리는 글자는 "~로 풀이해요"처럼 적었어요. 글자 전체 뜻 아래 칸의 연상 문장은 외우기 쉽게 지은 문장이라 실제 유래와 다를 수 있어요.</li>
       <li>획순: 한국 획순이에요. 순서는 AnimCJK 한국어판(© FM&amp;SH, Arphic Public License)을 따르고, 마법천자문 누리집의 무료 한자연습장(1~30·33·34·41·42권)에 나오는 글자 214자의 필순 칸과 하나씩 대조했어요. 두 자료가 다른 糸·里가 들어간 글자는 한자연습장 순서를 따랐어요(가운데 세로획 먼저).</li>
       <li>획 모양: KanjiVG(© Ulrich Apel, CC BY-SA 3.0). 艹는 한자연습장처럼 4획(丨一丨一)으로 나눴어요. 辶·礻·每·韋처럼 한국 글자 모양이 다른 27자는 AnimCJK 자료로 그렸어요.</li>
       <li>필순 문제: 한자연습장으로 확인한 글자와 한국·일본·중국 자료의 순서가 모두 같은 글자 331자에서만 내요. 艹·辶·礻이 들어간 글자처럼 자료마다 획수를 다르게 세는 글자는 빼요.</li></ul></div></details></div>`;
@@ -3630,11 +3630,10 @@ function charDetail(h,hun){
   const c=byH.get(h);if(!c)return'';const y=yakOf.get(h),ids=idiomsOf(h),ws=exOf(h).slice(0,8),x=EXP[h],cp=x&&x[0]?x[0].split(';').filter(Boolean):[];
   return`${hun?`<p class="idh"><span class="han">${esc(h)}</span><b>${esc(c[1])}</b></p>`:''}
     ${cp.length?`<section class="ids"><h4 class="idt">구성 요소</h4><ul class="cps">${cp.map(cpRow).join('')}</ul></section>`:''}
-    ${x?`<section class="ids"><h4 class="idt">글자 전체 뜻</h4><p class="xp">${esc(x[1])}</p></section>
-    <section class="ids"><h4 class="idt">연상 문장</h4><p class="mn">${esc(x[2]).split(esc(h)).join(`<b class="me">${esc(h)}</b>`)}</p></section>`:''}
+    ${x?`<section class="ids"><h4 class="idt">글자 전체 뜻</h4><p class="xp">${esc(x[1])}</p><p class="mn">${esc(x[2]).split(esc(h)).join(`<b class="me">${esc(h)}</b>`)}</p></section>`:''}
+    ${SO[h]?`<section class="ids"><h4 class="idt">획순</h4>${soHtml(h)}</section>`:''}
     ${ws.length?`<section class="ids"><h4 class="idt">자주 쓰는 말</h4>${ws.map(w=>wordRow(w[0],w[1],w[2],h)).join('')}</section>`:''}
     ${ids.length?`<section class="ids"><h4 class="idt">사자성어</h4>${ids.map(i=>wordRow(i[0],i[1],i[2],h)).join('')}</section>`:''}
-    ${SO[h]?`<section class="ids"><h4 class="idt">획순</h4>${soHtml(h)}</section>`:''}
     ${y&&st.goal===5?`<section class="ids"><h4 class="idt">약자</h4><div class="wrow"><div class="wl1"><span class="han">${esc(y[2]||'—')}</span></div>${y[4]?`<div class="wl2">${esc(y[4])}</div>`:''}</div></section>`:''}
 `}
 function wordDetail(wd,ctx=''){const w=EXW.get(wd);return w?wordRow(w[0],w[1],w[2],ctx,' big'):''}
