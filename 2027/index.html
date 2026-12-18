@@ -447,10 +447,10 @@ function drawToday(){
     <div class="ddays">${nx?`<span class="dchip">${esc(nx.name)} <b>D-${Math.max(0,dTo(nx.date))}</b></span>`:''}${pre&&on('e')?`<span class="dchip">필사 시작 <b>D-${dTo(YEAR+'-01-01')}</b></span>`:''}</div></header>
   ${BY[tk]?evList(BY[tk],true):''}
   <div class="wide"><div class="wl">
-    <section class="dsec">${tape('오늘 꼭','pk')}<div class="paper${allMust?' alldone':''}${allMust&&pm?' pop':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${must.map(r=>drow(r,tk,subOf(r),r===next?' next':'')).join('')}</div></section>
-    <section class="dsec">${tape('꾸준히','mt')}<div class="paper">${sd.map(r=>drow(r,tk,agoTx(r.ago),r.wd?' wdone':'')).join('')}</div></section>
-  </div><div class="wr">
     ${fs.length?`<section class="dsec">${tape(pre?'필사 · 1월 1일부터':'필사','sk')}<div class="paper">${fs.join('')}</div></section>`:''}
+    <section class="dsec">${tape('오늘 꼭','pk')}<div class="paper${allMust?' alldone':''}${allMust&&pm?' pop':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${must.map(r=>drow(r,tk,subOf(r),r===next?' next':'')).join('')}</div></section>
+  </div><div class="wr">
+    <section class="dsec">${tape('꾸준히','mt')}<div class="paper">${sd.map(r=>drow(r,tk,agoTx(r.ago),r.wd?' wdone':'')).join('')}</div></section>
   </div></div>`;
 }
 /* 달력: 2026년 12월(오늘 꼭 시작한 달) + 2027년 열두 달 */
