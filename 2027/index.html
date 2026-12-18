@@ -8,7 +8,7 @@
 <title>2027 계획</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Jua&family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
 <style>
 /* 차분한 파스텔 다이어리: 따뜻한 미색 종이, 얇은 테두리, 옅은 그림자. 트랙 색은 영어 하늘 · 샘터 민트 · 한자 분홍 */
 :root{color-scheme:light dark;
@@ -208,49 +208,48 @@ details.card[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 .panel h2{font-family:var(--hd);font-weight:400;font-size:22px;margin:0 4px 12px}
 @media(min-width:700px){.sheet{place-items:center}.panel{border-radius:24px}.panel::before{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-/* 오늘: 우선순위 목록 */
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:var(--sf);font-size:15px;color:var(--mute)}
-.chip[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
-.now{background:var(--yelbg);border:1px solid color-mix(in srgb,var(--yel) 40%,var(--line));border-radius:20px;padding:16px 18px 18px;box-shadow:var(--sh);margin:0 0 24px}
-.nk{margin:0;font-size:14px;font-weight:600;color:var(--pri)}
-.nrow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-.nt{font-family:var(--hd);font-weight:400;font-size:32px;line-height:1.2;margin:2px 0 0}
-.ns{margin:4px 0 0;font-size:15px;color:var(--mute)}
-.ns b,.sname small b{color:var(--pri)}
-.nb{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
-.nb .btn[aria-pressed=true]{color:var(--mute)}
-.blk{margin:0 0 24px}
-.bh{font-family:var(--hd);font-weight:400;font-size:20px;margin:0 4px 8px}
-.slist{background:var(--sf);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh);padding:4px 8px}
-.srow{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:8px 10px;align-items:center;min-height:64px;padding:8px 4px}
-.srow+.srow{border-top:1px solid var(--line)}
-.srow.first{background:var(--pinkbg);border-radius:12px;margin:4px 0}
-.srow.first+.srow{border-top:0}
-.srow.nofit .sname{opacity:.5}
-.sname b{display:block;font-size:17px;font-weight:600;line-height:1.3}
-.sname small{display:block;font-size:14px;color:var(--mute);line-height:1.4}
-.sbox{width:34px;height:34px;margin-left:5px;border-radius:10px;border:2px solid var(--line2);background:var(--sf);display:grid;place-items:center;position:relative}
-.sbox::after{content:"";position:absolute;inset:-5px}
-.sbox svg{width:20px;height:20px;stroke-width:2.6;opacity:0;color:var(--onpri)}
-.sbox[aria-pressed=true]{background:var(--pink);border-color:var(--pink)}
-.sbox[aria-pressed=true] svg{opacity:1}
-.dots{display:flex;gap:4px}
-.dots i{width:8px;height:8px;border-radius:50%;border:1.5px solid var(--pink)}
-.dots i.on{background:var(--pink)}
-.srow .app{margin-right:0}
-.dn{margin:12px 0 0}
-.dn>summary{cursor:pointer;color:var(--mute);font-size:15px;padding:10px 4px;min-height:44px;list-style:none}
-.dn>summary::-webkit-details-marker{display:none}
-.dn>summary::before{content:"▸ "}
-.dn[open]>summary::before{content:"▾ "}
-.dn .slist{opacity:.7}
-.wr .evs{margin-top:0}
-@media(max-width:380px){.dots{display:none}}
-/* 태블릿 세로: 글자·칸 조금 크게 */
-@media(min-width:700px){#v-today{max-width:760px}.sname b{font-size:19px}.sname small{font-size:15px}.srow{min-height:72px}.nt{font-size:36px}.dots i{width:10px;height:10px}}
-/* 넓은 화면: 2열 */
-@media(min-width:1000px){#v-today{max-width:1000px}.wide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}.wr{position:sticky;top:80px}}
+/* 다이어리: 줄 쳐진 종이 · 손글씨 제목 · 마스킹테이프 이름표 · 요일 체크 칸 */
+body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px) 0 56px/100% 32px,var(--bg)}
+:root{--rule:light-dark(#ece3d6,#26212b);--pen:light-dark(#3d3550,#e6dff0);--hand:"Gaegu","Jua",system-ui,sans-serif;--hd:var(--hand)}
+.vt,.mbar h1,.card h3,.brand{font-family:var(--hand);font-weight:700}
+.dhead{display:flex;align-items:center;gap:12px;margin:20px 0 12px;flex-wrap:wrap}
+.dnum{font-family:var(--hand);font-weight:700;font-size:64px;line-height:.9;color:var(--pri)}
+.dmw{display:flex;flex-direction:column;font-family:var(--hand);font-weight:700;font-size:20px;line-height:1.2}
+.dmw span+span{color:var(--mute);font-weight:400}
+.ddays{margin-left:auto;display:flex;flex-direction:column;gap:4px;align-items:flex-end}
+.dchip{font-size:14px;color:var(--mute);background:var(--sf);border:1px dashed var(--line2);border-radius:8px;padding:4px 10px;white-space:nowrap}
+.dchip b{font-family:var(--hand);font-size:20px;color:var(--ink);margin-left:2px}
+.dsec{margin:0 0 24px}
+.tape{display:inline-block;margin:0 0 -10px 12px;position:relative;z-index:1;padding:4px 18px;font-family:var(--hand);font-weight:700;font-size:20px;line-height:1.3;color:var(--ink);transform:rotate(-2deg);
+  background:color-mix(in srgb,var(--tc) 55%,transparent);clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 12%,100% 25%,97% 50%,100% 75%,96% 90%,100% 100%,0 100%,3% 80%,0 60%,4% 40%,0 20%)}
+.tape.pk{--tc:var(--pinkt)}.tape.mt{--tc:var(--mintt)}.tape.sk{--tc:var(--skyt)}
+.paper{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:4px 12px 12px 4px;box-shadow:var(--sh);padding:12px 8px 4px 12px;
+  background-image:linear-gradient(90deg,transparent 46px,color-mix(in srgb,var(--red) 30%,transparent) 46px 47px,transparent 47px)}
+.drow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px dashed var(--line2)}
+.drow:last-child{border-bottom:0}
+.ck{width:30px;height:30px;margin-left:4px;border:2px solid var(--pen);border-radius:5px 8px 6px 9px;background:transparent;display:grid;place-items:center;position:relative;padding:0}
+.ck::after{content:"";position:absolute;inset:-7px}
+.ck svg{width:26px;height:26px;stroke-width:3;color:var(--pri);opacity:0;transform:rotate(-6deg) translate(2px,-3px)}
+.ck[aria-pressed=true] svg{opacity:1}
+.drow.off .ck{border:0}
+.dtx{display:flex;flex-direction:column;gap:2px}
+.nm{font-size:18px;font-weight:600;line-height:1.3;align-self:flex-start}
+.drow.next .nm{background:linear-gradient(transparent 55%,color-mix(in srgb,var(--yel) 70%,transparent) 55% 90%,transparent 90%)}
+.drow.done .nm,.drow.wdone .nm{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--pri);text-decoration-thickness:2px}
+.drow.off .nm{font-weight:400;color:var(--mute)}
+.dtx small{font-size:14px;color:var(--mute);line-height:1.4}
+.dtx small b{color:var(--pri);white-space:nowrap}
+.vr{border:0;background:none;padding:0;font:inherit;color:var(--link);text-decoration:underline dotted;text-underline-offset:3px;min-height:32px;text-align:left}
+.trk{display:flex;gap:3px;margin-top:4px}
+.trk i{width:18px;height:18px;border:1px solid var(--line2);border-radius:3px;font-style:normal;font-size:10px;line-height:16px;text-align:center;color:var(--mute)}
+.trk i.on{background:var(--pink);border-color:var(--pink);color:var(--onpri)}
+.trk i.td{border:1.5px solid var(--pen)}
+.drow .app{margin-right:4px}
+.paper .stamp{top:-58px;right:12px;width:54px;height:54px;font-size:12px}
+.wr .dsec:first-child{margin-top:0}
+.evs{margin:0 0 16px}
+@media(min-width:700px){#v-today{max-width:760px}.nm{font-size:20px}.trk i{width:22px;height:22px;line-height:20px;font-size:11px}.dnum{font-size:76px}}
+@media(min-width:1000px){#v-today{max-width:1000px}.wide{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}}
 </style>
 </head>
 <body>
@@ -276,8 +275,6 @@ details.card[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
 /* ── 고칠 일이 생기면 여기만 바꾸면 돼요 ───────────────────────── */
 const YEAR=2027;
 const SAM_TOTAL=100;              // 샘터 『잊지 못할 명문장』 꼭지 수
-// 한자: 평일(공휴일 빼고) 하루 5자. 6급 300자 = 1~60일차, 5급 200자 = 61~100일차(H5_START부터)
-const HJ_PER=5,HJ6=60,HJ_ALL=100,H5_START='06-01';
 // 한자 시험 (한국어문회 공고). site: 경기 고사장 목록 ('확정 전'이면 접수 전에 다시 확인)
 const TESTS=[
   {lv:'6급',no:117,reg:['2027-04-26','2027-04-30'],day:'2027-05-29',res:'2027-06-25',site:'확정 전'},
@@ -324,8 +321,7 @@ const DAYS=[],BY={};
 {let n=0,h=0;for(let t=new Date(YEAR,0,1);t.getFullYear()===YEAR;t.setDate(t.getDate()+1)){
   const m=t.getMonth()+1,d=t.getDate(),w=t.getDay(),md=p2(m)+'-'+p2(d),k=YEAR+'-'+md,hol=HOL[md]||null,work=w>0&&w<6&&!hol;
   let sam=null;if(work&&n<SAM_TOTAL)sam=++n;
-  let hj=null;if(work&&(h<HJ6||(md>=H5_START&&h<HJ_ALL)))hj=++h;
-  const o={k,m,d,w,hol,work,sam,hj,i:DAYS.length};DAYS.push(o);BY[k]=o}}
+  const o={k,m,d,w,hol,work,sam,i:DAYS.length};DAYS.push(o);BY[k]=o}}
 const SAM_END=DAYS.filter(x=>x.sam===SAM_TOTAL)[0];
 const SAM_START=DAYS.filter(x=>x.sam===1)[0];
 const WORK=DAYS.filter(x=>x.work).length;
@@ -336,7 +332,7 @@ const dTo=s=>Math.round((new Date(s+'T00:00')-new Date(new Date().toDateString()
 /* 기록 (v: 보이는 것) */
 const KEY='plan2027';let st={e:{},s:{},h:{},v:{e:1,s:1,h:1}},canStore=true;
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){canStore=false}
-const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},v:o.v||{e:1,s:1,h:1},d:o.d||{},tm:o.tm||'0'});
+const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},v:o.v||{e:1,s:1,h:1},d:o.d||{},tm:o.tm||'0',vr:o.vr||0});
 try{st=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cnt=o=>Object.keys(o).length;
@@ -365,72 +361,78 @@ function taskList(o,today){
   let rows='';
   if(on('e'))rows+=t('e','데일리 필로소피');
   if(on('s'))rows+=o.sam?t('s',`샘터 ${o.sam}꼭지`):off(o.k>SAM_END.k?`샘터 ${SAM_TOTAL}꼭지 완성`:'샘터 쉬는 날');
-  if(on('h')){const r=o.work?t('h',o.hj?`한자 ${o.hj}일차`:'한자 복습'):off('한자 쉬는 날');rows+=today?`<div class="tw">${r}${APP}</div>`:r}
+  if(on('h')&&o.work){const r=t('h','한자');rows+=today?`<div class="tw">${r}${APP}</div>`:r}
   if(!rows)return NONE;
   return`<div class="tasks${ks.length&&ks.every(c=>st[c][o.k])?' alldone':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${rows}</div>`;
 }
 function evList(o,noEx){const all=(o.hol?[['hol',o.hol]]:[]).concat(events(o).filter(e=>!noEx||e[0]!=='ex'));
   return all.length?`<div class="evs">${all.map(([c,s])=>`<p class="ev ${c}">${esc(s)}</p>`).join('')}</div>`:''}
 
-/* 오늘: 우선순위 + 주간 목표. 날짜에 묶지 않고, 이번 주 목표를 못 채운 것 중 순위 높은 것이 위로. 못 채운 양은 다음 주로 안 넘김 */
-const SUBJ=[
-  {k:'h',name:'한자',grp:1,goal:5,min:20,url:'../',go:'외우기'},
-  {k:'en',name:'영어',grp:1,goal:5,min:20,url:'https://witchveronica88.github.io/english/',go:'영어'},
-  {k:'v',name:'벨리 글로벌 지식',grp:1,goal:1,min:10,url:'https://valley.witchveronica88.workers.dev/',go:'벨리',total:12},
-  {k:'a',name:'미술',grp:2,goal:1,min:15,url:'https://art.witchveronica88.workers.dev/',go:'아트'},
-  {k:'hi',name:'역사',grp:2,goal:1,min:15,url:'https://witchveronica88.github.io/history/',go:'역사'},
-  {k:'c',name:'클래식',grp:2,goal:1,min:20,url:'https://witchveronica88.github.io/classic/',go:'클래식'}];
-const START=YEAR+'-01-01';
-const TIMES=[['10','10분'],['30','30분'],['60','1시간'],['0','넉넉히']];
+/* 오늘: 다이어리. 오늘 꼭(한자·영어·벨리) · 필사(날짜별) · 꾸준히(미술·역사·클래식, 주 1번, 오래 안 한 것이 위로) */
+const START=YEAR+'-01-01',VALLEY_TOTAL=12;
+const MUST=[
+  {k:'h',name:'한자',url:'../',go:'외우기'},
+  {k:'en',name:'영어',url:'https://witchveronica88.github.io/english/',go:'영어'},
+  {k:'v',name:'벨리',url:'https://valley.witchveronica88.workers.dev/',go:'벨리'}];
+const STEADY=[
+  {k:'a',name:'미술',url:'https://art.witchveronica88.workers.dev/',go:'아트'},
+  {k:'hi',name:'역사',url:'https://witchveronica88.github.io/history/',go:'역사'},
+  {k:'c',name:'클래식',url:'https://witchveronica88.github.io/classic/',go:'클래식'}];
 if(!st.d)st.d={};
+const store=k=>k==='h'||k==='e'||k==='s'?st[k]:(st.d[k]||(st.d[k]={}));
 const dk=t=>t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());
-function weekKeys(){const t=new Date(new Date().toDateString()),w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);return[...Array(7)].map((_,i)=>{const x=new Date(t);x.setDate(t.getDate()+i);return dk(x)})}
-const wkN=k=>{const d=st.d[k]||{};return weekKeys().filter(x=>d[x]).length};
-const allN=k=>Object.keys(st.d[k]||{}).length;
-const lastAgo=k=>{const ds=Object.keys(st.d[k]||{}).sort();if(!ds.length)return null;return -dTo(ds[ds.length-1])};
+const realToday=()=>new Date(new Date().toDateString());
+function weekKeys(){const t=realToday(),w=(t.getDay()+6)%7;t.setDate(t.getDate()-w);return[...Array(7)].map((_,i)=>{const x=new Date(t);x.setDate(t.getDate()+i);return dk(x)})}
+const lastAgo=k=>{const ds=Object.keys(store(k)).sort();return ds.length?-dTo(ds[ds.length-1]):null};
+const isWork=t=>{const w=t.getDay(),k=dk(t);return w>0&&w<6&&!(BY[k]&&BY[k].hol)};
 function hanjaNeed(){let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem('hanja500v2')||'{}').L||{}).length}catch(e){}
   const ex=TESTS[0],left=Math.max(0,300-Math.min(n,300)),until=new Date(ex.day+'T00:00');until.setDate(until.getDate()-28);
-  const days=Math.max(1,Math.round((until-new Date(new Date().toDateString()))/864e5));
-  return{left,per:Math.ceil(left/days),by:md(dk(until)),dd:dTo(ex.day)}}
-function order(time){const T=+time;
-  const rows=SUBJ.map((s,i)=>({...s,i,n:wkN(s.k),ago:lastAgo(s.k),today:!!(st.d[s.k]||{})[nowKey()]}));
-  rows.forEach(r=>{r.fin=r.total&&allN(r.k)>=r.total&&!r.today;r.done=r.fin||r.n>=r.goal;r.fit=!T||r.min<=T});
-  const steady=rows.filter(r=>r.grp===2).sort((a,b)=>(b.ago??999)-(a.ago??999));
-  steady.forEach((r,j)=>r.rank=j);
-  const score=r=>(r.done?1000:0)+(r.fit?0:100)+(r.grp===1?r.i:10+r.rank);
-  return rows.sort((a,b)=>score(a)-score(b))}
-const dots=r=>`<span class="dots" aria-label="이번 주 ${r.n}/${r.goal}">${[...Array(r.goal)].map((_,i)=>`<i class="${i<r.n?'on':''}"></i>`).join('')}</span>`;
-const agoTx=r=>r.ago==null?'기록 없음':r.ago===0?'오늘':r.ago+'일 전';
-const goBtn=r=>`<a class="app" href="${r.url}">${r.go}${IC.r}</a>`;
-const chk=r=>`<button class="sbox" data-sj="${r.k}" aria-pressed="${r.today}" aria-label="${r.name} 오늘 함">${IC.check}</button>`;
-function sub(r){if(r.k==='h'){const h=hanjaNeed();return`6급 D-${h.dd} · 남은 ${h.left}자 · <b>하루 ${h.per}자</b>`}
-  if(r.total)return`${Math.min(allN(r.k),r.total)}/${r.total}회차 · 1강 10~20분`;
-  return r.grp===2?`${r.min}분 · ${agoTx(r)}`:`${r.min}분`}
-function timeChips(){return`<div class="chips" role="group" aria-label="빈 시간">${TIMES.map(([v,l])=>`<button class="chip" data-tm="${v}" aria-pressed="${(st.tm||'0')===v}">${l}</button>`).join('')}</div>`}
-function rowHTML(r,first){return`<div class="srow${r.done?' done':''}${r.fit?'':' nofit'}${first?' first':''}">${chk(r)}<div class="sname"><b>${r.name}</b><small>${sub(r)}</small></div>${dots(r)}${goBtn(r)}</div>`}
+  let days=0;for(const t=new Date(realToday());t<until;t.setDate(t.getDate()+1))if(isWork(t))days++;days=Math.max(1,days);
+  return{left,per:Math.ceil(left/days),dd:dTo(ex.day)}}
+const WK='월화수목금토일';
+function trk(k){const s=store(k),t=dk(realToday());return`<span class="trk" aria-hidden="true">${weekKeys().map((x,i)=>`<i class="${s[x]?'on':''}${x===t?' td':''}">${WK[i]}</i>`).join('')}</span>`}
+const pill=r=>`<a class="app" href="${r.url}">${r.go}${IC.r}</a>`;
+function ckBtn(k,date,name){const on_=!!store(k)[date],a=k==='h'||k==='e'||k==='s'?`data-t="${k}" data-k="${date}"`:`data-sj="${k}"`;
+  return`<button class="ck" ${a} aria-pressed="${on_}" aria-label="${name}">${IC.check}</button>`}
+function drow(r,date,sub,cls){const done=!!store(r.k)[date];
+  return`<div class="drow${done?' done':''}${cls||''}">${ckBtn(r.k,date,r.name)}<div class="dtx"><b class="nm">${r.name}</b>${sub?`<small>${sub}</small>`:''}${trk(r.k)}</div>${r.url?pill(r):''}</div>`}
+const tape=(t,c)=>`<h2 class="tape ${c||''}">${t}</h2>`;
 
-function dateBlock(o){const t=taskList(o,false);return t===NONE?'':`<section class="blk"><h2 class="bh">${o.m}월 ${o.d}일 필사</h2>${t}</section>`}
-
-function drawTodayA(){
-  const o=focusDay(),rs=order(st.tm||'0'),top=rs.find(r=>!r.done&&r.fit)||rs.find(r=>!r.done);
-  const rest=rs.filter(r=>r!==top&&!r.done),done=rs.filter(r=>r.done&&!r.fin),pre=nowKey()<START;
-  $('v-today').innerHTML=`<div class="hero"><h1 class="vt">${(()=>{const t=new Date();return (t.getMonth()+1)+'월 '+t.getDate()+'일 '+WD[t.getDay()]+'요일'})()}</h1>${pre?'<p class="dday">공부 시작 <b>D-'+dTo(START)+'</b></p>':''}</div>
+function drawToday(){
+  const o=focusDay(),T=realToday(),tk=dk(T),pre=tk<START;
+  // 오늘 꼭
+  const must=MUST.filter(r=>r.k!=='h'||(on('h')&&isWork(T)));
+  const next=must.find(r=>!store(r.k)[tk]);
+  const hz=hanjaNeed(),vr=Math.min(st.vr||0,VALLEY_TOTAL);
+  const subOf=r=>r.k==='h'?`6급 D-${hz.dd} · 남은 ${hz.left}자 · <b>하루 ${hz.per}자</b>`
+    :r.k==='v'?`<button class="vr" data-vr aria-label="벨리 글로벌 지식 회차">글로벌 지식 ${vr}/${VALLEY_TOTAL}회차</button>`:'';
+  const allMust=must.length&&must.every(r=>store(r.k)[tk]);
+  // 필사 (2027년 날짜 기준)
+  const fs=[];if(on('e'))fs.push(drow({k:'e',name:'데일리 필로소피'},o.k,`${o.m}월 ${o.d}일 글`));
+  if(on('s'))fs.push(o.sam?drow({k:'s',name:`샘터 ${o.sam}꼭지`},o.k,''):`<div class="drow off"><span class="ck"></span><div class="dtx"><b class="nm">${o.k>SAM_END.k?'샘터 완성':'샘터 쉬는 날'}</b></div></div>`);
+  // 꾸준히
+  const wk=weekKeys(),sd=STEADY.map(r=>({...r,ago:lastAgo(r.k),wd:wk.some(x=>store(r.k)[x])}))
+    .sort((a,b)=>(a.wd-b.wd)||((b.ago??999)-(a.ago??999)));
+  const agoTx=a=>a==null?'기록 없음':a===0?'오늘':a+'일 전';
+  const nx=on('h')?EXAMS.find(e=>(e.end||e.date)>=tk):null;
+  $('v-today').innerHTML=`${canStore?'':'<p class="note">체크 저장 안 됨 · GitHub 주소에서 열기</p>'}
+  <header class="dhead"><span class="dnum">${T.getDate()}</span><div class="dmw"><span>${T.getMonth()+1}월</span><span>${WD[T.getDay()]}요일</span></div>
+    <div class="ddays">${pre?`<span class="dchip">공부 시작 <b>D-${dTo(START)}</b></span>`:''}${nx&&!pre?`<span class="dchip">${esc(nx.name)} <b>D-${Math.max(0,dTo(nx.date))}</b></span>`:''}</div></header>
+  ${evList(o,true)}
   <div class="wide"><div class="wl">
-  ${timeChips()}
-  ${top?`<section class="now"><p class="nk">지금</p><div class="nrow"><div><h2 class="nt">${top.name}</h2><p class="ns">${sub(top)} · 이번 주 ${top.n}/${top.goal}</p></div>${dots(top)}</div>
-    <div class="nb"><a class="btn pri big" href="${top.url}">${top.go} 열기</a><button class="btn big" data-sj="${top.k}" aria-pressed="${top.today}">${top.today?'오늘 함 ✓':'다 했어요'}</button></div></section>`:'<section class="now"><h2 class="nt">이번 주 목표 다 채움</h2></section>'}
-  <section class="blk"><h2 class="bh">이번 주</h2><div class="slist">${rest.map(r=>rowHTML(r)).join('')}</div>
-  ${done.length?`<details class="dn"><summary>다 채움 ${done.length}</summary><div class="slist">${done.map(r=>rowHTML(r)).join('')}</div></details>`:''}</section>
-  </div><div class="wr">${dateBlock(o)}${evList(o,false)}</div></div>`;
+    <section class="dsec">${tape('오늘 꼭','pk')}<div class="paper${allMust?' alldone':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${must.map(r=>drow(r,tk,subOf(r),r===next?' next':'')).join('')}</div></section>
+    <section class="dsec">${tape('꾸준히','mt')}<div class="paper">${sd.map(r=>drow(r,tk,agoTx(r.ago),r.wd?' wdone':'')).join('')}</div></section>
+  </div><div class="wr">
+    ${fs.length?`<section class="dsec">${tape(pre?'필사 · 1월 1일부터':'필사','sk')}<div class="paper">${fs.join('')}</div></section>`:''}
+  </div></div>`;
 }
-function drawToday(){drawTodayA()}
 document.addEventListener('click',e=>{
-  const s=e.target.closest('[data-sj]');if(s){const k=s.dataset.sj,d=st.d[k]||(st.d[k]={}),t=nowKey();if(d[t])delete d[t];else d[t]=1;save();draw();e.stopPropagation();return}
-  const c=e.target.closest('[data-tm]');if(c){st.tm=c.dataset.tm;save();draw()}},true);
+  const s=e.target.closest('[data-sj]');if(s){const d=store(s.dataset.sj),t=dk(realToday());if(d[t])delete d[t];else d[t]=1;save();draw();e.stopPropagation();return}
+  if(e.target.closest('[data-vr]')){const v=prompt(`벨리 글로벌 지식: 몇 회차까지 들었나요? (0~${VALLEY_TOTAL})`,st.vr||0);if(v===null)return;const n=Math.max(0,Math.min(VALLEY_TOTAL,parseInt(v,10)||0));st.vr=n;save();draw();e.stopPropagation()}},true);
 
 /* 달력 */
 let curM=focusDay().m;
-const has=(c,o)=>c==='e'||(c==='s'?!!o.sam:o.work);
+const has=(c,o)=>c==='s'?!!o.sam:c==='h'?o.work:true;
 const HS={'설 연휴':'연휴','추석 연휴':'연휴','대체공휴일':'대체휴일','부처님오신날':'초파일'};
 const exOf=o=>on('h')?EXAMS.find(e=>o.k>=e.date&&o.k<=(e.end||e.date)):null;
 function drawCal(){
@@ -444,9 +446,8 @@ function drawCal(){
     const al=[label(o),o.hol,ex&&ex.name,ms&&ms[1],...dots.map(([c,l])=>l+(st[c][o.k]?' 완료':' 미완료'))].filter(Boolean).join(', ');
     return`<button class="day${o.w===0?' sun':o.w===6?' sat':''}${o.hol?' hol':''}${o.k===k?' today':o.k>k?' fut':''}" data-day="${o.k}" aria-label="${esc(al)}"><span class="dn">${o.d}</span><span class="dots">${dots.map(([c])=>`<i class="dot ${c}${st[c][o.k]?' on':''}"></i>`).join('')}</span>${lb}</button>`})).join('');
   const mp=vis.map(([c,l])=>{const sd=ds.filter(o=>has(c,o));return[c,l,sd.filter(o=>st[c][o.k]).length,sd.length]}).filter(x=>x[3]);
-  const sm=ds.filter(o=>o.sam),hm=ds.filter(o=>o.hj),hols=ds.filter(o=>o.hol).map(o=>`${o.d}일(${WD[o.w]}) ${esc(o.hol)}`).join(' · ');
+  const sm=ds.filter(o=>o.sam),hols=ds.filter(o=>o.hol).map(o=>`${o.d}일(${WD[o.w]}) ${esc(o.hol)}`).join(' · ');
   const li=(on('s')&&sm.length?`<li>샘터 ${sm[0].sam}~${sm[sm.length-1].sam}꼭지</li>`:'')
-    +(on('h')&&hm.length?`<li>한자 ${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)</li>`:'')
     +(on('h')?EXAMS.filter(e=>e.month===curM).map(exLi).join(''):'')
     +ds.flatMap(o=>events(o).filter(e=>e[0]==='ms').map(e=>`<li>${esc(e[1])}: ${o.d}일(${WD[o.w]})</li>`)).join('')
     +(hols?`<li>공휴일: ${hols}</li>`:'')
@@ -467,14 +468,13 @@ function drawPlan(){
   const k=nowKey(),fm=inYear(k)?BY[k].m:0,op=new Set([...$('v-plan').querySelectorAll('details[open]')].map(d=>d.dataset.d)),dt=d=>`<details class="card" data-d="${d}"${op.has(d)?' open':''}>`;
   const items=m=>{const r=[];
     const sm=DAYS.filter(o=>o.m===m&&o.sam);if(sm.length)r.push(['s',`${sm[0].sam}~${sm[sm.length-1].sam}꼭지`]);
-    const hm=DAYS.filter(o=>o.m===m&&o.hj);if(hm.length)r.push(['h',`${hm[0].hj}~${hm[hm.length-1].hj}일차 (${hm.length*HJ_PER}자)`]);
     for(const e of EXAMS)if(e.month===m)r.push(['x',`${exName(e)}: ${exWhen(e)}`]);
     for(const g of GOALS[m]||[])r.push(g);
     return r.filter(([c])=>on(c))};
   const tag={h:'<span class="tag h">한자</span>',e:'<span class="tag e">영어</span>',s:'<span class="tag s">샘터</span>',a:'<span class="tag a">계획</span>',x:'<span class="tag x">시험</span>'};
   const daily=[on('e')?`<li><b>데일리 필로소피 (영문판 10주년판)</b>: 1월 1일부터 날마다 그날 글. 주말도 포함이에요.</li>`:'',
     on('s')?`<li><b>샘터 『잊지 못할 명문장』</b>: 평일 하루 1꼭지, 공휴일은 쉬어요. ${SAM_START.m}월 ${SAM_START.d}일 시작 → ${SAM_END.m}월 ${SAM_END.d}일 ${SAM_TOTAL}꼭지 완성.</li>`:'',
-    on('h')?`<li><b>한자</b>: 평일 하루 ${HJ_PER}자 + 복습, 공휴일은 쉬어요. 6급 300자는 1월 4일~3월 31일, 5급 200자는 6월 1일~7월 27일. 그 사이엔 복습과 시험대비. <a href="../">한자 외우기</a> 계획 탭에서 하루 글자 수를 5자로 맞춰 두세요.</li>`:''].join('');
+    on('h')?`<li><b>한자</b>: 매일. 하루 글자 수는 남은 글자를 6급 시험 4주 전까지 나눠 자동 계산. <a href="../">한자 외우기</a></li>`:''].join('');
   const pg=[on('e')&&['e','영어 필사',cnt(st.e),DAYS.length],on('s')&&['s','샘터',cnt(st.s),SAM_TOTAL],on('h')&&['h','한자',cnt(st.h),WORK]].filter(Boolean);
   $('v-plan').innerHTML=`<h1 class="vt solo">1년 일정</h1>${pg.length?`<div class="card prog"><h3>진도</h3>${pg.map(([c,l,n,t])=>`<div class="pr ${c}"><span>${l}</span><span class="track"><i style="width:${Math.min(1,n/t)*100}%"></i></span><b>${n}<small> / ${t}</small></b></div>`).join('')}</div>`:''}
   <div class="cols"><div class="col"><ol class="tl">${[...Array(12)].map((_,i)=>{const m=i+1,it=items(m);return`<li class="tm${m===fm?' now':m<fm?' past':''}"><span class="mn"><b>${m}월</b><i aria-hidden="true">${EMO[i]}</i>${m===fm?'<small class="nowc">이번 달</small>':''}</span>${it.length?`<ul>${it.map(([c,s])=>`<li>${tag[c]}${esc(s)}</li>`).join('')}</ul>`:'<span class="none">—</span>'}</li>`}).join('')}</ol></div>
