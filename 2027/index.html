@@ -163,10 +163,10 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
   background:color-mix(in srgb,var(--tc) 55%,transparent);clip-path:polygon(0 8%,4% 0,8% 10%,12% 0,100% 0,96% 12%,100% 25%,97% 50%,100% 75%,96% 90%,100% 100%,0 100%,3% 80%,0 60%,4% 40%,0 20%)}
 .tape.pk{--tc:var(--pinkt)}.tape.mt{--tc:var(--mintt)}.tape.sk{--tc:var(--skyt)}
 .paper{position:relative;background:var(--sf);border:1px solid var(--line);border-radius:4px 12px 12px 4px;box-shadow:var(--sh);padding:12px 8px 4px 12px;
-  background-image:linear-gradient(90deg,transparent 46px,color-mix(in srgb,var(--red) 30%,transparent) 46px 47px,transparent 47px)}
+  background-image:linear-gradient(90deg,transparent 58px,color-mix(in srgb,var(--red) 30%,transparent) 58px 59px,transparent 59px)}
 .drow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:4px 10px;align-items:center;min-height:64px;padding:8px 0;border-bottom:1px dashed var(--line2)}
 .drow:last-child{border-bottom:0}
-.ck{width:30px;height:30px;margin-left:4px;border:2px solid var(--pen);border-radius:5px 8px 6px 9px;background:transparent;display:grid;place-items:center;position:relative;padding:0}
+.ck{width:30px;height:30px;margin-left:2px;border:2px solid var(--pen);border-radius:5px 8px 6px 9px;background:transparent;display:grid;place-items:center;position:relative;padding:0}
 .ck::after{content:"";position:absolute;inset:-7px}
 .ck svg{width:26px;height:26px;stroke-width:3;color:var(--pri);opacity:0;transform:rotate(-6deg) translate(2px,-3px)}
 .ck[aria-pressed=true] svg{opacity:1}
@@ -198,9 +198,9 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .nav{border:1.5px solid var(--pen);border-radius:48% 52% 45% 55%}
 .paper.plain{background-image:none;padding:12px 16px 8px}
 .memo ul{list-style:none;margin:0;padding:0}
-.memo li{position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--line2);font-size:15px}
+.memo li{position:relative;padding:8px 0 8px 56px;border-bottom:1px dashed var(--line2);font-size:15px}
 .memo li:last-child{border-bottom:0}
-.memo li::before{content:"";position:absolute;left:16px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
+.memo li::before{content:"";position:absolute;left:13px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
 /* 달력 = 습관 트래커 표: 줄은 날짜, 칸은 공부. 할 날은 동그라미, 한 날은 색 동그라미 + 체크 */
 .calw{display:grid;gap:24px}.cr .dsec:last-child{margin-bottom:0}
 .paper.ht{padding:4px 8px 8px}
