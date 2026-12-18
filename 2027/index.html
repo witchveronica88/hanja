@@ -222,7 +222,14 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .drow.off .nm{font-weight:400;color:var(--mute)}
 .dtx small{font-size:14px;color:var(--mute);line-height:1.4}
 .dtx small b{color:var(--pri);white-space:nowrap}
-.vr{border:0;background:none;padding:0;font:inherit;color:var(--link);text-decoration:underline dotted;text-underline-offset:3px;min-height:32px;text-align:left}
+.hrs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.h2b{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 6px;border:1.5px dashed var(--line2);border-radius:6px 9px 7px 10px;background:none;font-size:14px;color:var(--mute)}
+.h2b::after{content:"";position:absolute;inset:-6px -4px}
+.h2b i{width:18px;height:18px;border:2px solid var(--pen);border-radius:3px 5px 4px 6px;display:grid;place-items:center}
+.h2b svg{width:18px;height:18px;stroke-width:3;color:var(--pri);opacity:0;transform:rotate(-6deg) translate(1px,-2px)}
+.h2b[aria-pressed=true]{border-style:solid;border-color:var(--link);color:var(--ink);background:var(--purbg)}
+.h2b[aria-pressed=true] svg{opacity:1}
+.trk i.x2,.hg i.x2{box-shadow:0 0 0 1.5px var(--sf),0 0 0 3px var(--c,var(--pink))}
 .trk{display:flex;gap:3px;margin-top:4px}
 .trk i{width:18px;height:18px;border:1px solid var(--line2);border-radius:3px;font-style:normal;font-size:10px;line-height:16px;text-align:center;color:var(--mute)}
 .trk i.on{background:var(--pink);border-color:var(--pink);color:var(--onpri)}
@@ -258,26 +265,6 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .memo li{position:relative;padding:8px 0 8px 46px;border-bottom:1px dashed var(--line2);font-size:15px}
 .memo li:last-child{border-bottom:0}
 .memo li::before{content:"";position:absolute;left:16px;top:18px;width:8px;height:8px;border-radius:50%;background:var(--pink)}
-.vchips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
-.vc{position:relative;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line2);background:var(--sf);font-size:14px;color:var(--mute)}
-.vc::after{content:"";position:absolute;inset:-4px -2px}
-.vc[aria-pressed=true]{background:var(--purbg);border-color:var(--link);color:var(--ink);font-weight:600}
-.vphead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 0 6px}
-.vphead b{font-family:var(--hand);font-size:22px;font-weight:700;line-height:1.2}
-.vphead span{font-family:var(--hand);font-size:20px;font-weight:700;color:var(--mute);white-space:nowrap}
-.vpbox .track{--c:var(--link);margin:0 0 6px}
-.vpl{list-style:none;margin:0;padding:0}
-.vpl li{border-bottom:1px dashed var(--line2)}.vpl li:last-child{border-bottom:0}
-.vpr{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:52px;border:0;background:none;text-align:left;padding:6px 0}
-.vb{width:24px;height:24px;border:2px solid var(--pen);border-radius:4px 7px 5px 8px;display:grid;place-items:center;margin-left:2px}
-.vb svg{width:22px;height:22px;stroke-width:3;color:var(--pri);transform:rotate(-6deg) translate(1px,-2px)}
-.vpr.s1 .vb{background:linear-gradient(135deg,color-mix(in srgb,var(--yel) 85%,transparent) 50%,transparent 50%)}
-.vt2{display:flex;flex-direction:column;line-height:1.35;font-size:15px}
-.vt2 small{font-size:13px;color:var(--mute)}
-.vpr.s2 .vt2{color:var(--mute)}
-.vs{font-size:13px;color:var(--mute);white-space:nowrap}
-.vpr.s1 .vs{font-family:var(--hand);font-weight:700;font-size:16px;color:var(--pri)}
-@media(hover:hover){.vpr:hover{background:var(--sf2)}}
 @media(min-width:700px) and (max-width:999px){
   .hr{grid-template-columns:7.5em minmax(0,1fr) 4.2em;align-items:center}
   .hg{grid-column:auto;order:2;grid-template-columns:repeat(31,minmax(0,1fr));gap:2px}
@@ -371,7 +358,7 @@ const dTo=s=>Math.round((new Date(s+'T00:00')-new Date(new Date().toDateString()
 /* 기록 (v: 보이는 것) */
 const KEY='plan2027';let st={e:{},s:{},h:{},v:{e:1,s:1,h:1}},canStore=true;
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){canStore=false}
-const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},v:o.v||{e:1,s:1,h:1},d:o.d||{},tm:o.tm||'0',vr:o.vr||0,vp:o.vp||null,vc:o.vc||''});
+const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},v:o.v||{e:1,s:1,h:1},d:o.d||{},tm:o.tm||'0'});
 try{st=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cnt=o=>Object.keys(o).length;
@@ -399,8 +386,6 @@ function evList(o,noEx){const all=(o.hol?[['hol',o.hol]]:[]).concat(events(o).fi
   return all.length?`<div class="evs">${all.map(([c,s])=>`<p class="ev ${c}">${esc(s)}</p>`).join('')}</div>`:''}
 
 /* 오늘: 다이어리. 오늘 꼭(한자·영어·벨리) · 필사(날짜별) · 꾸준히(미술·역사·클래식, 주 1번, 오래 안 한 것이 위로) */
-// 벨리 진도표: 밸리 경제노트 강의노트의 회차·강 제목 (2026년 12월 18일 기준)
-const VALLEY=[{"id":"p1","name":"글로벌 매크로 지식편","items":["1회차 글로벌 매크로의 개요","2회차 경제 성장이란 무엇인가?","3회차 경제 지표의 기본","4회차 물가와 사이클","5회차 경제지표의 시각화","6회차 자산군 관점에서의 주식","7회차 채권의 기본","8회차 원자재의 리스크 프리미엄","9회차 외환 시장을 움직이는 요인","10회차 인과 그래프 기초","11회차 의사결정 분지도","12회차 알파와 베타"]},{"id":"p2","name":"글로벌 매크로 실전편","items":["1회차 1강 프롤로그","2회차 1강 에필로그 및 요약","2회차 2강 60년대 경기국면과 자산군","2회차 3강 케이스 스터디 — 존 템플턴의 1960년대 일본 주식 투자","3회차 1강 에필로그","3회차 2강 70년대 경기국면과 자산군","3회차 3강 케이스 스터디 — 짐 로저스의 1970년대 원유 투자","4회차 1강 에필로그","4회차 2강 80년대 전반기 경기국면과 자산군","4회차 3강 케이스 스터디 — 피터 린치의 1980년대 크라이슬러 투자","5회차 1강 에필로그","5회차 2강 80년대 후반기 경기국면과 자산군","5회차 3강 케이스 스터디 — 폴 튜더 존스의 1987년 블랙 먼데이 매매","6회차 1강 에필로그","6회차 2강 90년대 경기국면과 자산군","6회차 3강 케이스 스터디 — 조지 소로스의 1997년 바트화 공매도","7회차 1강 에필로그","7회차 2강 00년대 경기국면과 자산군","8회차 1강 에필로그","8회차 2강 10년대 경기국면과 자산군","8회차 3강 케이스 스터디 — 크리스핀 오데이의 브렉시트 투자","9회차 1강 에필로그","9회차 2강 20년대 경기국면과 자산군","9회차 3강 케이스 스터디 — 빌 애크먼의 장기채 숏"]},{"id":"p3","name":"신가치투자 기본편","items":["1회차 서론 및 마인드 정립","2회차 종목탐색","3회차 기술적 분석","4회차 재무제표 기본","5회차 재무제표 읽기","6회차 정성적 리서치","7회차 상대가치평가 기본","8회차 투자 의사결정","9회차 상대가치평가 심화","10회차 Nvidia 1편","10회차 Nvidia 2편","10회차 Tesla 1편","10회차 Tesla 2편","10회차 Tesla 3편","10회차 Palantir 1편","10회차 Palantir 2편","10회차 Dollar General","10회차 McDonald’s"]},{"id":"p4","name":"신가치투자 실전편","items":["1회차 1강 新가치투자 실전편 강의 소개","1회차 2강 실전편의 목표와 구성","2회차 서론 — 내재가치평가, 왜 하는 걸까?","2회차 1강 내재가치평가를 위한 기본 개념","2회차 2강 내재가치평가 모형 이해하기","2회차 3강 적절한 내재가치평가 모형 선택하기 I","2회차 4강 어떤 가치평가 모형이 나에게 맞을까? II","2회차 5강 적절한 내재가치평가 모형 선택하기 III","3회차 1강 배당할인모형(DDM)의 실전 활용","3회차 2강 배당할인모형(DDM) 이해하기","4회차 1강 잔여이익모형(RIM) 활용하기","4회차 2강 잔여이익모형(RIM)의 이해와 활용","4회차 3강 리버스 DCF의 실전 활용","5회차 1강 기업에 대한 정보 수집하기","6회차 1강 투자 아이디어 발굴하기","6회차 2강 투자 종목 선정하기","7회차 1강 기업의 사업 내용 파악하기","7회차 2강 기업의 경쟁력 분석하기","7회차 3강 가치평가 내러티브 구축하기","8회차 1강 기업의 현금흐름 추정하기","8회차 2강 기업의 자본비용 추정하기"]}];
 const MUST=[
   {k:'h',name:'한자',url:'../',go:'외우기'},
   {k:'en',name:'영어',url:'https://witchveronica88.github.io/english/',go:'영어'},
@@ -411,6 +396,9 @@ const STEADY=[
   {k:'c',name:'클래식',url:'https://witchveronica88.github.io/classic/',go:'클래식'}];
 if(!st.d)st.d={};
 const store=k=>k==='h'||k==='e'||k==='s'?st[k]:(st.d[k]||(st.d[k]={}));
+// 벨리: 1시간이면 완료, 한 번 더 체크하면 2시간 (st.d.v[날짜] = 1 · 2)
+const vHrs=ks=>ks.reduce((a,x)=>a+(+store('v')[x]||0),0);
+function v2Btn(date){const p=store('v')[date]===2;return`<button class="h2b" data-v2="${date}" aria-pressed="${p}" aria-label="벨리 1시간 더"><i>${IC.check}</i>1시간 더</button>`}
 // 달력 점·습관 트래커에 나오는 할 일 (앞의 셋이 오늘 꼭)
 const PLAN=[
   {k:'h',name:'한자',has:o=>on('h')&&o.work&&o.k>=START},
@@ -418,19 +406,6 @@ const PLAN=[
   {k:'v',name:'벨리',has:o=>o.k>=START},
   {k:'e',name:'데일리 필로소피',has:o=>on('e')&&!o.pre},
   {k:'s',name:'샘터',has:o=>on('s')&&!!o.sam}];
-// 벨리 진도: st.vp[과정][번호] = 1 보는 중 · 날짜 다 봄 (처음엔 지식편 1회차 보는 중)
-function vpInit(){if(st.vp)return;st.vp={p1:{}};const n=Math.min(st.vr||0,12);for(let i=0;i<n;i++)st.vp.p1[i]='';if(!n)st.vp.p1[0]=1}
-vpInit();
-const vpS=(c,i)=>{const v=(st.vp[c.id]||{})[i];return v===undefined?0:v===1?1:2};
-const vpDone=c=>c.items.filter((_,i)=>vpS(c,i)===2).length;
-const vpCur=()=>VALLEY.find(c=>vpDone(c)<c.items.length)||VALLEY[VALLEY.length-1];
-const vpSplit=t=>{const m=t.match(/^(\d+회차(?: \d+강)?)\s*(.*)$/);return m?[m[1],m[2]]:['',t]};
-const VS=['안 봄','보는 중','다 봄'];
-function vpHTML(){const c=VALLEY.find(x=>x.id===st.vc)||vpCur(),n=vpDone(c),vv=st.vp[c.id]||{};
-  return`<div class="vpbox"><div class="vchips" role="group" aria-label="벨리 과정">${VALLEY.map(x=>`<button class="vc" data-vc="${x.id}" aria-pressed="${x===c}">${esc(x.name)}</button>`).join('')}</div>
-  <div class="vphead"><b>${esc(c.name)}</b><span>${n} / ${c.items.length}</span></div><span class="track"><i style="width:${n/c.items.length*100}%"></i></span>
-  <ol class="vpl">${c.items.map((t,i)=>{const s=vpS(c,i),[a,b]=vpSplit(t),v=vv[i];
-    return`<li><button class="vpr s${s}" data-vp="${c.id}:${i}" aria-label="${esc(t)}, ${VS[s]}"><span class="vb">${s===2?IC.check:''}</span><span class="vt2">${a?`<small>${esc(a)}</small>`:''}${esc(b)}</span><span class="vs">${s===1?'보는 중':s===2&&v?+v.slice(5,7)+'/'+(+v.slice(8)):''}</span></button></li>`}).join('')}</ol></div>`}
 function hanjaLearned(){try{return Object.keys(JSON.parse(localStorage.getItem('hanja500v2')||'{}').L||{}).length}catch(e){return 0}}
 const dk=t=>t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate());
 const realToday=()=>new Date(new Date().toDateString());
@@ -442,7 +417,7 @@ function hanjaNeed(){let n=0;try{n=Object.keys(JSON.parse(localStorage.getItem('
   let days=0;for(const t=new Date(realToday());t<until;t.setDate(t.getDate()+1))if(isWork(t))days++;days=Math.max(1,days);
   return{left,per:Math.ceil(left/days),dd:dTo(ex.day)}}
 const WK='월화수목금토일';
-function trk(k){const s=store(k),t=dk(realToday());return`<span class="trk" aria-hidden="true">${weekKeys().map((x,i)=>`<i class="${s[x]?'on':''}${x===t?' td':''}">${WK[i]}</i>`).join('')}</span>`}
+function trk(k){const s=store(k),t=dk(realToday());return`<span class="trk" aria-hidden="true">${weekKeys().map((x,i)=>`<i class="${s[x]?'on':''}${s[x]===2?' x2':''}${x===t?' td':''}">${WK[i]}</i>`).join('')}</span>`}
 const pill=r=>`<a class="app" href="${r.url}">${r.go}${IC.r}</a>`;
 function ckBtn(k,date,name){return`<button class="ck" data-ck="${k}" data-k="${date}" aria-pressed="${!!store(k)[date]}" aria-label="${esc(name)}">${IC.check}</button>`}
 function drow(r,date,sub,cls){const done=!!store(r.k)[date];
@@ -454,9 +429,9 @@ function drawToday(){
   // 오늘 꼭
   const must=MUST.filter(r=>r.k!=='h'||(on('h')&&isWork(T)));
   const next=must.find(r=>!store(r.k)[tk]);
-  const hz=hanjaNeed(),vc=vpCur(),vi=vc.items.findIndex((_,i)=>vpS(vc,i)!==2),vn=vpDone(vc);
+  const hz=hanjaNeed();
   const subOf=r=>r.k==='h'?`6급 D-${hz.dd} · 남은 ${hz.left}자 · <b>하루 ${hz.per}자</b>`
-    :r.k==='v'?`<button class="vr" data-vr aria-label="벨리 진도표, ${esc(vc.name)}">${vi<0?'다 봄':(vpS(vc,vi)===1?'':'다음 ')+esc(vpSplit(vc.items[vi])[0])+(vpS(vc,vi)===1?' 보는 중':'')} · ${vn}/${vc.items.length}</button>`:'';
+    :r.k==='v'?`<span class="hrs">${v2Btn(tk)}<span>이번 주 ${vHrs(weekKeys())}시간</span></span>`:'';
   const allMust=must.length&&must.every(r=>store(r.k)[tk]);
   // 필사 (2027년 날짜 기준)
   const fs=[];if(on('e'))fs.push(drow({k:'e',name:'데일리 필로소피'},o.k,`${o.m}월 ${o.d}일 글`));
@@ -498,7 +473,7 @@ function drawCal(){
   const used=PLAN.filter(p=>ds.some(o=>p.has(o)));
   // 습관 트래커: 할 날은 빈칸, 한 날은 색칸, 할 일 없는 날은 옅은 칸
   const rows=[...used,...STEADY.map(r=>({...r,opt:1}))].map(r=>{const s=store(r.k),pd=r.opt?[]:ds.filter(o=>r.has(o)),n=(r.opt?ds:pd).filter(o=>s[o.k]).length;
-    return`<div class="hr ${r.k}"><b>${r.name}</b><span class="hn"><b>${n}</b>${r.opt?'번':` / ${pd.length}`}</span><span class="hg" aria-hidden="true">${ds.map(o=>`<i class="${s[o.k]?'on':r.opt||r.has(o)?(o.k>k?'fu':''):'x'}${o.k===k?' td':''}">${o.d}</i>`).join('')}</span></div>`}).join('');
+    return`<div class="hr ${r.k}"><b>${r.name}</b><span class="hn">${r.k==='v'?`<b>${vHrs(ds.map(o=>o.k))}</b>시간`:`<b>${n}</b>${r.opt?'번':` / ${pd.length}`}`}</span><span class="hg" aria-hidden="true">${ds.map(o=>`<i class="${s[o.k]===2?'x2 ':''}${s[o.k]?'on':r.opt||r.has(o)?(o.k>k?'fu':''):'x'}${o.k===k?' td':''}">${o.d}</i>`).join('')}</span></div>`}).join('');
   const sm=ds.filter(o=>o.sam),hols=ds.filter(o=>o.hol).map(o=>`${o.d}일(${WD[o.w]}) ${esc(o.hol)}`).join(' · ');
   const li=(on('s')&&sm.length?`<li>샘터 ${sm[0].sam}~${sm[sm.length-1].sam}꼭지</li>`:'')
     +(on('h')&&!ds[0].pre?EXAMS.filter(e=>e.month===mm).map(exLi).join(''):'')
@@ -537,16 +512,15 @@ function drawPlan(){
     on('e')?`<li><b>데일리 필로소피 (영문판 10주년판)</b>: 1월 1일부터 날마다 그날 글. 주말도 포함이에요.</li>`:'',
     on('s')?`<li><b>샘터 『잊지 못할 명문장』</b>: 평일 하루 1꼭지, 공휴일은 쉬어요. ${SAM_START.m}월 ${SAM_START.d}일 시작 → ${SAM_END.m}월 ${SAM_END.d}일 ${SAM_TOTAL}꼭지 완성.</li>`:'',
     on('h')?`<li><b>한자</b>: 하루 글자 수는 남은 글자를 6급 시험 4주 전까지의 평일 수로 나눠 자동 계산. <a href="../">한자 외우기</a></li>`:'',
-    `<li><b>벨리</b>: 진도표는 밸리 경제노트 강의노트의 회차·강 제목을 따라요. <a href="https://valley.witchveronica88.workers.dev/">밸리 경제노트</a></li>`].join('');
-  const hl=hanjaLearned(),vc=vpCur(),md_=mustDays();
+    `<li><b>벨리</b>: 하루 1시간이면 완료, '1시간 더'를 체크하면 2시간으로 세요. <a href="https://valley.witchveronica88.workers.dev/">밸리 경제노트</a></li>`].join('');
+  const hl=hanjaLearned(),md_=mustDays();
   const pg=[on('e')&&['e','데일리 필로소피',cnt(st.e),DAYS.length,'편'],on('s')&&['s','샘터',cnt(st.s),SAM_TOTAL,'꼭지'],
-    on('h')&&['h',hl>=300?'5급 한자':'6급 한자',hl,hl>=300?500:300,'자'],['v',vc.name,vpDone(vc),vc.items.length,'']].filter(Boolean);
+    on('h')&&['h',hl>=300?'5급 한자':'6급 한자',hl,hl>=300?500:300,'자']].filter(Boolean);
   $('v-plan').innerHTML=`<h1 class="vt solo">1년 일정</h1>
   <div class="cols"><div class="col">
     <section class="dsec">${tape('올해 진도','pk')}<div class="paper plain prog">
-      <div class="stk"><span class="dchip">오늘 꼭 다 한 날 <b>${md_.all}</b>일</span><span class="dchip">연속 <b>${md_.run}</b>일</span></div>
+      <div class="stk"><span class="dchip">오늘 꼭 다 한 날 <b>${md_.all}</b>일</span><span class="dchip">연속 <b>${md_.run}</b>일</span><span class="dchip">벨리 <b>${vHrs(Object.keys(store('v')))}</b>시간</span></div>
       ${pg.map(([c,l,n,t,u])=>`<div class="pr ${c}"><span>${esc(l)}</span><b>${n}<small> / ${t}${u}</small></b><span class="track"><i style="width:${Math.min(1,n/t)*100}%"></i></span></div>`).join('')}</div></section>
-    <section class="dsec" id="vpSec">${tape('벨리 진도표','sk')}<div class="paper plain">${vpHTML()}</div></section>
   </div><div class="col">
     <section class="dsec">${tape('월별 계획','mt')}<div class="paper"><ol class="tl">${[...Array(12)].map((_,i)=>{const m=i+1,it=items(m);return`<li class="tm${m===fm?' now':m<fm?' past':''}"><span class="mn"><b>${m}월</b><i aria-hidden="true">${EMO[i]}</i></span><div>${m===fm?'<span class="nowc">이번 달</span>':''}${it.length?`<ul>${it.map(([c,s])=>`<li>${tag[c]}${esc(s)}</li>`).join('')}</ul>`:'<span class="none">—</span>'}</div></li>`}).join('')}</ol></div></section>
     ${dt('daily')}<summary>매일 하는 일</summary><div class="dbody"><ul>${daily}</ul></div></details>
@@ -562,7 +536,6 @@ function drawPlan(){
       <li>맨 위 오른쪽 체크(영어·샘터·한자)에서 하는 것만 고르면 모든 화면에 그것만 보여요. 같이 하는 사람마다 따로 고를 수 있어요.</li>
       <li>오늘 탭에서 그날 할 일을 체크해요. 지난날은 달력에서 날짜를 눌러 체크해요.</li>
       <li>달력의 점은 그날 할 일이고 속이 차면 완료, 다 한 날은 날짜에 동그라미가 쳐져요. 달력은 옆으로 밀어도 달이 넘어가요.</li>
-      <li>벨리 진도표는 칸을 누를 때마다 보는 중 → 다 봄 → 안 봄으로 바뀌어요. 오늘 탭의 벨리 회차를 눌러도 열려요.</li>
       <li>체크 기록은 이 기기의 이 주소에만 저장돼요. 폰과 PC를 오갈 때는 아래 '기록 옮기기'를 쓰세요.</li></ul></div></details>
     ${dt('bk')}<summary>기록 옮기기</summary><div class="dbody"><p class="meta">지금 체크 ${cnt(st.e)+cnt(st.s)+cnt(st.h)+Object.values(st.d).reduce((a,o)=>a+cnt(o),0)}개</p>
       <div class="row"><button class="btn" id="bkOut">백업 코드 만들기</button><button class="btn" id="bkIn">코드로 불러오기</button></div><div id="bkBox"></div></div></details>
@@ -572,14 +545,14 @@ function drawPlan(){
     $('bkCopy').onclick=()=>{const ok=()=>$('bkMsg').textContent='복사했어요.',no=()=>{$('bkTa').select();$('bkMsg').textContent='자동 복사가 막혀 있어요. 코드를 길게 눌러 복사하세요.'};try{navigator.clipboard.writeText(code).then(ok,no)}catch(e){no()}}};
   $('bkIn').onclick=()=>{$('bkBox').innerHTML=`<textarea class="code" id="bkTa" rows="4" placeholder="P27.로 시작하는 코드를 붙여 넣으세요"></textarea><button class="btn pri big" id="bkLoad" style="margin-top:8px">불러오기</button><p class="meta" id="bkMsg"></p>`;
     $('bkLoad').onclick=()=>{let o;try{const s=$('bkTa').value.trim();if(!s.startsWith('P27.'))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));if(!o||typeof o.e!=='object')throw 0}catch(e){$('bkMsg').textContent='코드를 읽지 못했어요. 빠짐없이 붙여 넣었는지 확인해 주세요.';return}
-      if(!confirm('이 기기의 기록을 코드 내용으로 바꿀까요?'))return;st=load(o);vpInit();save();drawPick();go('today')}};
+      if(!confirm('이 기기의 기록을 코드 내용으로 바꿀까요?'))return;st=load(o);save();drawPick();go('today')}};
 }
 
 /* 아래에서 올라오는 창: 그날 할 일 · 벨리 진도표 */
 let lastFocus=null,sheetFn=null;
 function dayHTML(o){
   const pl=PLAN.filter(p=>p.has(o)),nm=p=>p.k==='s'?`샘터 ${o.sam}꼭지`:p.name;
-  const rows=pl.map(p=>drow({k:p.k,name:nm(p)},o.k,p.k==='e'?`${o.m}월 ${o.d}일 글`:'',' nt')).join('');
+  const rows=pl.map(p=>drow({k:p.k,name:nm(p)},o.k,p.k==='e'?`${o.m}월 ${o.d}일 글`:p.k==='v'?v2Btn(o.k):'',' nt')).join('');
   return`<h2>${label(o)}</h2>${evList(o)}
   ${rows?`<section class="dsec">${tape('할 일','pk')}<div class="paper">${rows}</div></section>`:''}
   <section class="dsec">${tape('꾸준히','mt')}<div class="paper">${STEADY.map(r=>drow({k:r.k,name:r.name},o.k,'',' nt')).join('')}</div></section>`}
@@ -600,12 +573,8 @@ document.addEventListener('click',e=>{
   const c=e.target.closest('[data-ck]');
   if(c){const s=store(c.dataset.ck),d=c.dataset.k,b=mustAll(d);if(s[d])delete s[d];else s[d]=1;save();
     popMust=!b&&mustAll(d)&&d===nowKey();refresh(`[data-ck="${c.dataset.ck}"][data-k="${d}"]`);e.stopPropagation();return}
-  const p=e.target.closest('[data-vp]');
-  if(p){const[id,i]=p.dataset.vp.split(':'),o=st.vp[id]||(st.vp[id]={}),s=vpS(VALLEY.find(x=>x.id===id),+i);
-    if(s===0)o[i]=1;else if(s===1)o[i]=nowKey();else delete o[i];save();refresh(`[data-vp="${p.dataset.vp}"]`);e.stopPropagation();return}
-  const v=e.target.closest('[data-vc]');
-  if(v){st.vc=v.dataset.vc;save();refresh(`[data-vc="${st.vc}"]`);e.stopPropagation();return}
-  if(e.target.closest('[data-vr]')){st.vc=vpCur().id;openSheet(()=>`<h2>벨리 진도표</h2><div class="paper plain">${vpHTML()}</div>`,'벨리 진도표');e.stopPropagation()}},true);
+  const v=e.target.closest('[data-v2]');
+  if(v){const s=store('v'),d=v.dataset.v2,b=mustAll(d);s[d]=s[d]===2?1:2;save();popMust=!b&&mustAll(d)&&d===nowKey();refresh(`[data-v2="${d}"]`);e.stopPropagation()}},true);
 
 /* 화면 전환 */
 const VIEWS=['today','cal','plan'],DRAW={today:drawToday,cal:drawCal,plan:drawPlan};
