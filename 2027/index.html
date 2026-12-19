@@ -54,13 +54,8 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 }
 /* 공통 */
 main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 40px}
-.hero{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;margin:22px 0 16px}
 .vt{font-family:var(--hd);font-weight:400;font-size:30px;line-height:1.25;margin:2px 0 0}
-.hero .vt{margin:0;font-size:28px}
-@media(max-width:380px){.hero .vt{font-size:24px}.dday{padding:5px 12px}}
 .vt.solo{margin:24px 0 16px}
-.dday{margin:0;padding:5px 14px;border-radius:999px;background:var(--yelbg);border:1px solid color-mix(in srgb,var(--yel) 50%,var(--line));font-size:14px;font-weight:600;color:var(--mute);white-space:nowrap}
-.dday b{font-family:var(--hd);font-weight:400;font-size:19px;color:var(--ink);margin-left:2px}
 #v-today{max-width:620px;margin:0 auto}
 .meta{color:var(--mute);font-size:14px;margin:4px 0}
 .note{background:var(--sf);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--mute);margin:16px 0 0}
@@ -76,9 +71,10 @@ main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .btn.big{width:100%}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 /* 할 일 */
-.app{position:relative;display:inline-flex;align-items:center;gap:1px;height:36px;padding:0 8px 0 14px;margin-right:8px;border-radius:999px;background:var(--pri);color:var(--onpri);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap;box-shadow:var(--sh)}
-.app svg{width:16px;height:16px;stroke-width:2.4}
-.app::after{content:"";position:absolute;inset:-4px -2px}
+.app{position:relative;display:inline-flex;align-items:center;gap:1px;height:34px;padding:0 6px 0 12px;margin-right:8px;border-radius:999px;border:1.5px solid var(--line2);background:var(--sf);color:var(--ink);font-size:14px;font-weight:600;text-decoration:none;white-space:nowrap}
+.app svg{width:16px;height:16px;stroke-width:2.4;color:var(--pri)}
+.app::after{content:"";position:absolute;inset:-6px -2px}
+@media(hover:hover){.app:hover{border-color:var(--pri)}}
 .app:active{transform:scale(.96)}
 .stamp{position:absolute;right:14px;top:6px;width:60px;height:60px;border-radius:50%;border:3px double var(--red);color:var(--red);display:grid;place-items:center;text-align:center;font-family:var(--hd);font-size:13px;line-height:1.15;pointer-events:none;opacity:0;transform:rotate(-12deg) scale(.6)}
 .alldone .stamp{opacity:.85;transform:rotate(-12deg)}
@@ -98,8 +94,7 @@ main{max-width:1000px;margin:0 auto;padding:0 max(4vw,16px) 40px}
 .pr .track{grid-column:1/-1}
 .pr b{font-family:var(--hand);font-weight:700;font-size:22px;line-height:1;white-space:nowrap}
 .pr b small{font-family:"IBM Plex Sans KR",system-ui,sans-serif;font-weight:400;font-size:13px;color:var(--mute)}
-.stk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
-/* 달력: 한 장짜리 카드에 칸 테두리 없이. 칸 = 날짜 · 일정 띠나 공휴일 · 점(영어 하늘 · 샘터 민트 · 한자 분홍, 속이 차면 완료) */
+/* 트래커·1년 일정 머리 */
 .mbar{display:flex;align-items:center;gap:8px;margin:22px 0 12px}
 .mbar h1{flex:1;text-align:center;font-family:var(--hd);font-weight:400;font-size:26px;margin:0}
 .nav{width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:var(--sf);display:grid;place-items:center}
@@ -179,10 +174,11 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .dtx small{font-size:14px;color:var(--mute);line-height:1.4}
 .dtx small b{color:var(--pri);white-space:nowrap}
 .nmr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.h2b{position:relative;display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:0 6px;border:0;border-radius:6px;background:none;font-size:13px;color:var(--mute)}
-.h2b::after{content:"";position:absolute;inset:-10px -6px}
-.h2b svg{width:14px;height:14px;stroke-width:2.6;color:var(--pri)}
-.h2b[aria-pressed=true]{color:var(--pri);background:var(--pinkbg);font-weight:600}
+.h2b{position:relative;display:inline-flex;align-items:center;gap:5px;min-height:24px;padding:0;border:0;background:none;font-size:13px;color:var(--mute)}
+.h2b::after{content:"";position:absolute;inset:-10px -8px}
+.h2b i{width:18px;height:18px;border:1.5px solid var(--pen);border-radius:3px 5px 4px 6px;display:grid;place-items:center}
+.h2b svg{width:17px;height:17px;stroke-width:3;color:var(--pri);transform:rotate(-6deg) translate(1px,-2px)}
+.h2b[aria-pressed=true]{color:var(--ink)}
 .drow .app{margin-right:4px}
 .paper .stamp{top:-58px;right:12px;width:54px;height:54px;font-size:12px}
 .wr .dsec:first-child{margin-top:0}
@@ -250,7 +246,7 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
     <a class="brand" href="#today"><span class="logo">27</span><span>2027 계획</span></a>
     <nav class="tabs" id="tabs" aria-label="메뉴">
       <a href="#today"><svg viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5H15v-6H9v6H5.5A1.5 1.5 0 0 1 4 19z"/></svg><span>오늘</span></a>
-      <a href="#cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>달력</span></a>
+      <a href="#cal"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="2.5"/><path d="M3.5 9.5h17M3.5 15h17M9 3.5v17"/></svg><span>트래커</span></a>
       <a href="#plan"><svg viewBox="0 0 24 24"><path d="M6 4v16M6 6h11l-2 3 2 3H6"/></svg><span>1년 일정</span></a>
     </nav>
     <button class="pkb" id="pickBtn" aria-haspopup="dialog"></button>
@@ -333,8 +329,6 @@ try{st=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cnt=o=>Object.keys(o).length;
 const on=k=>k==='all'||!st.off[k==='x'?'h':k];
-const TRACKS=[['e','영어 필사'],['s','샘터'],['h','한자']];
-const SHORT={e:'영어',s:'샘터',h:'한자'};
 const PICK=[['오늘 꼭','pk',[['h','한자'],['en','영어'],['v','벨리']]],['필사','sk',[['e','데일리 필로소피'],['s','샘터']]],['꾸준히','mt',[['a','미술'],['hi','역사'],['c','클래식']]]];
 const PK_ALL=PICK.flatMap(g=>g[2].map(x=>x[0]));
 function drawPick(){$('pickBtn').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>공부 고르기 <b>${PK_ALL.filter(on).length}</b>`;$('pickBtn').setAttribute('aria-label',`공부 고르기, ${PK_ALL.filter(on).length}개`)}
@@ -370,7 +364,7 @@ if(!st.d)st.d={};
 const store=k=>k==='h'||k==='e'||k==='s'?st[k]:(st.d[k]||(st.d[k]={}));
 // 벨리: 1시간이면 완료, 한 번 더 체크하면 2시간 (st.d.v[날짜] = 1 · 2)
 const vHrs=ks=>ks.reduce((a,x)=>a+(+store('v')[x]||0),0);
-function v2Btn(date){const p=store('v')[date]===2;return`<button class="h2b" data-v2="${date}" aria-pressed="${p}" aria-label="벨리 1시간 더">${p?IC.check+'2시간':'+1시간'}</button>`}
+function v2Btn(date){const p=store('v')[date]===2;return`<button class="h2b" data-v2="${date}" aria-pressed="${p}" aria-label="벨리 2시간"><i>${p?IC.check:''}</i>2시간</button>`}
 // 달력 점·습관 트래커에 나오는 할 일 (앞의 셋이 오늘 꼭)
 const PLAN=[
   {k:'h',name:'한자',has:o=>on('h')&&o.work&&o.k>=START},
@@ -401,12 +395,15 @@ function drawToday(){
   const must=MUST.filter(r=>on(r.k)&&(r.k!=='h'||isWork(T)));
   const next=must.find(r=>!store(r.k)[tk]);
   const hz=hanjaNeed();
-  const subOf=r=>r.k==='h'?`6급 D-${hz.dd} · 남은 ${hz.left}자 · <b>하루 ${hz.per}자</b>`
-    :r.k==='v'?`이번 주 ${vHrs(weekKeys())}시간`:'';
+  const subOf=r=>r.k==='h'?`남은 ${hz.left}자 · <b>하루 ${hz.per}자</b>`
+    :'';
   const allMust=must.length&&must.every(r=>store(r.k)[tk]);
   // 필사 (2027년 날짜 기준)
-  const fs=[];if(on('e'))fs.push(drow({k:'e',name:'데일리 필로소피'},o.k,`${o.m}월 ${o.d}일 글`));
-  if(on('s'))fs.push(o.sam?drow({k:'s',name:`샘터 ${o.sam}꼭지`},o.k,''):`<div class="drow off"><span class="ck"></span><div class="dtx"><b class="nm">${o.k>SAM_END.k?'샘터 완성':'샘터 쉬는 날'}</b></div></div>`);
+  const off=(n,sub)=>`<div class="drow off"><span class="ck"></span><div class="dtx"><b class="nm">${n}</b>${sub?`<small>${sub}</small>`:''}</div></div>`;
+  const fs=[];
+  if(pre){if(on('e'))fs.push(off('데일리 필로소피',`D-${dTo(YEAR+'-01-01')}`));if(on('s'))fs.push(off('샘터',`${SAM_START.m}월 ${SAM_START.d}일 시작`))}
+  else if(on('e'))fs.push(drow({k:'e',name:'데일리 필로소피'},o.k,`${o.m}월 ${o.d}일 글`));
+  if(!pre&&on('s'))fs.push(o.sam?drow({k:'s',name:`샘터 ${o.sam}꼭지`},o.k,''):`<div class="drow off"><span class="ck"></span><div class="dtx"><b class="nm">${o.k>SAM_END.k?'샘터 완성':'샘터 쉬는 날'}</b></div></div>`);
   // 꾸준히
   const wk=weekKeys(),sd=STEADY.filter(r=>on(r.k)).map(r=>({...r,ago:lastAgo(r.k),wd:wk.some(x=>store(r.k)[x])}))
     .sort((a,b)=>(a.wd-b.wd)||((b.ago??999)-(a.ago??999)));
@@ -415,7 +412,7 @@ function drawToday(){
   const pm=popMust;popMust=false;
   $('v-today').innerHTML=`${canStore?'':'<p class="note">체크 저장 안 됨 · GitHub 주소에서 열기</p>'}
   <header class="dhead"><span class="dnum">${T.getDate()}</span><div class="dmw"><span>${T.getMonth()+1}월</span><span>${WD[T.getDay()]}요일</span></div>
-    <div class="ddays">${nx?`<span class="dchip">${esc(nx.name)} <b>D-${Math.max(0,dTo(nx.date))}</b></span>`:''}${pre&&on('e')?`<span class="dchip">필사 시작 <b>D-${dTo(YEAR+'-01-01')}</b></span>`:''}</div></header>
+    <div class="ddays">${nx?`<span class="dchip">${esc(nx.name)} <b>D-${Math.max(0,dTo(nx.date))}</b></span>`:''}</div></header>
   ${BY[tk]?evList(BY[tk],true):''}
   <div class="wide"><div class="wl">
     ${fs.length?`<section class="dsec">${tape(pre?'필사 · 1월 1일부터':'필사','sk')}<div class="paper">${fs.join('')}</div></section>`:''}
@@ -431,7 +428,8 @@ const exOf=o=>on('h')?EXAMS.find(e=>o.k>=e.date&&o.k<=(e.end||e.date)):null;
 const mEmo=ds=>ds[0].pre?'❄️':EMO[ds[0].m-1];
 const SHORTN={e:'필로소피'};
 function drawCal(){
-  const k=nowKey(),ds=MONTHS[curI],yr=ds[0].pre?YEAR-1:YEAR,mm=ds[0].m;
+  const k=nowKey(),all=MONTHS[curI],yr=all[0].pre?YEAR-1:YEAR,mm=all[0].m;
+  let ds=all;if(all[0].pre){const ks=['h','en','v','e','s',...STEADY.map(r=>r.k)],f=all.find(o=>o.k>=START||ks.some(x=>store(x)[o.k]));ds=all.slice(all.indexOf(f))}
   const cols=[...PLAN.filter(p=>ds.some(o=>p.has(o))),...STEADY.filter(r=>on(r.k)).map(r=>({...r,opt:1,has:()=>false}))];
   const cell=(c,o)=>{const v=store(c.k)[o.k],pl=c.has(o),fu=o.k>k,st_=v?'on':pl?'pl':'np';
     const al=`${o.m}월 ${o.d}일 ${c.name}, ${v===2?'2시간':v?'완료':pl?'할 날':'쉬는 날'}`;
@@ -477,7 +475,7 @@ function drawPlan(){
     on('e')?`<li><b>데일리 필로소피 (영문판 10주년판)</b>: 1월 1일부터 날마다 그날 글. 주말도 포함이에요.</li>`:'',
     on('s')?`<li><b>샘터 『잊지 못할 명문장』</b>: 평일 하루 1꼭지, 공휴일은 쉬어요. ${SAM_START.m}월 ${SAM_START.d}일 시작 → ${SAM_END.m}월 ${SAM_END.d}일 ${SAM_TOTAL}꼭지 완성.</li>`:'',
     on('h')?`<li><b>한자</b>: 하루 글자 수는 남은 글자를 6급 시험 4주 전까지의 평일 수로 나눠 자동 계산. <a href="../">한자</a></li>`:'',
-    `<li><b>벨리</b>: 하루 1시간이면 완료, '1시간 더'를 체크하면 2시간으로 세요. <a href="https://valley.witchveronica88.workers.dev/">벨리</a></li>`].join('');
+    `<li><b>벨리</b>: 하루 1시간이면 완료, 2시간 칸까지 체크하면 2시간. <a href="https://valley.witchveronica88.workers.dev/">벨리</a></li>`].join('');
   const hl=hanjaLearned(),md_=mustDays();
   const pg=[on('e')&&['e','데일리 필로소피',cnt(st.e),DAYS.length,'편'],on('s')&&['s','샘터',cnt(st.s),SAM_TOTAL,'꼭지'],
     on('h')&&['h',hl>=300?'5급 한자':'6급 한자',hl,hl>=300?500:300,'자']].filter(Boolean);
