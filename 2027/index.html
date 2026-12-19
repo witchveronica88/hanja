@@ -178,13 +178,11 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .drow.off .nm{font-weight:400;color:var(--mute)}
 .dtx small{font-size:14px;color:var(--mute);line-height:1.4}
 .dtx small b{color:var(--pri);white-space:nowrap}
-.hrs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.h2b{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 6px;border:1.5px dashed var(--line2);border-radius:6px 9px 7px 10px;background:none;font-size:14px;color:var(--mute)}
-.h2b::after{content:"";position:absolute;inset:-6px -4px}
-.h2b i{width:18px;height:18px;border:2px solid var(--pen);border-radius:3px 5px 4px 6px;display:grid;place-items:center}
-.h2b svg{width:18px;height:18px;stroke-width:3;color:var(--pri);opacity:0;transform:rotate(-6deg) translate(1px,-2px)}
-.h2b[aria-pressed=true]{border-style:solid;border-color:var(--link);color:var(--ink);background:var(--purbg)}
-.h2b[aria-pressed=true] svg{opacity:1}
+.nmr{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.h2b{position:relative;display:inline-flex;align-items:center;gap:3px;min-height:24px;padding:0 6px;border:0;border-radius:6px;background:none;font-size:13px;color:var(--mute)}
+.h2b::after{content:"";position:absolute;inset:-10px -6px}
+.h2b svg{width:14px;height:14px;stroke-width:2.6;color:var(--pri)}
+.h2b[aria-pressed=true]{color:var(--pri);background:var(--pinkbg);font-weight:600}
 .drow .app{margin-right:4px}
 .paper .stamp{top:-58px;right:12px;width:54px;height:54px;font-size:12px}
 .wr .dsec:first-child{margin-top:0}
@@ -372,7 +370,7 @@ if(!st.d)st.d={};
 const store=k=>k==='h'||k==='e'||k==='s'?st[k]:(st.d[k]||(st.d[k]={}));
 // 벨리: 1시간이면 완료, 한 번 더 체크하면 2시간 (st.d.v[날짜] = 1 · 2)
 const vHrs=ks=>ks.reduce((a,x)=>a+(+store('v')[x]||0),0);
-function v2Btn(date){const p=store('v')[date]===2;return`<button class="h2b" data-v2="${date}" aria-pressed="${p}" aria-label="벨리 1시간 더"><i>${IC.check}</i>1시간 더</button>`}
+function v2Btn(date){const p=store('v')[date]===2;return`<button class="h2b" data-v2="${date}" aria-pressed="${p}" aria-label="벨리 1시간 더">${p?IC.check+'2시간':'+1시간'}</button>`}
 // 달력 점·습관 트래커에 나오는 할 일 (앞의 셋이 오늘 꼭)
 const PLAN=[
   {k:'h',name:'한자',has:o=>on('h')&&o.work&&o.k>=START},
@@ -394,7 +392,7 @@ const WK='월화수목금토일';
 const pill=r=>`<a class="app" href="${r.url}">${r.go}${IC.r}</a>`;
 function ckBtn(k,date,name){return`<button class="ck" data-ck="${k}" data-k="${date}" aria-pressed="${!!store(k)[date]}" aria-label="${esc(name)}">${IC.check}</button>`}
 function drow(r,date,sub,cls){const done=!!store(r.k)[date];
-  return`<div class="drow${done?' done':''}${cls||''}">${ckBtn(r.k,date,r.name)}<div class="dtx"><b class="nm">${r.name}</b>${sub?`<small>${sub}</small>`:''}</div>${r.url?pill(r):''}</div>`}
+  return`<div class="drow${done?' done':''}${cls||''}">${ckBtn(r.k,date,r.name)}<div class="dtx">${r.after?`<span class="nmr"><b class="nm">${r.name}</b>${r.after}</span>`:`<b class="nm">${r.name}</b>`}${sub?`<small>${sub}</small>`:''}</div>${r.url?pill(r):''}</div>`}
 const tape=(t,c)=>`<h2 class="tape ${c||''}">${t}</h2>`;
 
 function drawToday(){
@@ -404,7 +402,7 @@ function drawToday(){
   const next=must.find(r=>!store(r.k)[tk]);
   const hz=hanjaNeed();
   const subOf=r=>r.k==='h'?`6급 D-${hz.dd} · 남은 ${hz.left}자 · <b>하루 ${hz.per}자</b>`
-    :r.k==='v'?`<span class="hrs">${v2Btn(tk)}<span>이번 주 ${vHrs(weekKeys())}시간</span></span>`:'';
+    :r.k==='v'?`이번 주 ${vHrs(weekKeys())}시간`:'';
   const allMust=must.length&&must.every(r=>store(r.k)[tk]);
   // 필사 (2027년 날짜 기준)
   const fs=[];if(on('e'))fs.push(drow({k:'e',name:'데일리 필로소피'},o.k,`${o.m}월 ${o.d}일 글`));
@@ -421,7 +419,7 @@ function drawToday(){
   ${BY[tk]?evList(BY[tk],true):''}
   <div class="wide"><div class="wl">
     ${fs.length?`<section class="dsec">${tape(pre?'필사 · 1월 1일부터':'필사','sk')}<div class="paper">${fs.join('')}</div></section>`:''}
-    ${must.length?`<section class="dsec">${tape('오늘 꼭','pk')}<div class="paper${allMust?' alldone':''}${allMust&&pm?' pop':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${must.map(r=>drow(r,tk,subOf(r),r===next?' next':'')).join('')}</div></section>`:''}
+    ${must.length?`<section class="dsec">${tape('오늘 꼭','pk')}<div class="paper${allMust?' alldone':''}${allMust&&pm?' pop':''}"><span class="stamp" aria-hidden="true">참<br>잘했어요</span>${must.map(r=>drow(r.k==='v'?{...r,after:v2Btn(tk)}:r,tk,subOf(r),r===next?' next':'')).join('')}</div></section>`:''}
   </div><div class="wr">
     ${sd.length?`<section class="dsec">${tape('꾸준히','mt')}<div class="paper">${sd.map(r=>drow(r,tk,agoTx(r.ago),r.wd?' wdone':'')).join('')}</div></section>`:''}
   </div></div>`;
@@ -514,7 +512,7 @@ function drawPlan(){
 let lastFocus=null,sheetFn=null;
 function dayHTML(o){
   const pl=PLAN.filter(p=>p.has(o)),nm=p=>p.k==='s'?`샘터 ${o.sam}꼭지`:p.name;
-  const rows=pl.map(p=>drow({k:p.k,name:nm(p)},o.k,p.k==='e'?`${o.m}월 ${o.d}일 글`:p.k==='v'?v2Btn(o.k):'',' nt')).join('');
+  const rows=pl.map(p=>drow({k:p.k,name:nm(p),after:p.k==='v'?v2Btn(o.k):''},o.k,p.k==='e'?`${o.m}월 ${o.d}일 글`:'',' nt')).join('');
   return`<h2>${label(o)}</h2>${evList(o)}
   ${rows?`<section class="dsec">${tape('할 일','pk')}<div class="paper">${rows}</div></section>`:''}
   <section class="dsec">${tape('꾸준히','mt')}<div class="paper">${STEADY.map(r=>drow({k:r.k,name:r.name},o.k,'',' nt')).join('')}</div></section>`}
