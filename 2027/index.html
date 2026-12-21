@@ -20,7 +20,7 @@
   --pink:light-dark(#e2668f,#f08cab);--pinkbg:light-dark(#fcecf1,#3a2330);--pinkt:light-dark(#f7cfdc,#64334b);
   --sky:light-dark(#4f93d8,#7db4ef);--skybg:light-dark(#eaf3fc,#1d2b3d);--skyt:light-dark(#cce0f6,#2f4d70);
   --mint:light-dark(#36a681,#6cc9a6);--mintbg:light-dark(#e7f6ef,#1b3229);--mintt:light-dark(#c6eadb,#2d5747);
-  --yel:light-dark(#efc85a,#e2c05a);--amb:light-dark(#d1951a,#e5b850);--art:light-dark(#d9825b,#eba07f);--his:light-dark(#7f8c4a,#b5c27c);--cla:light-dark(#3f8f9a,#79c3cc);--yelbg:light-dark(#fdf8e6,#2b2719);
+  --yel:light-dark(#efc85a,#e2c05a);--amb:light-dark(#d1951a,#e5b850);--art:light-dark(#d9825b,#eba07f);--his:light-dark(#7f8c4a,#b5c27c);--cla:light-dark(#3f8f9a,#79c3cc);--tea:light-dark(#8a6b4e,#c9a98a);--yelbg:light-dark(#fdf8e6,#2b2719);
   --purbg:light-dark(#efebfb,#2a2440);
   --red:light-dark(#c8374f,#f07c8e);--redbg:light-dark(#fcedf0,#3b2028);--onred:light-dark(#fff,#1d1013);
   --pri:light-dark(#b8406a,#f08cab);--onpri:light-dark(#fff,#1d1013);
@@ -204,7 +204,7 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .htab thead th.hc{border-bottom:3px solid var(--c)}
 .hc span{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;font-size:13px;font-weight:600;line-height:1.05;letter-spacing:-1px}
 .htab .h{--c:var(--pink)}.htab .en{--c:var(--amb)}.htab .v{--c:var(--link)}.htab .e{--c:var(--sky)}.htab .s{--c:var(--mint)}
-.htab .a{--c:var(--art)}.htab .hi{--c:var(--his)}.htab .c{--c:var(--cla)}
+.htab .a{--c:var(--art)}.htab .hi{--c:var(--his)}.htab .c{--c:var(--cla)}.htab .t{--c:var(--tea)}
 .htab tbody tr+tr>*{border-top:1px dashed var(--line)}
 .htab tbody tr.wk>*{border-top:1.5px solid var(--line2)}
 .htab tr.we{background:color-mix(in srgb,var(--sf2) 55%,transparent)}
@@ -328,7 +328,7 @@ try{st=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cnt=o=>Object.keys(o).length;
 const on=k=>k==='all'||!st.off[k==='x'?'h':k];
-const PICK=[['오늘 꼭','pk',[['h','한자'],['en','영어'],['v','벨리']]],['필사','sk',[['e','데일리 필로소피'],['s','샘터']]],['꾸준히','mt',[['a','미술'],['hi','역사'],['c','클래식']]]];
+const PICK=[['오늘 꼭','pk',[['h','한자'],['en','영어'],['v','벨리']]],['필사','sk',[['e','데일리 필로소피'],['s','샘터']]],['꾸준히','mt',[['a','미술'],['hi','역사'],['c','클래식'],['t','티노트']]]];
 const PK_ALL=PICK.flatMap(g=>g[2].map(x=>x[0]));
 function drawPick(){$('pickBtn').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>공부 고르기 <b>${PK_ALL.filter(on).length}</b>`;$('pickBtn').setAttribute('aria-label',`공부 고르기, ${PK_ALL.filter(on).length}개`)}
 const pickHTML=()=>`<h2>공부 고르기</h2>${PICK.map(([g,c,xs])=>`<section class="dsec">${tape(g,c)}<div class="paper">${xs.map(([k,n])=>`<div class="drow"><button class="ck" data-pk="${k}" aria-pressed="${on(k)}" aria-label="${n}">${IC.check}</button><div class="dtx"><b class="nm">${n}</b></div></div>`).join('')}</div></section>`).join('')}`;
@@ -350,7 +350,7 @@ const label=o=>`${o.m}월 ${o.d}일 ${WD[o.w]}요일`;
 function evList(o,noEx){const all=(o.hol?[['hol',o.hol]]:[]).concat(events(o).filter(e=>!noEx||e[0]!=='ex'));
   return all.length?`<div class="evs">${all.map(([c,s])=>`<p class="ev ${c}">${esc(s)}</p>`).join('')}</div>`:''}
 
-/* 오늘: 다이어리. 오늘 꼭(한자·영어·벨리) · 필사(날짜별) · 꾸준히(미술·역사·클래식, 주 1번, 오래 안 한 것이 위로) */
+/* 오늘: 다이어리. 오늘 꼭(한자·영어·벨리) · 필사(날짜별) · 꾸준히(미술·역사·클래식·티노트, 주 1번, 오래 안 한 것이 위로) */
 const MUST=[
   {k:'h',name:'한자',url:'../',go:'한자'},
   {k:'en',name:'영어',url:'https://witchveronica88.github.io/english/',go:'영어'},
@@ -358,7 +358,8 @@ const MUST=[
 const STEADY=[
   {k:'a',name:'미술',url:'https://art.witchveronica88.workers.dev/',go:'아트'},
   {k:'hi',name:'역사',url:'https://witchveronica88.github.io/history/',go:'역사'},
-  {k:'c',name:'클래식',url:'https://witchveronica88.github.io/classic/',go:'클래식'}];
+  {k:'c',name:'클래식',url:'https://witchveronica88.github.io/classic/',go:'클래식'},
+  {k:'t',name:'티노트',url:'https://tea-note.witchveronica88.workers.dev/',go:'차 노트'}];
 if(!st.d)st.d={};
 const store=k=>k==='h'||k==='e'||k==='s'?st[k]:(st.d[k]||(st.d[k]={}));
 // 벨리: 1시간이면 완료, 한 번 더 체크하면 2시간 (st.d.v[날짜] = 1 · 2)
