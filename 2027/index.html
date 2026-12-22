@@ -203,7 +203,7 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 .htab thead th{position:sticky;top:56px;z-index:1;background:var(--sf);padding:8px 0 6px;border-bottom:2px solid var(--line2)}
 .htab thead th.hc{border-bottom:3px solid var(--c)}
 .hc span{display:inline-block;writing-mode:vertical-rl;text-orientation:upright;font-size:13px;font-weight:600;line-height:1.05;letter-spacing:-1px}
-.htab .h{--c:var(--pink)}.htab .en{--c:var(--amb)}.htab .v{--c:var(--link)}.htab .e{--c:var(--sky)}.htab .s{--c:var(--mint)}
+.htab .h{--c:var(--pink)}.htab .en{--c:var(--amb)}.htab .sp{--c:var(--amb)}.htab .v{--c:var(--link)}.htab .e{--c:var(--sky)}.htab .s{--c:var(--mint)}
 .htab .a{--c:var(--art)}.htab .hi{--c:var(--his)}.htab .c{--c:var(--cla)}.htab .t{--c:var(--tea)}
 .htab tbody tr+tr>*{border-top:1px dashed var(--line)}
 .htab tbody tr.wk>*{border-top:1.5px solid var(--line2)}
@@ -263,6 +263,7 @@ body{background:repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32
 const YEAR=2027;
 const SAM_TOTAL=100;              // 샘터 『잊지 못할 명문장』 꼭지 수
 const START='2026-12-18';         // 오늘 꼭(한자·영어·벨리)을 시작한 날
+const SP_START='2026-12-22';      // 영어 대신 스픽(앱)을 시작한 날. 영어 체크 기록(en)은 지우지 않고 그 전 날짜에만 보인다
 // 한자 시험 (한국어문회 공고). site: 경기 고사장 목록 ('확정 전'이면 접수 전에 다시 확인)
 const TESTS=[
   {lv:'6급',no:117,reg:['2027-04-26','2027-04-30'],day:'2027-05-29',res:'2027-06-25',site:'확정 전'},
@@ -328,7 +329,7 @@ try{st=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cnt=o=>Object.keys(o).length;
 const on=k=>k==='all'||!st.off[k==='x'?'h':k];
-const PICK=[['오늘 꼭','pk',[['h','한자'],['en','영어'],['v','벨리']]],['필사','sk',[['e','데일리 필로소피'],['s','샘터']]],['꾸준히','mt',[['a','미술'],['hi','역사'],['c','클래식'],['t','티노트']]]];
+const PICK=[['오늘 꼭','pk',[['h','한자'],['sp','스픽'],['v','벨리']]],['필사','sk',[['e','데일리 필로소피'],['s','샘터']]],['꾸준히','mt',[['a','미술'],['hi','역사'],['c','클래식'],['t','티노트']]]];
 const PK_ALL=PICK.flatMap(g=>g[2].map(x=>x[0]));
 function drawPick(){$('pickBtn').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg>공부 고르기 <b>${PK_ALL.filter(on).length}</b>`;$('pickBtn').setAttribute('aria-label',`공부 고르기, ${PK_ALL.filter(on).length}개`)}
 const pickHTML=()=>`<h2>공부 고르기</h2>${PICK.map(([g,c,xs])=>`<section class="dsec">${tape(g,c)}<div class="paper">${xs.map(([k,n])=>`<div class="drow"><button class="ck" data-pk="${k}" aria-pressed="${on(k)}" aria-label="${n}">${IC.check}</button><div class="dtx"><b class="nm">${n}</b></div></div>`).join('')}</div></section>`).join('')}`;
@@ -350,10 +351,10 @@ const label=o=>`${o.m}월 ${o.d}일 ${WD[o.w]}요일`;
 function evList(o,noEx){const all=(o.hol?[['hol',o.hol]]:[]).concat(events(o).filter(e=>!noEx||e[0]!=='ex'));
   return all.length?`<div class="evs">${all.map(([c,s])=>`<p class="ev ${c}">${esc(s)}</p>`).join('')}</div>`:''}
 
-/* 오늘: 다이어리. 오늘 꼭(한자·영어·벨리) · 필사(날짜별) · 꾸준히(미술·역사·클래식·티노트, 주 1번, 오래 안 한 것이 위로) */
+/* 오늘: 다이어리. 오늘 꼭(한자·스픽·벨리) · 필사(날짜별) · 꾸준히(미술·역사·클래식·티노트, 주 1번, 오래 안 한 것이 위로) */
 const MUST=[
   {k:'h',name:'한자',url:'../',go:'한자'},
-  {k:'en',name:'영어',url:'https://witchveronica88.github.io/english/',go:'영어'},
+  {k:'sp',name:'스픽'},
   {k:'v',name:'벨리',url:'https://valley.witchveronica88.workers.dev/',go:'벨리'}];
 const STEADY=[
   {k:'a',name:'미술',url:'https://art.witchveronica88.workers.dev/',go:'아트'},
@@ -373,12 +374,14 @@ function syncQuiz(){if(!st.qa)st.qa={};let ch=false;
       if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&n&&n>=(+x.n||n)&&!qa[d]){qa[d]=1;s[d]=1;ch=true}}}
   if(ch)save();return ch}
 // 벨리: 1시간이면 완료, 한 번 더 체크하면 2시간 (st.d.v[날짜] = 1 · 2)
+const MUSTK=['h','en','sp','v'];
 const vHrs=ks=>ks.reduce((a,x)=>a+(+store('v')[x]||0),0);
 function v2Btn(date){const n=+store('v')[date]||0;return`<button class="h2b" data-v2="${date}" aria-label="벨리 1시간 더하기${n?`, 지금 ${n}시간`:''}">${IC.plus}${n>1?`${n}시간`:''}</button>`}
-// 달력 점·습관 트래커에 나오는 할 일 (앞의 셋이 오늘 꼭)
+// 달력 점·습관 트래커에 나오는 할 일 (MUSTK가 오늘 꼭)
 const PLAN=[
   {k:'h',name:'한자',has:o=>on('h')&&o.work&&o.k>=START},
-  {k:'en',name:'영어',has:o=>on('en')&&o.k>=START},
+  {k:'en',name:'영어',has:o=>o.k>=START&&o.k<SP_START},
+  {k:'sp',name:'스픽',has:o=>on('sp')&&o.k>=SP_START},
   {k:'v',name:'벨리',has:o=>on('v')&&o.k>=START},
   {k:'e',name:'데일리 필로소피',has:o=>on('e')&&!o.pre},
   {k:'s',name:'샘터',has:o=>on('s')&&!!o.sam}];
@@ -439,7 +442,7 @@ const mEmo=ds=>ds[0].pre?'❄️':EMO[ds[0].m-1];
 const SHORTN={e:'필로소피'};
 function drawCal(){
   const k=nowKey(),all=MONTHS[curI],yr=all[0].pre?YEAR-1:YEAR,mm=all[0].m;
-  let ds=all;if(all[0].pre){const ks=['h','en','v','e','s',...STEADY.map(r=>r.k)],f=all.find(o=>o.k>=START||ks.some(x=>store(x)[o.k]));ds=all.slice(all.indexOf(f))}
+  let ds=all;if(all[0].pre){const ks=['h','en','sp','v','e','s',...STEADY.map(r=>r.k)],f=all.find(o=>o.k>=START||ks.some(x=>store(x)[o.k]));ds=all.slice(all.indexOf(f))}
   const cols=[...PLAN.filter(p=>ds.some(o=>p.has(o))),...STEADY.filter(r=>on(r.k)).map(r=>({...r,opt:1,has:()=>false}))];
   const cell=(c,o)=>{const v=store(c.k)[o.k],pl=c.has(o),fu=o.k>k,st_=v?'on':pl?'pl':'np';
     const al=`${o.m}월 ${o.d}일 ${c.name}, ${v>1?v+'시간':v?'완료':pl?'할 날':'쉬는 날'}`;
@@ -470,7 +473,7 @@ function drawCal(){
 
 /* 1년 일정 */
 function mustDays(){const T=nowKey();let all=0,run=0;
-  for(const o of [...PRE,...DAYS]){if(o.k<START||o.k>T)continue;const pl=PLAN.slice(0,3).filter(p=>p.has(o)),ok=pl.length&&pl.every(p=>store(p.k)[o.k]);
+  for(const o of [...PRE,...DAYS]){if(o.k<START||o.k>T)continue;const pl=PLAN.filter(p=>MUSTK.includes(p.k)&&p.has(o)),ok=pl.length&&pl.every(p=>store(p.k)[o.k]);
     if(ok){all++;run++}else if(o.k<T)run=0}
   return{all,run}}
 function drawPlan(){
@@ -481,7 +484,7 @@ function drawPlan(){
     for(const g of GOALS[m]||[])r.push(g);
     return r.filter(([c])=>on(c))};
   const tag={h:'<span class="tag h">한자</span>',e:'<span class="tag e">영어</span>',s:'<span class="tag s">샘터</span>',all:'<span class="tag a">계획</span>',x:'<span class="tag x">시험</span>'};
-  const daily=[`<li><b>오늘 꼭 (한자·영어·벨리)</b>: ${md(START)}부터. 한자는 평일만, 영어·벨리는 날마다.</li>`,
+  const daily=[`<li><b>오늘 꼭 (한자·스픽·벨리)</b>: ${md(START)}부터. 한자는 평일만, 스픽·벨리는 날마다. 스픽은 ${md(SP_START)}부터.</li>`,
     on('e')?`<li><b>데일리 필로소피 (영문판 10주년판)</b>: 1월 1일부터 날마다 그날 글. 주말도 포함이에요.</li>`:'',
     on('s')?`<li><b>샘터 『잊지 못할 명문장』</b>: 평일 하루 1꼭지, 공휴일은 쉬어요. ${SAM_START.m}월 ${SAM_START.d}일 시작 → ${SAM_END.m}월 ${SAM_END.d}일 ${SAM_TOTAL}꼭지 완성.</li>`:'',
     on('h')?`<li><b>한자</b>: 하루 글자 수는 남은 글자를 6급 시험 4주 전까지의 평일 수로 나눠 자동 계산. <a href="../">한자</a></li>`:'',
@@ -534,7 +537,7 @@ addEventListener('popstate',()=>closeSheet(true));
 $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 // 체크·진도표 누르기: 다시 그린 뒤 누른 칸에 초점을 돌려 둔다
 let popMust=false;
-const mustAll=t=>{const o=BY[t];if(!o)return false;const pl=PLAN.slice(0,3).filter(p=>p.has(o));return pl.length&&pl.every(p=>store(p.k)[t])};
+const mustAll=t=>{const o=BY[t];if(!o)return false;const pl=PLAN.filter(p=>MUSTK.includes(p.k)&&p.has(o));return pl.length&&pl.every(p=>store(p.k)[t])};
 function refresh(sel){const sh=!$('sheet').hidden;if(sh)renderSheet();else draw();
   const el=(sh?$('panel'):document).querySelector(sel);el&&el.focus({preventScroll:true})}
 document.addEventListener('click',e=>{
