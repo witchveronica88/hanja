@@ -323,7 +323,7 @@ const dTo=s=>Math.round((new Date(s+'T00:00')-new Date(new Date().toDateString()
 /* 기록 (v: 보이는 것) */
 const KEY='plan2027';let st={e:{},s:{},h:{},off:{},d:{}},canStore=true;
 try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e){canStore=false}
-const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},off:o.off||(o.v?Object.fromEntries(['e','s','h'].filter(k=>!o.v[k]).map(k=>[k,1])):{}),d:o.d||{},tm:o.tm||'0'});
+const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},off:o.off||(o.v?Object.fromEntries(['e','s','h'].filter(k=>!o.v[k]).map(k=>[k,1])):{}),d:o.d||{},tm:o.tm||'0',qa:o.qa||{}});
 try{st=load(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const cnt=o=>Object.keys(o).length;
@@ -362,6 +362,16 @@ const STEADY=[
   {k:'t',name:'티노트',url:'https://tea-note.witchveronica88.workers.dev/',go:'차 노트'}];
 if(!st.d)st.d={};
 const store=k=>k==='h'||k==='e'||k==='s'?st[k]:(st.d[k]||(st.d[k]={}));
+// 역사 · 클래식은 주소 묶음(github.io)이 같아 그 사이트 기록을 읽을 수 있다: 오늘의 퀴즈를 다 푼 날은 꾸준히에 저절로 체크한다.
+// 한 번 옮긴 날은 st.qa에 적어 두어, 손으로 체크를 빼면 다시 넣지 않는다. 미술 · 티노트는 주소가 달라 읽을 수 없어 손으로 체크한다.
+const QUIZ_LOG={hi:'history-quiz-log-v1',c:'classic-quiz-log-v1'};
+function syncQuiz(){if(!st.qa)st.qa={};let ch=false;
+  for(const k in QUIZ_LOG){let log;try{log=JSON.parse(localStorage.getItem(QUIZ_LOG[k])||'{}')}catch(e){continue}
+    if(!log||typeof log!=='object'||Array.isArray(log))continue;
+    const qa=st.qa[k]||(st.qa[k]={}),s=store(k);
+    for(const d in log){const x=log[d],n=x&&Array.isArray(x.a)?x.a.filter(Boolean).length:0;
+      if(/^\d{4}-\d{2}-\d{2}$/.test(d)&&n&&n>=(+x.n||n)&&!qa[d]){qa[d]=1;s[d]=1;ch=true}}}
+  if(ch)save();return ch}
 // 벨리: 1시간이면 완료, 한 번 더 체크하면 2시간 (st.d.v[날짜] = 1 · 2)
 const vHrs=ks=>ks.reduce((a,x)=>a+(+store('v')[x]||0),0);
 function v2Btn(date){const n=+store('v')[date]||0;return`<button class="h2b" data-v2="${date}" aria-label="벨리 1시간 더하기${n?`, 지금 ${n}시간`:''}">${IC.plus}${n>1?`${n}시간`:''}</button>`}
@@ -552,9 +562,11 @@ addEventListener('hashchange',route);
 document.addEventListener('click',e=>{
   const d=e.target.closest('[data-day]');if(d){openDay(d.dataset.day)}});
 document.addEventListener('keydown',e=>{if(!$('sheet').hidden&&e.key==='Escape')closeSheet()});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&$('sheet').hidden)draw()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){syncQuiz();if($('sheet').hidden)draw()}});
+addEventListener('pageshow',e=>{if(e.persisted){syncQuiz();if($('sheet').hidden)draw()}});
+addEventListener('storage',e=>{if(Object.values(QUIZ_LOG).includes(e.key)&&syncQuiz()&&$('sheet').hidden)draw()});
 let dayK=nowKey();setInterval(()=>{const k=nowKey();if(k!==dayK){dayK=k;if($('sheet').hidden)draw()}},60000);
-drawPick();route();
+syncQuiz();drawPick();route();
 }
 </script>
 </body>
