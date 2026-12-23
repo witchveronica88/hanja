@@ -44,8 +44,15 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .tabs a[aria-current=page]{color:var(--ink);background:var(--sf);font-weight:700}
 .tabs a[aria-current=page] svg{color:var(--red)}
 .chip{font-size:var(--fs-s);color:var(--red);background:var(--redbg);border-radius:999px;padding:4px 12px;white-space:nowrap}
+/* 구름: 기록이 모든 기기에 저장됐는지. 연결 안 한 기기에서는 '연결' 단추 */
+.cloud{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px;flex:none;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:18px;color:var(--ink);font-size:var(--fs-s);font-weight:700;text-decoration:none;white-space:nowrap}
+.cloud::after{content:"";position:absolute;inset:-4px 0}
+.cloud svg{width:20px;height:20px}
+.cloud:not([data-s=off]){width:44px;height:44px;padding:0;border:0;color:var(--mute);margin:0 -10px 0 -8px}
+.cloud:not([data-s=off]) svg{width:24px;height:24px}
+.cloud[data-s=wait]{color:var(--ink)}
 @media(max-width:899px){
-  .chip{margin-left:auto}
+  .chip,.chip[hidden]+.cloud{margin-left:auto}
   .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;margin:0;gap:0;background:var(--bg);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
   .tabs a{flex:1;flex-direction:column;gap:0;padding:4px 0 4px;font-size:var(--fs-s)}
   .tabs a svg{width:24px;height:24px}
@@ -371,6 +378,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
       <a href="#ref"><svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></svg><span>자료</span></a>
     </nav>
     <span class="chip" id="streak" hidden></span>
+    <a class="cloud" id="cloud" href="2027/#link"></a>
   </div>
 </header>
 <main>
@@ -3223,15 +3231,18 @@ const md=n=>{const d=new Date(n*864e5);return`${d.getUTCMonth()+1}월 ${d.getUTC
 const ymd=n=>`${new Date(n*864e5).getUTCFullYear()}년 ${md(n)}`;
 const wday=n=>'일월화수목금토'[new Date(n*864e5).getUTCDay()];
 const IC={x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',chev:'<svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg>',check:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'};
-const DEF={n:10,L:{},wrong:[],act:[],cur:0,ps:'learned',ref:'list',goal:6,exs:'all',mk:[]};
-let st=Object.assign({},DEF),canStore=true;
+/* 기록. n: 하루 글자 수, L: 배운 글자 {글자: [단계, 복습한 날, 배운 날]}, wrong: 틀린 글자, act: 공부한 날, goal: 학습 범위(급), mk: 모의고사, rs: '기록 바꾸기'를 한 때, cur · ps · ref · exs: 이 기기에서 마지막으로 고른 것
+   2027 계획에 연결한 기기에서는 2027/share.js가 다른 기기와 맞추고 'storage' 알림을 보낸다. 모양이나 처음 값을 바꾸면 share.js도 고친다 */
+const BASE=()=>({n:10,L:{},wrong:[],act:[],cur:0,ps:'learned',ref:'list',goal:6,exs:'all',mk:[]});
+let st,wrong,raw='',canStore=true;
+window.P27hanja=1;
 try{localStorage.setItem('hanja-t','1');localStorage.removeItem('hanja-t')}catch(e){canStore=false}
 /* 저장·백업에서 읽은 값이 이상하면 기본값으로 */
 const fixSt=o=>{if(!o||typeof o!=='object')return{};if(![5,10,15,20].includes(o.n))delete o.n;if(![5,6].includes(o.goal))delete o.goal;
   for(const k of ['wrong','act','mk'])if(!Array.isArray(o[k]))delete o[k];if(!o.L||typeof o.L!=='object'||Array.isArray(o.L))delete o.L;return o};
-try{Object.assign(st,fixSt(JSON.parse(localStorage.getItem(KEY)||'{}')))}catch(e){}
-let wrong=new Set(st.wrong);
-const save=()=>{st.wrong=[...wrong];try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const load=()=>{let o={};try{raw=localStorage.getItem(KEY)||'';o=fixSt(JSON.parse(raw||'{}'))}catch(e){}st=Object.assign(BASE(),o);wrong=new Set(st.wrong)};
+load();
+const save=()=>{st.wrong=[...wrong];try{raw=JSON.stringify(st);localStorage.setItem(KEY,raw)}catch(e){}window.P27look&&P27look()};
 let ACT=[],AC=[],ASET=new Set();
 function setGoal(){ACT=st.goal===5?LVS:LVS.slice(0,5);AC=C.filter(c=>ACT.includes(c[2]));ASET=new Set(AC.map(c=>c[0]))}
 const C6=C.filter(c=>c[2]>=60),S6=new Set(C6.map(c=>c[0])),W150=new Set(C.filter(c=>c[2]>=70).map(c=>c[0]));
@@ -3259,7 +3270,7 @@ const wHan=(w,h)=>[...w].map(x=>x===h?`<b class="me">${esc(x)}</b>`:ASET.has(x)?
 const exChip=(v,h)=>`<button class="exc" data-word="${esc(v[0])}" data-ctx="${esc(h)}"><span class="han">${wHan(v[0],h)}</span></button>`;
 const outNote=list=>list.some(v=>!inSet(v[0],ASET))?`흐린 글자는 ${st.goal===5?'5급':'6급'} 시험 범위 밖이에요.`:'';
 const setWrong=(h,w)=>{w?wrong.add(h):wrong.delete(h);save()};
-function act(){const t=today();if(!st.act.includes(t))st.act=[...st.act,t].slice(-400);save()}
+function act(){const t=today();if(!st.act.includes(t))st.act.push(t);save()}
 function streak(){const s=new Set(st.act);let t=today(),n=0;if(!s.has(t))t--;while(s.has(t)){n++;t--}return n}
 const OPP='大小 上下 前後 左右 內外 出入 東西 南北 父母 兄弟 男女 老少 長短 強弱 先後 春秋 夏冬 天地 手足 心身 問答 古今 生死 死活 苦樂 多少 遠近 晝夜 朝夕 日月 水火 江山 分合 敎學 言行 祖孫 物心 和戰 新古'.split(' ');
 const SIM='家室堂 村里洞 社會集 算數計 分別班 靑綠 身體 樹木 言語話 文章書 圖畫 道路 海洋 衣服 土地 根本 學習 敎訓 正直 急速 事業 科目 運動 名號 便安 永遠 光明 共同'.split(' ');
@@ -3487,7 +3498,7 @@ function drawPlan(){
       try{navigator.clipboard.writeText(code).then(ok,no)}catch(e){no()}}};
   $('bkIn').onclick=()=>{$('bkBox').innerHTML=`<textarea class="code" id="bkTa" rows="4" placeholder="백업 코드" style="margin-top:12px"></textarea><button class="btn pri big" id="bkLoad" style="margin-top:8px">불러오기</button><p class="meta" id="bkMsg"></p>`;
     $('bkLoad').onclick=()=>{let o;try{const s=$('bkTa').value.trim();if(!s.startsWith('HJ1.'))throw 0;o=JSON.parse(decodeURIComponent(escape(atob(s.slice(4)))));if(!o||typeof o.L!=='object'||Array.isArray(o.L))throw 0;fixSt(o)}catch(e){$('bkMsg').textContent='잘못된 코드';return}
-      confirmBox('기록 바꾸기',`배운 글자 ${Object.keys(st.L).length}자 → ${Object.keys(o.L).length}자`,'바꾸기',()=>{st=Object.assign({},DEF,o);wrong=new Set(st.wrong||[]);save();setGoal();build();drawHead();go('today')})}};
+      confirmBox(($('cloud').dataset.s==='off'?'':'모든 기기의 ')+'기록 바꾸기',`배운 글자 ${Object.keys(st.L).length}자 → ${Object.keys(o.L).length}자`,'바꾸기',()=>{st=Object.assign(BASE(),o,{rs:Date.now()});wrong=new Set(st.wrong);save();redo();go('today')})}};
 }
 
 /* 일차 공부 */
@@ -3526,7 +3537,7 @@ function runReview(){
   const list=shuf(due().slice(0,30)),box=$('pBody');
   if(!list.length){endScreen({title:'복습할 글자 없음',btns:[['오늘 화면으로','pri',quit]]});return}
   runItems(box,list.map((c,k)=>mkQ(c,k%2?'m2h':'h2m',AC.filter(x=>st.L[x[0]]))),{title:'복습',p:(i,n)=>prog(i/n,`${i+1} / ${n}`),
-    onAns:(q,ok)=>{const r=st.L[q.c[0]];r[0]=ok?Math.min(r[0]+1,IV.length):0;r[1]=today();setWrong(q.c[0],!ok)},
+    onAns:(q,ok)=>{const t=today(),r=st.L[q.c[0]]||(st.L[q.c[0]]=[0,t,t]);if(!ok)r[0]=0;else if(t>=r[1]+(IV[r[0]]||0))r[0]=Math.min(r[0]+1,IV.length);r[1]=t;setWrong(q.c[0],!ok)},
     onEnd:r=>{act();drawHead();endScreen({stamp:!r.bad.length,score:r.sc,total:r.total,title:'복습 완료',bad:r.bad,btns:[['오늘 화면으로','pri',quit]]})}});
 }
 
@@ -3611,7 +3622,7 @@ function runMock(){
   for(const[k,n,sec]of SECS){const part=k==='write'?ww:G[k](n,cs,k==='read'?ws.filter(w=>!used.has(w[0])):ws);part.forEach(q=>{q.sec=sec;q.t=k});qs.push(...part)}
   runItems($('pBody'),qs,{secs:3000,stop:true,quiet:true,title:note||'',p:(i,n)=>prog(i/n,null),onAns:(q,ok)=>q.c&&setWrong(q.c[0],!ok),onEnd:r=>{
     if(!r.total){endScreen({title:'푼 문제 없음',btns:[['새 모의고사','pri',runMock],['시험대비로','',quit]]});return}
-    const pass=Math.ceil(qs.length*.7);st.mk=[...st.mk,{d:today(),s:r.sc,n:r.total}].slice(-20);act();drawHead();
+    const pass=Math.ceil(qs.length*.7);st.mk.push({d:today(),s:r.sc,n:r.total,t:Date.now()});act();drawHead();
     const rows=SECS.map(([k])=>{const a=r.qs.filter(q=>q.t===k);return a.length?`<tr><td>${esc(ETYPES.find(x=>x[0]===k)[2])}</td><td class="n">${a.filter(q=>q.ok).length} / ${a.length}</td></tr>`:''}).join('');
     const full=r.total===qs.length;
     endScreen({stamp:full&&r.sc>=pass,score:r.sc,total:r.total,title:full?(r.sc>=pass?'합격권':`합격선 ${pass}개`):`${r.total}문항 채점`,
@@ -3700,8 +3711,19 @@ $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 const VIEWS=['today','plan','practice','exam','ref','play'];
 const DRAW={today:drawToday,plan:drawPlan,practice:drawPractice,exam:drawExam,ref:drawRef,play:drawPlay};
 function go(v){if(location.hash==='#'+v)route();else location.hash=v}
+const view=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+/* 다른 탭 · 다른 기기에서 바뀐 기록과 바뀐 날짜를 화면에. 공부 중이거나, 펼쳐 둔 것 · 적던 것이 있으면 그대로 두고 나중에 그린다 */
+let stale=false,press=0,day=today();
+function fresh(){let a='';try{a=localStorage.getItem(KEY)||''}catch(e){return}if(a===raw)return;
+  const{cur,ps,ref,exs}=st;load();Object.assign(st,{cur,ps,ref,exs});stale=true;repaint()}
+function redo(){stale=false;setGoal();build();drawHead()}
+function repaint(){if(today()!==day){day=today();stale=true}if(!stale)return;
+  const w=press+400-Date.now(),v=view();if(w>0&&w<=400){setTimeout(repaint,w);return}
+  if(v==='play'||!$('sheet').hidden||[...$('v-'+v).querySelectorAll('.idet,.open,details[open],#bkBox>*')].some(e=>e.offsetParent))return;
+  const a=document.activeElement,q=a&&a.closest('.view')?a.id?'#'+a.id:Object.entries(a.dataset).map(([k,x])=>`[data-${k}="${x}"]`).join(''):'';
+  redo();DRAW[v]();if(q&&!a.isConnected)$('v-'+v).querySelector(q)?.focus({preventScroll:true})}
 function route(){
-  KEYH=null;clearInterval(tick);const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+  KEYH=null;clearInterval(tick);const v=view();if(stale&&v!=='play')redo();
   if(!$('sheet').hidden)$('sheet').hidden=true;
   for(const x of VIEWS){$('v-'+x).hidden=x!==v;if(x!==v&&x!=='ref')$('v-'+x).innerHTML=''}
   document.body.classList.toggle('focus',v==='play');
@@ -3709,7 +3731,10 @@ function route(){
   DRAW[v]();scrollTo(0,0);
 }
 addEventListener('hashchange',route);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const v=location.hash.slice(1)||'today';drawHead();if(v==='today'||v==='plan')DRAW[v]()});
+const back=()=>{if(document.visibilityState==='visible'){fresh();repaint();cloud()}};
+document.addEventListener('visibilitychange',back);addEventListener('pageshow',e=>{if(e.persisted)back()});setInterval(back,60000);
+addEventListener('storage',e=>{if(!e.key||e.key===KEY)fresh()});
+addEventListener('pointerdown',()=>{press=Date.now()},true);
 document.addEventListener('click',e=>{
   const l=e.target.closest('[data-les]');if(l){openLesson(+l.dataset.les);return}
   if(e.target.closest('[data-review]')){startSession({type:'review',back:'today',run:runReview});return}
@@ -3726,10 +3751,15 @@ document.addEventListener('keydown',e=>{
   if(e.target.matches('input,select,textarea'))return;
   KEYH&&KEYH(e);
 });
-setGoal();build();drawHead();route();
+/* 구름: 2027/share.js가 알려 주는 저장 상태. 누르면 2027 계획의 기기 연결 창이 열린다 */
+function cloud(){let s={m:'off',n:0};try{if(window.P27state)s=P27state();else{const o=JSON.parse(localStorage.getItem('plan2027sync')||'{}');if(o.key&&!o.bad)s.m=document.readyState==='complete'?'wait':'ok'}}catch(e){}
+  const c=$('cloud'),t={off:'기기 연결, 연결 안 됨',ok:'기기 연결, 모두 저장됨',wait:'기기 연결, '+(s.n?`저장 대기 ${s.n}개`:'연결 끊김')}[s.m];if(c.getAttribute('aria-label')===t)return;c.setAttribute('aria-label',t);c.dataset.s=s.m;
+  c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 18.5h9a4.3 4.3 0 0 0 .6-8.56A5.6 5.6 0 0 0 6.5 9.9a4.35 4.35 0 0 0 1.1 8.6Z${{off:'M4 4.5l16 16',ok:'m2.1-4.7 1.7 1.7 3.2-3.4',wait:'m4.4-1.9v-4.6m-2 2 2-2 2 2'}[s.m]}"/></svg>${s.m==='off'?'<span>연결</span>':''}`}
+addEventListener('p27',cloud);addEventListener('load',cloud);
+cloud();redo();route();
 }
 </script>
-<!-- 배운 글자와 날을 2027 계획에 보낸다 (2027 계획에 연결한 기기에서만) -->
+<!-- 기록을 모든 기기에서 같게 (2027 계획에 연결한 기기에서만) -->
 <script src="2027/share.js" defer></script>
 </body>
 </html>

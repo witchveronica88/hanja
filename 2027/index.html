@@ -381,8 +381,8 @@ try{localStorage.setItem(KEY+'-t','1');localStorage.removeItem(KEY+'-t')}catch(e
 const parse=s=>{try{const o=JSON.parse(s||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}};
 const load=o=>({e:o.e||{},s:o.s||{},h:o.h||{},off:o.off||(o.v?Object.fromEntries(['e','s','h'].filter(k=>!o.v[k]).map(k=>[k,1])):{}),d:o.d||{},tm:o.tm||'0',qa:o.qa||{},wk:o.wk||{},td:o.td||{}});
 /* 모든 기기에 같은 기록: 연결한 기기는 바뀐 것만 저장소(worker.js)와 주고받는다. 같은 칸은 나중에 바꾼 것이 남고, 인터넷이 없으면 모아 두었다가 보낸다.
-   열쇠는 연결 주소(#k=…)로 받아 이 기기에만 둔다. 이 파일이나 깃허브에 적지 않는다. 한자 · 퀴즈를 공부한 기록은 share.js가 보낸다
-   cl — key: 열쇠, dev: 이 기기 이름, rev: 마지막으로 받은 때, q: 아직 못 보낸 것 {기록: 바꾼 때}, skew: 시계 차이, at: 마지막으로 맞춘 때, bad: 열쇠가 안 맞음, x: 기기마다 공부한 기록 */
+   열쇠는 연결 주소(#k=…)로 받아 이 기기에만 둔다. 이 파일이나 깃허브에 적지 않는다. 한자 기록과 퀴즈를 다 푼 날은 share.js가 맡는다
+   cl — key: 열쇠, dev: 이 기기 이름, rev: 마지막으로 받은 때, q: 아직 못 보낸 것 {기록: 바꾼 때}, skew: 시계 차이, at: 마지막으로 맞춘 때, bad: 열쇠가 안 맞음, x: 기기마다 퀴즈를 다 푼 날 */
 let cl,shadow,rawS,rawC;
 const loadCl=o=>({key:typeof o.key==='string'?o.key:'',dev:o.dev||'',rev:+o.rev||0,q:o.q||{},skew:+o.skew||0,at:+o.at||0,bad:o.bad?1:0,x:o.x||{}});
 // 기록을 '이름 → 값' 한 줄씩으로: gym|2027-01-20 → 1, wk|gym → 2, qa|h|2027-01-20 → 1
@@ -407,14 +407,13 @@ const vHrs=ks=>ks.reduce((a,x)=>a+(+store('v')[x]||0),0); // 벨리: 1시간이�
 const duty=o=>DAILY.filter(r=>on(r)&&r.has(o));
 const allDone=k=>{const pl=duty(dayOf(k));return pl.length>0&&pl.every(r=>store(r.k)[k])};
 
-/* 저절로 체크: 한자·역사·클래식은 주소 묶음(github.io)이 같아 그 사이트의 기록을 읽을 수 있고, 다른 기기의 것은 저장소에서 받는다(cl.x).
+/* 저절로 체크: 한자·역사·클래식은 주소 묶음(github.io)이 같아 그 사이트의 기록을 읽을 수 있다. 다른 기기의 퀴즈는 저장소에서 받고(cl.x), 다른 기기의 한자는 share.js가 이 기기의 한자 기록에 합쳐 둔다.
    한 번 옮긴 날은 st.qa에 적어 두어, 손으로 체크를 빼면 다시 넣지 않는다. 연결한 기기는 저장소와 맞춘 뒤에만 한다. 다른 항목은 읽을 수 없어 손으로 체크한다 */
 const HANJA='hanja500v2',QUIZ_LOG={hi:'history-quiz-log-v1',c:'classic-quiz-log-v1'};
 const readLS=k=>{let s='';try{s=localStorage.getItem(k)}catch(e){}const o=parse(s);return Array.isArray(o)?{}:o};
 const others=n=>Object.keys(cl.x).filter(d=>d!==cl.dev).map(d=>parse(cl.x[d][n]));
-function hanjaAll(){ // 배운 글자 {글자: 처음 배운 날}와 공부한 날. 여러 기기에서 배운 것을 합친다
-  const o=readLS(HANJA),L={},act=new Set(),mine={},add=(l,a)=>{for(const c in l){const n=+l[c]||0;if(!(c in L)||n&&(!L[c]||n<L[c]))L[c]=n}if(Array.isArray(a))for(const n of a)if(n>0)act.add(n)};
-  for(const c in o.L)mine[c]=o.L[c]&&o.L[c][2];add(mine,o.act);for(const x of others('h'))add(x.L,x.act);return{L,act:[...act]}}
+function hanjaAll(){ // 배운 글자 {글자: 처음 배운 날}와 공부한 날
+  const o=readLS(HANJA),L={};for(const c in o.L)L[c]=+(o.L[c]&&o.L[c][2])||0;return{L,act:(Array.isArray(o.act)?o.act:[]).filter(n=>n>0)}}
 function hanjaDays(){ // 하루치 새 글자를 배운 날. 그 급수를 다 배운 뒤에는 복습이나 모의고사를 마친 날
   const{L,act}=hanjaAll(),by={},key=n=>new Date(n*864e5).toISOString().slice(0,10);
   for(const c in L)if(L[c]>0)by[key(L[c])]=(by[key(L[c])]||0)+1;
@@ -648,7 +647,7 @@ async function talk(all,bye){
       // 처음 연결할 때: 기록은 합치고(같은 칸이면 큰 쪽), 항목 · 횟수는 먼저 연결한 기기를 따른다
       const mine=flat(st),own=k=>/^(off|wk)\|/.test(k);
       for(const[k,v]of rows){had[k]=1;const[p,d,n]=k.split('|');if(p==='x'){const o=cl.x[d]||(cl.x[d]={});if(o[n]!==v){o[n]=v;ch=true}}
-        else if(k in cl.q);else if(first&&!own(k)&&v&&mine[k]>v)cl.q[k]=1;else if(setOne(k,v))ch=true}
+        else if(k in cl.q);else if(first&&!own(k)&&v&&mine[k]>v)cl.q[k]=a.now;else if(setOne(k,v))ch=true}
       // 저장소에 없는 이 기기의 기록은 올린다
       if(!since){const theirs=rows.some(x=>!x[0].startsWith('x|'));for(const k in mine)if(!had[k]&&!(k in cl.q)){if(first&&theirs&&own(k)){setOne(k,'');ch=true}else cl.q[k]=1}
         if(!rows.some(x=>x[0].startsWith('x|'+cl.dev)))try{localStorage.removeItem('plan2027sent')}catch(e){}}
@@ -664,7 +663,8 @@ function repaint(){const w=press+400-Date.now();if(w>0&&w<=400){setTimeout(repai
   if(!$('sheet').hidden){draw();if(sheetFn===linkHTML)return}const a=document.activeElement;
   refresh(!a||a===document.body?'':a.id?'#'+a.id:Object.entries(a.dataset).map(([k,v])=>`[data-${k}="${v}"]`).join(''))}
 function join(k){cl={...loadCl({}),key:k,dev:cl.dev||(Math.random().toString(36)+'000000').slice(2,8),q:cl.key===k?cl.q:{}};net=true;keep();paint();talk(1)}
-function takeKey(){const m=/^#k=([\w-]{24,64})$/.exec(location.hash);if(!m)return false;history.replaceState(null,'',location.pathname+'#today');join(m[1]);return true}
+// 연결 주소(#k=열쇠)로 열었거나, 한자 화면의 구름 단추(#link)로 왔을 때
+function takeKey(){const m=/^#(?:k=([\w-]{24,64})|link)$/.exec(location.hash);if(!m)return false;history.replaceState(null,'',location.pathname+'#today');if(m[1])join(m[1]);else talk(1);return true}
 
 /* 기기 연결 창: 저장 상태 · 연결 주소 · 백업 */
 const CLOUD='M7.6 18.5h9a4.3 4.3 0 0 0 .6-8.56A5.6 5.6 0 0 0 6.5 9.9a4.35 4.35 0 0 0 1.1 8.6Z';
@@ -685,7 +685,7 @@ function copy(tx,ta,msg){const ok=()=>{$(msg).textContent='복사했어요.'},no
 const code=(tx,ro)=>`<textarea class="code" id="bkTa" rows="4" aria-label="백업 코드"${ro?' readonly':' placeholder="P27.로 시작하는 코드"'}>${esc(tx)}</textarea>`;
 const LINK={
   copy(){const u=location.origin+location.pathname+'#k='+cl.key;copy(u,()=>{$('lkMsg').insertAdjacentHTML('beforebegin',$('lkTa')?'':`<textarea class="code" id="lkTa" rows="3" readonly aria-label="연결 주소">${esc(u)}</textarea>`);return $('lkTa')},'lkMsg')},
-  cut(){if(!confirm('이 기기의 연결을 끊을까요?'))return;cl=loadCl({});try{localStorage.removeItem(CKEY);localStorage.removeItem('plan2027sent')}catch(e){}rawC='';paint()},
+  cut(){if(!confirm('이 기기의 연결을 끊을까요?'))return;cl=loadCl({});try{for(const k of[CKEY,'plan2027sent','hanja500sync'])localStorage.removeItem(k)}catch(e){}rawC='';paint()},
   join(){const m=/(?:#k=|^)([\w-]{24,64})$/.exec($('lkIn').value.trim());if(m)join(m[1]);else $('lkMsg').textContent='연결 주소가 맞지 않아요.'},
   bout(){$('bkBox').innerHTML=code('P27.'+btoa(unescape(encodeURIComponent(JSON.stringify(st)))),1)+'<button class="btn pri" data-x="bcopy">복사하기</button><p class="note" id="bkMsg" role="status"></p>'},
   bcopy(){copy($('bkTa').value,()=>$('bkTa'),'bkMsg')},
