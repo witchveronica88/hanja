@@ -661,7 +661,7 @@ async function talk(all,bye){
   if(ok&&(more||cnt(cl.q)))later(50)}
 // 다른 기기에서 바뀐 것을 화면에. 누르는 중이면 조금 기다린다
 function repaint(){const w=press+400-Date.now();if(w>0&&w<=400){setTimeout(repaint,w);return}
-  if(!$('sheet').hidden&&sheetFn===linkHTML)return;const a=document.activeElement;
+  if(!$('sheet').hidden){draw();if(sheetFn===linkHTML)return}const a=document.activeElement;
   refresh(!a||a===document.body?'':a.id?'#'+a.id:Object.entries(a.dataset).map(([k,v])=>`[data-${k}="${v}"]`).join(''))}
 function join(k){cl={...loadCl({}),key:k,dev:cl.dev||(Math.random().toString(36)+'000000').slice(2,8),q:cl.key===k?cl.q:{}};net=true;keep();paint();talk(1)}
 function takeKey(){const m=/^#k=([\w-]{24,64})$/.exec(location.hash);if(!m)return false;history.replaceState(null,'',location.pathname+'#today');join(m[1]);return true}
