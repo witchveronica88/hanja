@@ -213,8 +213,8 @@ svg.it{fill:currentColor;stroke:none;color:var(--c)}
 .dd b{font-family:var(--hand);font-size:21px;font-weight:700;line-height:1;color:var(--ink)}
 .dd.red>small,.dd.red b,.wh .red,.dn.red{color:var(--red)}.dd.sat>small,.dd.sat b,.wh .sat,.dn.sat{color:var(--link)}
 .tdc .dd>small{color:var(--ink)}.tdc .dd.red>small,.tdc .dd.red b,.dc.td .dn.red{color:color-mix(in srgb,var(--red) 78%,var(--ink))}
-.now{position:relative;margin-left:4px;height:32px;padding:0 12px;border:1.5px solid var(--pen);border-radius:8px 11px 9px 12px;background:var(--sf);color:var(--ink);font-size:14px;font-weight:600}
-.now::after{content:"";position:absolute;inset:-7px -4px}
+.tod{position:relative;margin-left:4px;height:32px;padding:0 12px;border:1.5px solid var(--pen);border-radius:8px 11px 9px 12px;background:var(--sf);color:var(--ink);font-size:14px;font-weight:600}
+.tod::after{content:"";position:absolute;inset:-7px -4px}
 /* 시험 날: 여러 날이면 이어진 띠 */
 .xm{align-self:stretch;height:18px;font-size:12px;font-weight:600;line-height:18px;letter-spacing:-.3px;text-align:center;background:var(--red);color:var(--onred)}
 .xm.st{border-radius:9px 0 0 9px;margin-left:2px}.xm.en{border-radius:0 9px 9px 0;margin-right:2px}.xm.st.en{border-radius:9px}
@@ -522,7 +522,7 @@ function drawCal(){
   const back=BY[k]&&(!days.includes(BY[k])||mi!==moOf(k)),can=n=>weekKeys(a,n).some(x=>BY[x])?'':' disabled';
   $('v-cal').innerHTML=`<div class="mbar"><button class="nav" id="wPrev" aria-label="이전 주"${can(-1)}>${IC.l}</button><h1>${A.m}월 ${A.d}일 ~ ${A.m===Z.m?'':Z.m+'월 '}${Z.d}일</h1><button class="nav" id="wNext" aria-label="다음 주"${can(1)}>${IC.r}</button></div>
   <div class="calw">
-  ${rows.length?`<div class="paper plain wkp" id="wG"><table class="wtab"><thead><tr><th>${back?'<button class="now" id="wNow">오늘</button>':'<span class="sr">항목</span>'}</th>${wk.map(head).join('')}</tr></thead>
+  ${rows.length?`<div class="paper plain wkp" id="wG"><table class="wtab"><thead><tr><th>${back?'<button class="tod" id="wNow">오늘</button>':'<span class="sr">항목</span>'}</th>${wk.map(head).join('')}</tr></thead>
     <tbody>${rows.map((g,i)=>g.map((c,j)=>`<tr${i&&!j?' class="gs"':''}><th scope="row"><span class="rn">${ico(c.k)}${nmOf(c)}</span></th>${wk.map(o=>cell(c,o)).join('')}</tr>`).join('')).join('')}</tbody></table></div>`:`<div>${NONE}</div>`}
   <div class="cs">
     <section class="dsec mon">${tape(`${ds[0].pre?YEAR-1+'년 ':''}${mm}월 <i aria-hidden="true">${mEmo(ds)}</i>`,'pk')}<div class="mnav"><button id="mPrev" aria-label="이전 달"${mi===0?' disabled':''}>${IC.l}</button><button id="mNext" aria-label="다음 달"${mi===12?' disabled':''}>${IC.r}</button></div>
