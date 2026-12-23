@@ -22,7 +22,7 @@
   --bg:light-dark(#fff,#121110);--sf:light-dark(#f4f2ee,#1d1b19);--sf2:light-dark(#e9e5de,#2a2724);--paper:light-dark(#fff,#1b1917);
   --ink:light-dark(#191714,#efece6);--mute:light-dark(#69635a,#a39d93);--line:light-dark(#e5e0d7,#34312d);
   --pri:light-dark(#22467d,#3b68ac);--link:light-dark(#22467d,#94b6ec);--pribg:light-dark(#e9eef6,#1b2535);
-  --red:light-dark(#c4331d,#f07a62);--redbg:light-dark(#fbeae6,#391e19);--guide:light-dark(#f1c4b9,#5e2d25);--tea:light-dark(#4a7a37,#93c574);--top:#191714}
+  --red:light-dark(#c4331d,#f07a62);--onred:light-dark(#fff,#1d0f0b);--redbg:light-dark(#fbeae6,#391e19);--guide:light-dark(#f1c4b9,#5e2d25);--tea:light-dark(#4a7a37,#93c574);--top:#191714}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -37,7 +37,7 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .appbar{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
 .ab-in{max-width:1100px;margin:0 auto;padding:0 var(--gut);height:56px;display:flex;align-items:center;gap:12px}
 .brand{display:flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;color:var(--ink);font-weight:700;font-size:var(--fs-l)}
-.logo{width:30px;height:30px;border-radius:8px;background:var(--red);color:#fff;display:grid;place-items:center;font-size:var(--fs-l);transform:rotate(-6deg)}
+.logo{width:30px;height:30px;border-radius:8px;background:var(--red);color:var(--onred);display:grid;place-items:center;font-size:var(--fs-l);transform:rotate(-6deg)}
 .tabs{display:flex;gap:0;margin-left:auto}
 .tabs a{display:flex;align-items:center;gap:4px;padding:8px 12px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:var(--fs-s)}
 .tabs a svg{width:20px;height:20px}
@@ -137,7 +137,7 @@ button.mini{padding:0;cursor:pointer}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
 .ws{width:34px;height:34px;margin:0 auto;border-radius:8px;border:1.5px dashed var(--line);display:grid;place-items:center;font-size:var(--fs-s)}
 .wd small{display:block;color:var(--mute);font-size:var(--fs-s);margin-top:4px}
-.wd.on .ws{border:0;background:var(--red);color:#fff;transform:rotate(-6deg)}
+.wd.on .ws{border:0;background:var(--red);color:var(--onred);transform:rotate(-6deg)}
 .wd.tdy small{color:var(--ink);font-weight:700}
 .bars{display:grid;gap:8px}
 .brow{display:grid;grid-template-columns:3.4em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:var(--fs-s);padding:4px 0}
@@ -159,7 +159,7 @@ a.card div{flex:1}a.card svg{color:var(--mute)}
 .ds svg{width:20px;height:20px;color:var(--link);stroke-width:2.4}
 .day.done .dh{color:var(--mute)}
 .day.next{background:var(--pribg)}
-.day.next .ds{color:#fff;background:var(--red);border-radius:999px;padding:0 8px;font-weight:700}
+.day.next .ds{color:var(--onred);background:var(--red);border-radius:999px;padding:0 8px;font-weight:700}
 .code{width:100%;font:var(--fs-s)/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);padding:8px 12px;word-break:break-all;resize:vertical}
 /* 연습 */
 .modes{display:grid;grid-template-columns:1fr;gap:16px}
@@ -266,7 +266,7 @@ body.focus main{padding:0}
 .opt.h{font:700 clamp(28px,8cqh,38px)/1 "Noto Serif KR",serif}
 .opt.hw{font:700 clamp(24px,6.5cqh,28px)/1 "Noto Serif KR",serif}
 .opt.ok{background:var(--pri);border-color:var(--pri);color:#fff}
-.opt.bad{background:var(--red);border-color:var(--red);color:#fff}
+.opt.bad{background:var(--red);border-color:var(--red);color:var(--onred)}
 .fbl{min-height:46px;margin:12px auto 0;max-width:460px;text-align:center;font-size:var(--fs-m);line-height:1.5}
 .fbl b{font-weight:700;margin-right:4px}.fbh{display:block;font-size:var(--fs-s);color:var(--mute);margin-top:0}.fbl.good b{color:var(--link)}.fbl.bad b{color:var(--red)}
 .inrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;max-width:440px;margin:0 auto}
