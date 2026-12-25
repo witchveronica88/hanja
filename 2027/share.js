@@ -1,7 +1,7 @@
 /* 2027 계획 · 한자 · 퀴즈 사이트 여섯(역사 · 클래식 · 와인 · 아트 · 경제노트 · 차 노트)이 함께 부르는 파일. 연결한 기기에서만 움직인다(plan2027sync에 열쇠가 있을 때).
    1) 역사 · 클래식에서 오늘의 퀴즈를 다 푼 날을 저장소(worker.js)에 보낸다: x|기기|hi(역사) · x|기기|c(클래식) = [날, …]. 2027 계획이 읽는다
    2) 한자 기록(hanja500v2)을 모든 기기에서 같게 한다. 한자 화면과 2027 계획에서만 한다
-   3) 퀴즈 기록을 모든 기기에서 같게 한다. 퀴즈 사이트에서만 한다. 아트의 찜한 그림도 함께 맞춘다 */
+   3) 퀴즈 기록을 모든 기기에서 같게 한다. 퀴즈 사이트에서만 한다. 아트의 찜한 그림과 전시 기록도 함께 맞춘다 */
 (()=>{
   const API='https://plan2027.witchveronica88.workers.dev/',SENT='plan2027sent';
   const get=k=>{let o=null;try{o=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
@@ -83,16 +83,19 @@
   function leave(){send();const c=two&&read();if(!c||c.bad||!c.rev)return;look(c);put(HS,c);if(size(c.q))post({key:c.key,set:Object.keys(c.q).map(k=>[k,c.seen[k]||'',c.q[k]])},1).catch(()=>{})}
 
   /* 3) 퀴즈 기록. 기기마다 푼 답을 모두 모은다. 답은 지우지 않으므로 어느 기기에서나 같은 기록이 된다
-     사이트마다 저장소의 상자(box)가 따로 있고, 칸은 넷이다
+     사이트마다 저장소의 상자(box)가 따로 있고, 칸은 다섯이다
        a|날|문제 = 그날 그 문제의 답. 화면이 날짜별 기록에 적은 그대로에 n(그날 문제 수)을 더한다
        b|문제 = 날짜별 기록에 없는 몫 {k, r}. 날짜별 기록이 생기기 전에 푼 것
        s|set = 오늘의 문제 {day, items}. 먼저 연 기기의 것을 모두 쓴다
        l|사진 = 찜한 그림(아트). 담은 때, 뺐으면 뺀 때에 빼기 부호를 붙인 것. 같은 그림은 나중에 누른 쪽이 남는다
+       r|기록 = 통째로 맞추는 기록(아트의 전시 기록) {id, at: 저장한 때, …}, 지웠으면 {id, at: 지운 때, x: 1}. 같은 기록은 나중에 저장한 쪽이 남는다
+                저장소의 한 칸은 3000자까지라 긴 기록은 나눈다: r|기록 = {id, at, n: 조각 수}, r|기록|0 · r|기록|1 … = 저장한 때:조각
      문제별 기록(다시 나올 날 · 틀린 횟수)은 답을 날짜 차례로 다시 세어 만든다. 오늘의 문제는 푼 것을 앞에, 남은 것을 뒤에 놓는다
      사이트는 window.P27quiz를 알려 준다
        box: 상자 이름(역사 hi · 클래식 c · 와인 w · 아트 a · 경제노트 v · 차 노트 t), today(): 오늘, has(문제): 화면에 있는 문제인지
        keys: 저장 이름 [문제별, 오늘, 날짜별, 순서 문제]. 모양이 다른 사이트(와인)는 load() · save(기록)도 준다. save는 바뀐 것이 있으면 true
        likes: 찜한 그림의 저장 이름(아트만). 모양은 {사진: 담은 때, 뺐으면 빼기 부호를 붙인 뺀 때}
+       notes: 통째로 맞추는 기록(아트만). get()은 이 기기의 기록 {id: {id, at, …}}, put({id: 기록})은 다른 기기에서 온 더 새것을 적고 바뀐 것이 있으면 true
        busy(): 풀이를 보는 중처럼 지금 바꾸면 안 될 때 true, again(): 바뀐 기록을 읽어 다시 그린다, quiet: 연결 단추를 보이지 않는다(여럿이 보는 사이트)
      사이트는 기록을 적을 때와 창을 닫을 때 P27look()을 부르고, 기록 창 제목 줄에 P27cloud()를 넣는다 */
   const GAP=[1,3,7,21,60],HOME='https://witchveronica88.github.io/hanja/2027/',isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d);
@@ -106,6 +109,11 @@
   const name=x=>Array.isArray(x)?String(x[0]):isOrd(x)?events(x).sort().join('\n'):String(x.id);
   const good=e=>!!e&&typeof e==='object'&&(e.t==='o'?Array.isArray(e.e)&&e.e.length===3&&e.e.every(Array.isArray):e.id!==undefined);
   let Z=null,M=null,qrev=0,pend={},sent={},qkey='',qbad=false,qnet=true,qon=false,qmore=false,inside=false,t0=0,t1=0; // M: 저장소의 칸, pend: 보낼 칸, sent: 보낸 칸
+
+  // 통째로 맞추는 기록 하나 → 칸들, 칸들 → 기록(조각이 다 모이지 않았으면 null)
+  const cut=o=>{const k='r|'+(/^[\w-]{1,16}$/.test(o.id)?o.id:short(o.id)),s=JSON.stringify(o);if(s.length<2900)return[[k,s]];
+    const a=s.match(/[^]{1,1400}/gu);return[[k,JSON.stringify({id:o.id,at:o.at,n:a.length})],...a.map((x,i)=>[k+'|'+i,o.at.toString(36)+':'+x])]};
+  const glue=k=>{const o=parse(M[k]);if(!o||!o.id||!(o.at>0))return null;let s='';for(let i=0;i<(o.n||0);i++){const x=M[k+'|'+i]||'',j=x.indexOf(':');if(x.slice(0,j)!==o.at.toString(36))return null;s+=x.slice(j+1)}return o.n?parse(s):o};
 
   function merge(L){ // 이 기기의 기록 L과 저장소의 칸 M을 합친다
     const up={},mine={},days={},log={},rec={},ord={},base={},told={},now=Z.today(),bare=v=>{const{i,n,...o}=parse(v)||{};return JSON.stringify(o)};
@@ -137,23 +145,29 @@
       const item=e=>by.get(name(e))||(Array.isArray(set[0])?[e.id,0]:isOrd(e)?{t:'o',s:events(e),r:0}:{...(e.t&&{t:e.t}),id:e.id,r:0}),got=a.filter(e=>Z.has(item(e)));
       const items=got.map(item).concat(set.filter(x=>!done.has(name(x))&&Z.has(x)).slice(0,Math.max(0,set.length-a.length)));
       if(items.length)day={...(own.length&&L.day),day:now,i:got.length,right:got.filter(e=>e.ok).length,items}}
-    // 찜한 그림: 그림마다 나중에 누른 쪽
+    // 찜한 그림: 그림마다 나중에 누른 쪽. 이미 보낸 뒤에는 저장소에 있는 것을 따른다(기기마다 시계가 달라도 끝에는 모두 같아진다)
     const like={...L.like},when=v=>Math.abs(+v)||0;
-    if(Z.likes){for(const k in M)if(k[0]==='l'&&when(M[k])&&when(M[k])>=when(like[k.slice(2)]))like[k.slice(2)]=+M[k];
+    if(Z.likes){for(const k in M)if(k[0]==='l'&&when(M[k])){const n=k.slice(2);if(when(M[k])>=when(like[n])||sent[k]===String(like[n]))like[n]=+M[k]}
       for(const n in like){const c='l|'+n,v=String(like[n]);if(when(v)&&M[c]!==v&&sent[c]!==v)up[c]=v}}
-    return{rec,ord,log,day,like,up}}
+    // 통째로 맞추는 기록: 기록마다 나중에 저장한 쪽, 이미 보낸 뒤에는 저장소에 있는 것. note는 다른 기기에서 온 새것
+    const note={},far={},at=o=>o?o.at:0,twin=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+    if(Z.notes){for(const k in M)if(/^r\|[^|]+$/.test(k)){const o=glue(k);if(o)far[o.id]=o}
+      for(const id in far){const d=at(far[id])-at(L.note[id]);if(d>0||!d&&!twin(far[id],L.note[id]))note[id]=far[id]} // 때가 같은데 내용이 다르면 저장소에 있는 것
+      for(const id in L.note)if(at(L.note[id])>at(far[id])){const c=cut(L.note[id]).filter(([k,v])=>sent[k]!==v);for(const[k,v]of c)up[k]=v;if(!c.length&&far[id])note[id]=far[id]}}
+    return{rec,ord,log,day,like,note,up}}
 
   const PART=['rec','day','log','ord'];
-  function load(){const L=Z.load?Z.load():{};if(!Z.load)PART.forEach((p,i)=>{L[p]=Z.keys[i]?get(Z.keys[i]):{}});if(Z.likes)L.like=get(Z.likes);return L}
-  function save(L,N){let ch=false;if(Z.likes&&!same(L.like,N.like)){put(Z.likes,N.like);ch=true}if(Z.save)return Z.save(N)||ch;PART.forEach((p,i)=>{if(Z.keys[i]&&!same(L[p],N[p])){put(Z.keys[i],N[p]);ch=true}});return ch}
+  function load(){const L=Z.load?Z.load():{};if(!Z.load)PART.forEach((p,i)=>{L[p]=Z.keys[i]?get(Z.keys[i]):{}});if(Z.likes)L.like=get(Z.likes);if(Z.notes)L.note=Z.notes.get();return L}
+  function save(L,N){let ch=false;if(Z.likes&&!same(L.like,N.like)){put(Z.likes,N.like);ch=true}if(size(N.note)&&Z.notes.put(N.note))ch=true;if(Z.save)return Z.save(N)||ch;PART.forEach((p,i)=>{if(Z.keys[i]&&!same(L[p],N[p])){put(Z.keys[i],N[p]);ch=true}});return ch}
   function apply(){if(!Z||!M||inside)return;const L=load(),N=merge(L);pend=N.up;if(Z.busy())return;inside=true;try{if(save(L,N))Z.again()}finally{inside=false}}
 
-  const row=([k,v])=>[k,v,k[0]==='a'?1:k[0]==='b'?parse(v).r.n:k[0]==='l'?Math.abs(v):Math.round(Date.parse(parse(v).day)/864e5)]; // 바꾼 때 자리에 넣는 수: 답은 늘 같고, 나머지는 클수록 새것
+  const row=([k,v])=>[k,v,k[0]==='a'?1:k[0]==='b'?parse(v).r.n:k[0]==='l'?Math.abs(v):k[0]==='r'?v[0]==='{'?parse(v).at:parseInt(v,36):Math.round(Date.parse(parse(v).day)/864e5)]; // 바꾼 때 자리에 넣는 수: 답은 늘 같고, 나머지는 클수록 새것
+  const some=a=>{let n=0;return a.filter(x=>(n+=JSON.stringify(x).length+20)<4e5)}; // 한 번에 보낼 만큼(저장소는 한 번에 60만 자까지 받는다). 남은 것은 이어서 보낸다
   const soon=ms=>{clearTimeout(t1);t1=setTimeout(()=>sync(),ms)},myKey=()=>{const s=get('plan2027sync');return s.bad?'':s.key||''};
   async function sync(all){ // all: 저장소의 칸을 모두 다시 받는다(화면을 열 때)
     if(!Z)return;clearTimeout(t1);const key=myKey();if(key!==qkey){qkey=key;M=null;pend={};sent={};qbad=false}
     if(!key||qbad&&!all){paint();return}if(qon){qmore=true;return}
-    qon=true;qmore=false;apply();const full=all||!M,set=Object.entries(pend);let ok=false;
+    qon=true;qmore=false;apply();const full=all||!M,set=some(Object.entries(pend));let ok=false;
     try{const r=await post({key,box:Z.box,since:full?0:qrev,set:set.map(row)});
       if(r.status===401){ok=true;qbad=true}
       else{const a=await r.json();if(!r.ok)throw 0;ok=true;
