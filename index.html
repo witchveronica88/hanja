@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121110">
 <title>한자 외우기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -88,7 +89,7 @@ main{max-width:1100px;margin:0 auto;padding:0 var(--gut) 40px}
 .btn.text{background:none;color:var(--link);min-height:44px;padding:0 8px;font-weight:700}
 .btn.big{width:100%;min-height:56px;font-size:var(--fs-l)}
 .btn.sm{min-height:44px;font-size:var(--fs-s);padding:0 12px;border-radius:8px}
-.btn:disabled{opacity:.45;cursor:default}
+.btn:disabled{opacity:.45;cursor:default}.stat:disabled{cursor:default}
 .btn:active,.opt:active,.mode:active,.day:active,.et:active,.tile:active,.li:active{transform:scale(.98);filter:brightness(.96)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .stackb{display:grid;gap:8px}
@@ -106,6 +107,7 @@ main{max-width:1100px;margin:0 auto;padding:0 var(--gut) 40px}
 .hs{color:#c9c2b6;font-size:var(--fs-s);margin:12px 0 0}
 .hero .btn{margin-top:16px}
 .minis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.hero .minis{container-type:inline-size}.hero .mini{font-size:calc((100cqw - 16px)*.11)}
 .mini{aspect-ratio:1;display:grid;place-items:center;border:1.5px solid var(--red);border-radius:8px;color:var(--ink);font-size:clamp(24px,7.6vw,42px);background:linear-gradient(var(--guide),var(--guide)) center/100% 1px no-repeat,linear-gradient(var(--guide),var(--guide)) center/1px 100% no-repeat,var(--paper)}
 button.mini{padding:0;cursor:pointer}
 .idet{position:relative;grid-column:1/-1;flex:0 0 100%;width:100%;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:16px;margin:4px 0 4px;box-shadow:0 4px 14px rgba(0,0,0,.09);text-align:left;font:400 var(--fs-m)/1.55 var(--sans);letter-spacing:0;animation:idet .18s ease;-webkit-user-select:text;user-select:text}
@@ -118,7 +120,7 @@ button.mini{padding:0;cursor:pointer}
 .wl1 .han{font-size:28px;letter-spacing:.03em}.wl1 .wr{font-size:var(--fs-l);font-weight:700}
 .wlh{font-size:var(--fs-s);line-height:1.5;margin-top:4px;color:var(--ink)}.pl{font-style:normal;color:var(--mute);margin:0 4px}
 .wl2{font-size:var(--fs-s);color:var(--mute);line-height:1.5;margin-top:0}
-.wrow.big{border-bottom:0;padding-top:0}.wrow.big .wl1 .han{font-size:36px}.wrow.big .wl1 .wr{font-size:var(--fs-l)}.wrow.big .wl2{font-size:var(--fs-m);color:var(--ink)}
+.wrow.big{border-bottom:0;padding:0}.wrow.big .wl1 .han{font-size:36px}.wrow.big .wl1 .wr{font-size:var(--fs-l)}.wrow.big .wl2{font-size:var(--fs-m);color:var(--ink)}
 .fine{font-size:var(--fs-s);color:var(--mute);margin:12px 0 0;line-height:1.5}
 .idet .idh{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 12px}.idet .idh .han{font-size:28px}.idet .idh b{font-size:var(--fs-l);font-weight:700}
 .ids .wrow:last-child{border-bottom:0;padding-bottom:0}
@@ -252,7 +254,7 @@ body.focus main{padding:0}
 .bht .hun{display:block}.bht .meta{display:block;margin:0 0 0}
 .exl{font-size:var(--fs-s);font-weight:700;color:var(--mute);margin:16px 0 8px}.exl small{font-weight:400}
 .exw{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.exc{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 8px;border:0;background:var(--sf);border-radius:12px;padding:8px 12px;text-align:left;min-height:52px}
+.exc{display:flex;flex-wrap:wrap;align-items:baseline;align-content:center;gap:0 8px;border:0;background:var(--sf);border-radius:12px;padding:8px 12px;text-align:left;min-height:52px}
 .exc .han{font-size:24px;letter-spacing:.02em}.exc .er{font-size:var(--fs-m);font-weight:700}
 .me{color:var(--red);font-weight:inherit}
 .twg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
@@ -360,10 +362,10 @@ td.n,th.n{text-align:right;white-space:nowrap}
 .pft{flex:none;padding:12px 16px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .pft .btn{padding:0 8px}
 @media(min-width:700px){.sheet{place-items:center}.panel{border-radius:16px}.panel::before{display:none}.psc{padding-top:16px}}
-@media(max-width:899px) and (max-height:760px){.hero{padding:16px}.ht{margin:0 0 12px}.hero .minis{grid-template-columns:repeat(5,minmax(0,50px))}.hsx{display:none}.todo{padding:12px 16px}}
-@media(max-width:899px) and (max-height:620px){.date{display:none}.date+.vt{margin-top:12px;font-size:var(--fs-xl)}.todo{padding:8px 12px}.todo .tn{font-size:var(--fs-xl)}.ht{font-size:var(--fs-xl)}.hero .minis{grid-template-columns:repeat(5,minmax(0,46px))}.hero .btn.big{min-height:52px}}
+@media(max-width:899px) and (max-height:760px){.hero{padding:16px}.ht{margin:0 0 12px}.hero .many{grid-template-columns:repeat(5,minmax(0,50px));justify-content:space-between}.hero .many .mini{font-size:28px}.hsx{display:none}.todo{padding:12px 16px}}
+@media(max-width:899px) and (max-height:620px){.date{display:none}.date+.vt{margin-top:12px;font-size:var(--fs-xl)}.todo{padding:8px 12px}.todo .tn{font-size:var(--fs-xl)}.ht{font-size:var(--fs-xl)}.hero .many{grid-template-columns:repeat(5,minmax(0,46px))}.hero .many .mini{font-size:26px}.hero .btn.big{min-height:52px}}
 @media(max-width:899px) and (max-height:540px){.hero .hk{display:none}}
-@media(min-width:900px) and (max-height:820px){.hero .minis{grid-template-columns:repeat(5,minmax(0,64px))}.hsx{display:none}}
+@media(min-width:900px) and (max-height:820px){.hero .many{grid-template-columns:repeat(5,minmax(0,64px));justify-content:space-between}.hero .many .mini{font-size:36px}.hsx{display:none}}
 @media(max-width:380px){.opt.h{font-size:32px}.seg button{font-size:var(--fs-s)}.stat b{font-size:var(--fs-xl)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
@@ -2708,7 +2710,7 @@ const EXP={
 "祝":["礻(示 보일 시): 제사;兄(형 형 모양): 꿇어앉아 비는 사람","제단(示) 앞에서 입을 벌리고 꿇어앉아 비는 사람의 모습이에요. 그래서 '빌다'를 뜻해요.","제단(礻) 앞에서 형(兄)이 소원을 빌어요(祝)!"],
 "致":["至(이를 지): 이르다;攵(夊 천천히 걸을 쇠의 변형): 걸음","걸어서(夊) 이르게(至) 한다는 데서 '이르다·보내다'를 뜻해요.","부지런히 걸어(攵) 목적지에 이르러요(至), 이를 치(致)!"],
 "則":["貝(조개 패 모양, 본래 鼎 솥): 솥;刂(선칼도방): 칼","솥(鼎)에 칼(刀)로 법조문을 새긴다는 데서 '법칙(칙)'을 뜻해요. '곧(즉)'으로도 읽어요.","조개(貝) 돈도 칼(刂)같이 법칙(則)대로!"],
-"他":["亻(사람인변): 사람;也(이끼 야): 소리 부분(타)","나 아닌 사람(亻), 곧 '다르다·남'을 뜻해요.","나 말고 다른 사람(亻), 남(他)!"],
+"他":["亻(사람인변): 사람;也(어조사 야): 소리 부분(타)","나 아닌 사람(亻), 곧 '다르다·남'을 뜻해요.","나 말고 다른 사람(亻), 남(他)!"],
 "打":["扌(재방변, 손 수): 손;丁(고무래 정): 못, 소리 부분(타)","손(扌)으로 못(丁)을 두드려 박는다는 데서 '치다'를 뜻해요.","손(扌)으로 못(丁)을 탕탕 쳐요(打)!"],
 "卓":["卜(점 복 모양, 본래 匕): 사람;早(이를 조): 이르다","『설문해자』는 '높다'로 풀이해요. 남보다 우뚝하다는 데서 '높다·뛰어나다'를, 높은 받침대인 '탁자'를 뜻해요.","아침(早)에 점(卜)쳐 보니 운이 높아(卓)!"],
 "炭":["山·厂(岸 언덕 안의 줄임): 소리 부분(탄);火(불 화): 불","나무를 불(火)에 태우고 남은 '숯'을 뜻해요.","산(山) 언덕(厂)에서 불(火)로 구운 숯(炭)!"],
@@ -3281,8 +3283,10 @@ function act(){const t=today();if(!st.act.includes(t))st.act.push(t);save()}
 function streak(){const s=new Set(st.act);let t=today(),n=0;if(!s.has(t))t--;while(s.has(t)){n++;t--}return n}
 const OPP='大小 上下 前後 左右 內外 出入 東西 南北 父母 兄弟 男女 老少 長短 強弱 先後 春秋 夏冬 天地 手足 心身 問答 古今 生死 死活 苦樂 多少 遠近 晝夜 朝夕 日月 水火 江山 分合 敎學 言行 祖孫 物心 和戰 新古'.split(' ');
 const SIM='家室堂 村里洞 社會集 算數計 分別班 靑綠 身體 樹木 言語話 文章書 圖畫 道路 海洋 衣服 土地 根本 學習 敎訓 正直 急速 事業 科目 運動 名號 便安 永遠 光明 共同'.split(' ');
-const partners=h=>new Set(OPP.filter(p=>p.includes(h)).map(p=>p.replace(h,'')));
-const simOf=h=>new Set(SIM.filter(g=>g.includes(h)).join('').replace(new RegExp(h,'g'),''));
+/* 문제로는 내지 않지만 답으로도 볼 수 있어, 오답 보기에서 빼는 짝 */
+const OPPX='父子 母子 母女 父女 子女 昨今 高下 山川 山水 日夜 心體 言文 敎習 訓學 正反'.split(' '),SIMX='區分 區別 平安 安全 集合 會合 明白 同一 同等 公共 道理 文字 邑里 邑村'.split(' ');
+const partners=h=>new Set([...OPP,...OPPX].filter(p=>p.includes(h)).map(p=>p.replace(h,'')));
+const simOf=h=>new Set([...SIM,...SIMX].filter(g=>g.includes(h)).join('').replace(new RegExp(h,'g'),''));
 
 /* 일차 나누기 */
 let LES=[];
@@ -3461,13 +3465,13 @@ function runWrite(box,list,o){
 
 /* 오늘 */
 function drawToday(){
-  const ni=nextIdx(),t=today(),du=due(),todays=LES.filter(l=>doneOn(l)===t),pm=plan(),nl=nLearned(),s=streak(),acts=new Set(st.act);
+  const ni=nextIdx(),t=today(),du=due(),todays=LES.filter(l=>doneOn(l)===t),pm=plan(),nl=nLearned(),nw=AC.filter(c=>wrong.has(c[0])).length,s=streak(),acts=new Set(st.act);
   let hero;
   if(ni<0)hero=`<div class="hero"><p class="hk">전체 완료</p><h2 class="ht">${AC.length}자</h2><a class="btn light big" href="#exam">시험대비</a></div>`;
   else{const l=LES[ni],dn=todays.length;
     hero=`<div class="hero"><p class="hk">${dn?'다음 한자':'오늘의 새 한자'}</p>
       <h2 class="ht">${ni+1}일차<small>${LV[l.lv]} · ${l.cs.length}자</small></h2>
-      <div class="minis">${l.cs.map(c=>`<button class="mini han" data-sheet="${esc(c[0])}" data-hun="1" aria-expanded="false">${esc(c[0])}</button>`).join('')}</div>
+      <div class="minis${l.cs.length>10?' many':''}">${l.cs.map(c=>`<button class="mini han" data-sheet="${esc(c[0])}" data-hun="1" aria-expanded="false">${esc(c[0])}</button>`).join('')}</div>
       <button class="btn ${dn?'dim':'light'} big" data-les="${ni}">${dn?'내일 분량 미리 하기':'시작하기'}</button></div>`}
   const rv=du.length?`<div class="todo"><span class="tn">${du.length}</span><div><b>복습할 글자</b></div><button class="btn pri" data-review>복습하기</button></div>`:'';
   const week=[...Array(7)].map((_,k)=>t-6+k).map(d=>`<div class="wd${acts.has(d)?' on':''}${d===t?' tdy':''}"><span class="ws han">${acts.has(d)?'學':''}</span><small>${d===t?'오늘':wday(d)}</small></div>`).join('');
@@ -3475,7 +3479,7 @@ function drawToday(){
   $('v-today').innerHTML=`${canStore?'':'<p class="note" style="margin-top:16px">기록 저장 안 됨 · <a href="https://witchveronica88.github.io/hanja/">witchveronica88.github.io/hanja</a></p>'}<p class="date">${md(t)} ${wday(t)}요일</p><h1 class="vt">${du.length||ni>=0&&!todays.length?'오늘 할 일':'오늘 공부 끝!'}</h1>
    <div class="cols"><div class="col">${rv}${hero}</div>
    <div class="col">
-     <div class="stats wide1"><div class="stat"><b>${nl}<small> /${AC.length}</small></b><small>배운 글자</small></div><div class="stat"><b>${s}<small>일</small></b><small>연속 공부</small></div><button class="stat" data-wrong><b>${[...wrong].filter(h=>ASET.has(h)).length}<small>자</small></b><small>틀린 글자</small></button></div>
+     <div class="stats wide1"><div class="stat"><b>${nl}<small> /${AC.length}</small></b><small>배운 글자</small></div><div class="stat"><b>${s}<small>일</small></b><small>연속 공부</small></div><button class="stat" data-wrong${nw?'':' disabled'}><b>${nw}<small>자</small></b><small>틀린 글자</small></button></div>
      <div class="card"><h3>최근 7일</h3><div class="week">${week}</div></div>
      <div class="card"><h3>급수별 진도</h3><div class="bars">${ACT.map(lv=>{const cs=C.filter(c=>c[2]===lv),n=cs.filter(c=>st.L[c[0]]).length;
        return`<div class="brow"><span>${LV[lv]}</span><div class="track"><i style="width:${n/cs.length*100}%"></i></div><span class="n">${n} / ${cs.length}</span></div>`}).join('')}</div>${goal?`<p class="meta goal">${goal}</p>`:''}</div>
@@ -3617,7 +3621,7 @@ function drawExam(){
         <li>접수는 누리집에서 인터넷으로만 해요. 회원가입을 먼저 하고, 첫날 오전 9시부터 마지막 날 오후 6시까지예요. 고사장은 일찍 마감될 수 있어요.</li>
         <li>검정료 25,000원 · 시험 50분 · 시작 20분 전까지 입실</li>
         <li>답안지에는 검정 볼펜이나 일반 수성펜(플러스펜)을 써요. 연필·붓펜·네임펜·컴퓨터용펜·유성펜은 채점에서 불이익을 받을 수 있어요. 고칠 때는 수정테이프나 수정액을 쓰거나, 두 줄을 긋고 같은 칸에 다시 써요.</li></ul>
-      <p class="meta">접수 방법과 검정료는 한국어문회 누리집을 정리한 글(육아크루, 2026년 11월 8일 확인), 필기구는 누리집의 답안지 작성 안내 기준이에요. 날짜와 고사장은 접수 전에 누리집 공고에서 꼭 다시 확인하세요.</p></div></details>
+      <p class="meta">시험 날짜는 한국어문회 누리집의 2027년 일정(2026년 12월 25일 확인), 필기구는 누리집의 답안지 작성 안내, 접수 방법과 검정료는 누리집을 정리한 글(육아크루, 2026년 11월 8일 확인) 기준이에요. 일정은 바뀔 수 있으니 접수 전에 누리집 공고를 꼭 다시 보세요.</p></div></details>
     <details class="card"><summary>답안 작성</summary><div class="dbody">
       <ul><li>독음·훈음은 <b>한글</b>로, 한자 쓰기는 <b>한자</b>로 써요. 훈 안의 띄어쓰기(귀밝을/귀 밝을)는 둘 다 맞아요.</li>
         <li>단어 첫소리: 老人 <b>노</b>인, 來日 <b>내</b>일, 綠色 <b>녹</b>색, 例文 <b>예</b>문, 理由 <b>이</b>유, 女王 <b>여</b>왕</li>
