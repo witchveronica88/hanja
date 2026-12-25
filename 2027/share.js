@@ -1,7 +1,7 @@
 /* 2027 계획 · 한자 · 퀴즈 사이트 여섯(역사 · 클래식 · 와인 · 아트 · 경제노트 · 차 노트)이 함께 부르는 파일. 연결한 기기에서만 움직인다(plan2027sync에 열쇠가 있을 때).
    1) 역사 · 클래식에서 오늘의 퀴즈를 다 푼 날을 저장소(worker.js)에 보낸다: x|기기|hi(역사) · x|기기|c(클래식) = [날, …]. 2027 계획이 읽는다
    2) 한자 기록(hanja500v2)을 모든 기기에서 같게 한다. 한자 화면과 2027 계획에서만 한다
-   3) 퀴즈 기록을 모든 기기에서 같게 한다. 퀴즈 사이트에서만 한다 */
+   3) 퀴즈 기록을 모든 기기에서 같게 한다. 퀴즈 사이트에서만 한다. 아트의 찜한 그림도 함께 맞춘다 */
 (()=>{
   const API='https://plan2027.witchveronica88.workers.dev/',SENT='plan2027sent';
   const get=k=>{let o=null;try{o=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}return o&&typeof o==='object'&&!Array.isArray(o)?o:{}};
@@ -83,14 +83,16 @@
   function leave(){send();const c=two&&read();if(!c||c.bad||!c.rev)return;look(c);put(HS,c);if(size(c.q))post({key:c.key,set:Object.keys(c.q).map(k=>[k,c.seen[k]||'',c.q[k]])},1).catch(()=>{})}
 
   /* 3) 퀴즈 기록. 기기마다 푼 답을 모두 모은다. 답은 지우지 않으므로 어느 기기에서나 같은 기록이 된다
-     사이트마다 저장소의 상자(box)가 따로 있고, 칸은 셋이다
+     사이트마다 저장소의 상자(box)가 따로 있고, 칸은 넷이다
        a|날|문제 = 그날 그 문제의 답. 화면이 날짜별 기록에 적은 그대로에 n(그날 문제 수)을 더한다
        b|문제 = 날짜별 기록에 없는 몫 {k, r}. 날짜별 기록이 생기기 전에 푼 것
        s|set = 오늘의 문제 {day, items}. 먼저 연 기기의 것을 모두 쓴다
+       l|사진 = 찜한 그림(아트). 담은 때, 뺐으면 뺀 때에 빼기 부호를 붙인 것. 같은 그림은 나중에 누른 쪽이 남는다
      문제별 기록(다시 나올 날 · 틀린 횟수)은 답을 날짜 차례로 다시 세어 만든다. 오늘의 문제는 푼 것을 앞에, 남은 것을 뒤에 놓는다
      사이트는 window.P27quiz를 알려 준다
        box: 상자 이름(역사 hi · 클래식 c · 와인 w · 아트 a · 경제노트 v · 차 노트 t), today(): 오늘, has(문제): 화면에 있는 문제인지
        keys: 저장 이름 [문제별, 오늘, 날짜별, 순서 문제]. 모양이 다른 사이트(와인)는 load() · save(기록)도 준다. save는 바뀐 것이 있으면 true
+       likes: 찜한 그림의 저장 이름(아트만). 모양은 {사진: 담은 때, 뺐으면 빼기 부호를 붙인 뺀 때}
        busy(): 풀이를 보는 중처럼 지금 바꾸면 안 될 때 true, again(): 바뀐 기록을 읽어 다시 그린다, quiet: 연결 단추를 보이지 않는다(여럿이 보는 사이트)
      사이트는 기록을 적을 때와 창을 닫을 때 P27look()을 부르고, 기록 창 제목 줄에 P27cloud()를 넣는다 */
   const GAP=[1,3,7,21,60],HOME='https://witchveronica88.github.io/hanja/2027/',isDay=d=>/^\d{4}-\d\d-\d\d$/.test(d);
@@ -135,14 +137,18 @@
       const item=e=>by.get(name(e))||(Array.isArray(set[0])?[e.id,0]:isOrd(e)?{t:'o',s:events(e),r:0}:{...(e.t&&{t:e.t}),id:e.id,r:0}),got=a.filter(e=>Z.has(item(e)));
       const items=got.map(item).concat(set.filter(x=>!done.has(name(x))&&Z.has(x)).slice(0,Math.max(0,set.length-a.length)));
       if(items.length)day={...(own.length&&L.day),day:now,i:got.length,right:got.filter(e=>e.ok).length,items}}
-    return{rec,ord,log,day,up}}
+    // 찜한 그림: 그림마다 나중에 누른 쪽
+    const like={...L.like},when=v=>Math.abs(+v)||0;
+    if(Z.likes){for(const k in M)if(k[0]==='l'&&when(M[k])&&when(M[k])>=when(like[k.slice(2)]))like[k.slice(2)]=+M[k];
+      for(const n in like){const c='l|'+n,v=String(like[n]);if(when(v)&&M[c]!==v&&sent[c]!==v)up[c]=v}}
+    return{rec,ord,log,day,like,up}}
 
   const PART=['rec','day','log','ord'];
-  function load(){if(Z.load)return Z.load();const L={};PART.forEach((p,i)=>{L[p]=Z.keys[i]?get(Z.keys[i]):{}});return L}
-  function save(L,N){if(Z.save)return Z.save(N);let ch=false;PART.forEach((p,i)=>{if(Z.keys[i]&&!same(L[p],N[p])){put(Z.keys[i],N[p]);ch=true}});return ch}
+  function load(){const L=Z.load?Z.load():{};if(!Z.load)PART.forEach((p,i)=>{L[p]=Z.keys[i]?get(Z.keys[i]):{}});if(Z.likes)L.like=get(Z.likes);return L}
+  function save(L,N){let ch=false;if(Z.likes&&!same(L.like,N.like)){put(Z.likes,N.like);ch=true}if(Z.save)return Z.save(N)||ch;PART.forEach((p,i)=>{if(Z.keys[i]&&!same(L[p],N[p])){put(Z.keys[i],N[p]);ch=true}});return ch}
   function apply(){if(!Z||!M||inside)return;const L=load(),N=merge(L);pend=N.up;if(Z.busy())return;inside=true;try{if(save(L,N))Z.again()}finally{inside=false}}
 
-  const row=([k,v])=>[k,v,k[0]==='a'?1:k[0]==='b'?parse(v).r.n:Math.round(Date.parse(parse(v).day)/864e5)]; // 바꾼 때 자리에 넣는 수: 답은 늘 같고, 나머지는 클수록 새것
+  const row=([k,v])=>[k,v,k[0]==='a'?1:k[0]==='b'?parse(v).r.n:k[0]==='l'?Math.abs(v):Math.round(Date.parse(parse(v).day)/864e5)]; // 바꾼 때 자리에 넣는 수: 답은 늘 같고, 나머지는 클수록 새것
   const soon=ms=>{clearTimeout(t1);t1=setTimeout(()=>sync(),ms)},myKey=()=>{const s=get('plan2027sync');return s.bad?'':s.key||''};
   async function sync(all){ // all: 저장소의 칸을 모두 다시 받는다(화면을 열 때)
     if(!Z)return;clearTimeout(t1);const key=myKey();if(key!==qkey){qkey=key;M=null;pend={};sent={};qbad=false}
