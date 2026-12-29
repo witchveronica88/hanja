@@ -4,13 +4,15 @@
    · box    퀴즈 기록을 사이트마다 따로 담는 상자 이름(hi · c · a · t · v · w). 없으면 2027 계획과 한자의 기록
    · set    바뀐 기록. 같은 이름은 나중에 바꾼 것이 남고, 값이 빈 글이면 지운 것이다
    · since  이때보다 뒤에 저장된 기록을 돌려준다. 0이면 모두, 없으면 돌려주지 않는다
-   · quiz   이때보다 뒤에 퀴즈를 푼 날의 점수를 상자마다 세어 돌려준다(2027 계획이 읽는다). 0이면 모두, 없으면 돌려주지 않는다
-   답 {now, rows:[[이름, 값], …], quiz:[[상자, 날, 푼 수, 맞은 수, 문제 수], …]}
+   · quiz   이때보다 뒤에 퀴즈를 푼 날의 점수를 상자마다 세어 돌려준다(2027 계획이 읽는다). 0이면 모두, 없으면 돌려주지 않는다. 마인드에서 본 장의 수(상자 m)도 함께 준다
+   답 {now, rows:[[이름, 값], …], quiz:[[상자, 날, 푼 수, 맞은 수(마인드는 null), 문제 수], …]}
    표: CREATE TABLE rec(o TEXT, k TEXT, v TEXT, t INTEGER, u INTEGER, PRIMARY KEY(o,k)) WITHOUT ROWID; CREATE INDEX rec_u ON rec(o,u);
        o: 누구 것(me, 점검용은 test)과 상자(me.hi), k: 이름, v: 값, t: 바꾼 때, u: 저장한 때 */
 const HOME = 'https://witchveronica88.github.io', FROM = [HOME, ...['art', 'tea-note', 'valley'].map(x => `https://${x}.witchveronica88.workers.dev`)]; // 이 저장소를 부를 수 있는 사이트
 const NAME = /^[a-z]{1,8}\|[\w-]{1,16}(\|[\w-]{1,16})?$/, OVERLAP = 10000;
 const QUIZ = ['hi', 'c', 'w', 'a', 'v', 't']; // 퀴즈 상자
+// 마인드의 오늘의 연습: 날마다 본 장이 D1 `mind`(연결 MIND)의 표 marks(d 날, m 본 장)에 있다. 한 장이 한 자리(1, 2, 4, …)라 하루치인 앞의 열 자리에서 본 장을 센다. 읽기만 한다
+const CARDS = 10, seen = m => { let n = 0; for (m &= 2 ** CARDS - 1; m; m &= m - 1) n++; return n };
 // 값의 길이: 상자 3000, 다른 기기에 알리는 줄(x) 40000, 일정 · 할 일 · 항목(ev · to · it) 4000, 메모(nt) 2000, 나머지는 체크 하나
 const room = (box, k) => box ? 3000 : k.startsWith('x|') ? 40000 : /^(ev|to|it)\|/.test(k) ? 4000 : k.startsWith('nt|') ? 2000 : 20;
 // 퀴즈 점수: 바뀐 날을 찾아 그날 답을 모두 센다. 이름 a|날|문제의 값에 ok(맞음)와 n(그날 문제 수)이 있다
@@ -56,6 +58,8 @@ export default {
     if (Number.isFinite(b.quiz) && !b.box) try { // 점수를 못 세어도 기록은 주고받는다
       const s = await env.DB.prepare(SCORE).bind(who, b.quiz > 0 ? b.quiz - OVERLAP : 0, JSON.stringify(QUIZ)).all();
       ans.quiz = s.results.map(x => [x.o.slice(who.length + 1), x.d, x.a, x.g, x.n]);
+      // marks에는 저장한 때가 없어서, 이미 받아 간 기기에는 최근 60일을 늘 준다
+      if (who === 'me' && env.MIND) ans.quiz.push(...(await env.MIND.prepare('SELECT d,m FROM marks WHERE d>=?1 ORDER BY d').bind(b.quiz > 0 ? new Date(now - 60 * 864e5).toISOString().slice(0, 10) : '').all()).results.map(x => ['m', x.d, seen(x.m), null, CARDS]).filter(x => x[2]));
     } catch (e) { }
     return out(ans);
   }
