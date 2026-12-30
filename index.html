@@ -288,14 +288,18 @@ body.focus main{padding:0}
 .inrow .btn{min-height:56px}
 .wq{text-align:center;font-size:var(--fs-xl);font-weight:700;margin:0;line-height:1.3}
 .pad{--s:max(110px,min(320px,84cqw,calc(100cqh - var(--rsv,110px))));touch-action:none;margin-top:8px}
-.pad .ghost{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--s) * .76);color:var(--red);opacity:0;transition:opacity .2s}
-.pad.show .ghost{opacity:.3}
+.pad .ghost{position:absolute;inset:0;display:grid;place-items:center;font-size:calc(var(--s) * .76);color:var(--red);opacity:0}
+/* 정답은 나타날 때만 서서히. 사라질 때도 서서히 하면 다음 글자가 잠깐 비친다 */
+.pad.show .ghost{opacity:.3;transition:opacity .2s}
 .pad canvas,.wpad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;color:var(--ink)}
 .wpad{--w:max(calc(var(--n) * 56px),min(calc(var(--n) * 150px),92cqw,calc((100cqh - var(--rsv,170px)) * var(--n))));position:relative;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));width:var(--w);margin:8px auto 0;border:2px solid var(--red);border-radius:8px;overflow:clip;touch-action:none}
 .wpad .wc{aspect-ratio:1;display:grid;place-items:center;border-left:2px solid var(--red);background:linear-gradient(var(--guide),var(--guide)) center/100% 1px no-repeat,linear-gradient(var(--guide),var(--guide)) center/1px 100% no-repeat,var(--paper)}
 .wpad .wc:first-child{border-left:0}
-.wpad .wc span{font-size:calc(var(--w) / var(--n) * .74);color:var(--red);opacity:0;transition:opacity .2s}
-.wpad.show .wc span{opacity:.32}
+.wpad .wc span{font-size:calc(var(--w) / var(--n) * .74);color:var(--red);opacity:0}
+.wpad.show .wc span{opacity:.32;transition:opacity .2s}
+/* 쓰기 정답의 획순: 단어는 글자마다 한 줄 */
+.wso:empty{display:none}.wso{margin-top:16px;display:grid;gap:16px}.wso .so{grid-template-columns:repeat(auto-fill,minmax(48px,1fr));margin-top:0}
+.wsr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}.wsr>.han{font-size:var(--fs-xl);line-height:52px;color:var(--red)}
 .end{text-align:center;padding-top:12px}
 .stamp{display:inline-block;color:var(--red);border:4px solid var(--red);border-radius:12px;padding:8px 16px;font:700 var(--fs-xl)/1.1 var(--serif);transform:rotate(-8deg);margin:4px 0 12px;animation:stamp .45s cubic-bezier(.2,1.5,.5,1)}
 @keyframes stamp{from{transform:rotate(-8deg) scale(1.9);opacity:0}}
@@ -319,7 +323,9 @@ td.n,th.n{text-align:right;white-space:nowrap}
   .pad{--rsv:72px;margin-top:4px}
   .wpad{--rsv:112px}
 }
-@container (max-height:360px) and (min-width:520px){.opts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container (max-height:360px) and (min-width:520px){.opts{grid-template-columns:repeat(4,minmax(0,1fr))}
+  /* 가로로 눕힌 휴대폰: 획순을 쓰기 칸 옆에 */
+  .pad.show,.wpad.show[style*="--n:2"]{float:left;margin-right:16px}.pad.show~.wso{margin-top:4px}.wpad.show[style*="--n:2"]~.wso{margin-top:8px}}
 /* 자료 */
 .tbar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:16px 0 8px}
 .tbar input[type=search]{flex:1 1 220px;font:inherit;font-size:var(--fs-m);color:var(--ink);background:var(--sf);border:0;border-radius:12px;padding:8px 12px;min-height:46px}
@@ -3392,7 +3398,7 @@ function padOn(cv){const cx=cv.getContext('2d');let drawing=false;
   const fit=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const d=devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;
     cx.setTransform(d,0,0,d,0,0);cx.lineCap='round';cx.lineJoin='round';cx.lineWidth=Math.max(5,Math.min(r.width,r.height)/30);cx.strokeStyle=getComputedStyle(cv).color};
   roPad&&roPad.disconnect();roPad=new ResizeObserver(fit);roPad.observe(cv);
-  const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+  const pt=e=>{const r=cv.getBoundingClientRect(),k=cv.width/(devicePixelRatio||1)/r.width;return[(e.clientX-r.left)*k,(e.clientY-r.top)*k]};
   cv.onpointerdown=e=>{drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y);cx.lineTo(x+.1,y+.1);cx.stroke()};
   cv.onpointermove=e=>{if(!drawing)return;const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke()};
   cv.onpointerup=cv.onpointercancel=()=>{drawing=false};
@@ -3436,9 +3442,9 @@ function runItems(box,qs,o={}){ // o.at · o.left: 이어 풀 때 시작할 문�
       const inp=g('.qin');inp.value='';inp.placeholder=q.ph||'';inp.focus({preventScroll:true});
       mkDock(dock,[['모르겠어요','',()=>ans(null)]])}
     else if(q.k==='self'){const w=q.w[0];stg.style.setProperty('--rsv',(q.sec?204:o.title?180:152)+'px');
-      g('.qa').innerHTML=`<p class="meta" style="text-align:center;margin:0"></p><div class="wpad" style="--n:${w.length}">${[...w].map(x=>`<div class="wc"><span class="han">${esc(x)}</span></div>`).join('')}<canvas></canvas></div>`;
+      g('.qa').innerHTML=`<p class="meta" style="text-align:center;margin:0"></p><div class="wpad" style="--n:${w.length}">${[...w].map(x=>`<div class="wc"><span class="han">${esc(x)}</span></div>`).join('')}<canvas></canvas></div><div class="wso"></div>`;stg.scrollTop=0;
       const clear=padOn(g('.wpad canvas'));
-      mkDock(dock,[['지우기','',clear],['정답 보기','pri',()=>{g('.wpad').classList.add('show');const tip=g('.qa>.meta');if(tip)tip.textContent=hunPlain(q.w[0],q.w[1]);lock(350);mkDock(dock,[['틀렸어요','bad',()=>ans(false)],['맞게 썼어요','pri',()=>ans(true)]])}]])}
+      mkDock(dock,[['지우기','',clear],['정답 보기','pri',()=>{roPad.disconnect();g('.wpad').classList.add('show');g('.wso').innerHTML=[...new Set(w)].map(h=>`<div class="wsr"><span class="han">${esc(h)}</span>${soHtml(h)}</div>`).join('');const tip=g('.qa>.meta');if(tip)tip.textContent=hunPlain(q.w[0],q.w[1]);lock(350);mkDock(dock,[['틀렸어요','bad',()=>ans(false)],['맞게 썼어요','pri',()=>ans(true)]])}]])}
     else{g('.qa').innerHTML=`<div class="opts">${q.o.map((x,k)=>`<button class="opt${q.h?' h':q.hw?' hw':''}" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>`;
       mkDock(dock,[['모르겠어요','',()=>ans(-1)]])}
   }
@@ -3460,12 +3466,15 @@ function runItems(box,qs,o={}){ // o.at · o.left: 이어 풀 때 시작할 문�
 function runWrite(box,list,o){
   let i=0;
   box.innerHTML=`<div class="stage" style="--rsv:${o.head?150:104}px">${o.head||''}<p class="wq"></p><p class="meta wl" style="text-align:center;margin:0"></p>
-    <div class="cell pad"><span class="han ghost"></span><canvas></canvas></div></div><div class="dock"></div>`;
-  const g=s=>box.querySelector(s),dock=g('.dock'),clear=padOn(g('canvas'));
+    <div class="cell pad"><span class="han ghost"></span><canvas></canvas></div><div class="wso"></div></div><div class="dock"></div>`;
+  const g=s=>box.querySelector(s),dock=g('.dock'),pad=g('.pad'),stg=g('.stage'),clear=padOn(g('canvas'));
+  /* 정답: 칸 맞추기를 멈춰 쓴 글씨를 지키고, 획순까지 한 화면에 들어오게 쓰기 칸을 줄인다(180px까지) */
+  const show=()=>{roPad.disconnect();pad.classList.add('show');g('.wso').innerHTML=soHtml(list[i][0]);
+    const h=pad.offsetHeight,over=stg.scrollHeight-stg.clientHeight;if(over>0)pad.style.setProperty('--s',Math.max(Math.min(h,180),h-over-1)+'px')};
   function draw(){if(i>=list.length){roPad&&roPad.disconnect();o.onEnd();return}lock(250);
     const c=list[i];o.p&&o.p(i,list.length);g('.wq').textContent=c[1];g('.wl').textContent=`${LV[c[2]]} · ${i+1} / ${list.length}`;
-    g('.ghost').textContent=c[0];g('.pad').classList.remove('show');clear();
-    mkDock(dock,[['지우기','',clear],['정답 보기','pri',()=>{g('.pad').classList.add('show');lock(350);mkDock(dock,[['틀렸어요','bad',()=>grade(false)],['맞게 썼어요','pri',()=>grade(true)]])}]])}
+    g('.ghost').textContent=c[0];pad.classList.remove('show');pad.style.removeProperty('--s');g('.wso').innerHTML='';stg.scrollTop=0;clear();roPad.observe(g('canvas'));
+    mkDock(dock,[['지우기','',clear],['정답 보기','pri',()=>{show();lock(350);mkDock(dock,[['틀렸어요','bad',()=>grade(false)],['맞게 썼어요','pri',()=>grade(true)]])}]])}
   const grade=ok=>{o.onGrade&&o.onGrade(list[i],ok);i++;draw()};
   draw();
 }
