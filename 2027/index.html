@@ -11,13 +11,13 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <script src="share.js" defer></script>
 <style>
-/* 밝은 바탕에 흰 카드를 놓고, 맨 위 남색 머리에 우선순위를 큰 고리로 보인다. 항목은 카드 한 장씩이다
-   고리 한 칸이 한 번(벨리는 한 시간, 나머지는 하루)이라 이번 주에 한 수를 따로 적지 않는다. 오늘 두 번 이상 한 것만 가운데에 그 수가 보인다. 색은 뜻으로만 쓴다: 남색(머리 위에서는 흰색) = 그동안 한 것, 금색 = 오늘, 빨강 = 쉬는 날과 지난 것. 남은 일은 굵게, 끝낸 일은 흐리게
+/* 밝은 바탕에 흰 카드를 놓고, 맨 위 남색 머리에 우선순위를 보인다. 오늘은 하루 기준이라 동그라미 하나, 기록은 기간 기준이라 목표만큼 나눈 고리다
+   색은 뜻으로만 쓴다: 남색(머리 위에서는 흰색) = 그동안 한 것, 금색 = 오늘, 빨강 = 쉬는 날과 지난 것. 남은 일은 굵게, 끝낸 일은 흐리게
    글자는 다섯 단계(20·18·16·14·12)에 굵기 두 가지. 여백은 4·8·12·16·24·32 */
 :root{color-scheme:light dark;
   --gut:16px;--fs-xl:20px;--fs-l:18px;--fs-m:16px;--fs-s:14px;--fs-xs:12px;--sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
   --bg:light-dark(#eef1f8,#0b1020);--sf:light-dark(#fff,#161f38);--sf2:light-dark(#edf0f7,#242f4f);--ink:light-dark(#16203f,#eef2fb);--mute:light-dark(#56617f,#a0acc8);--line:light-dark(#e4e8f1,#2a3556);--off:light-dark(#dde3ef,#303c61);--dot:light-dark(#c5cddd,#46547f);--ring:light-dark(#8390ad,#7f8eb5);
-  --fill:light-dark(#2b3f74,#b7c6ea);--onfill:light-dark(#fff,#121a30);--half:light-dark(#5f72a2,#7385b3);--onhalf:light-dark(#fff,#0a0f1c);--today:light-dark(#dfae4c,#e3c07e);--ontoday:#16203f;--now:light-dark(#83601a,#e3c07e);--band:light-dark(#fbf6ea,#ffffff0d);--hol:light-dark(#b23a26,#ff9f89)}
+  --fill:light-dark(#2b3f74,#b7c6ea);--onfill:light-dark(#fff,#121a30);--today:light-dark(#dfae4c,#e3c07e);--ontoday:#16203f;--now:light-dark(#83601a,#e3c07e);--band:light-dark(#fbf6ea,#ffffff0d);--hol:light-dark(#b23a26,#ff9f89)}
 /* 남색 머리 위의 색 */
 .top{--dim:.7;--ink:#fff;--mute:#c3cee9;--off:#ffffff2e;--fill:#fff;--today:#ecc987;--now:#ecc987;--sf2:#ffffff21;--cd:#ffffff1a;color:var(--ink);background:#3650a0 radial-gradient(120% 130% at 85% 0,#3650a0 0,#22336a 42%,#16203f 100%)}
 *{box-sizing:border-box;min-width:0}
@@ -59,7 +59,7 @@ h2>span:first-child{white-space:nowrap}
 .btn.pri{background:var(--fill);color:var(--onfill)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-/* 항목 한 줄: 체크 | 이름, 덧붙임. 오늘 화면에서는 고리가 체크를 두른다 */
+/* 항목 한 줄: 체크 | 이름, 덧붙임 */
 .r{display:flex;align-items:center;min-height:44px}
 .nm{flex:1;display:flex;align-items:center;gap:8px;min-height:44px;font-weight:700;line-height:1.3;text-align:left;text-decoration:none}
 .nm>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -72,12 +72,9 @@ h2>span:first-child{white-space:nowrap}
 .ck i svg{width:16px;height:16px;stroke-width:3;opacity:0}
 .ck[aria-pressed=true] i{background:var(--soft,var(--today));color:var(--onsoft,var(--ontoday));box-shadow:none}.ck[aria-pressed=true] i svg{opacity:1}
 .ck:disabled{opacity:.4}
-/* 고리: 이번 주 목표만큼 나눈 칸. o 남은 것, x 어제까지, t 오늘 */
-.rg,.rg+i{grid-area:1/1}
+/* 고리: o 남은 것, x 어제까지, t 오늘 */
 .rg{width:100%;height:100%;stroke-width:3.6;transform:rotate(-90deg)}.rg .o{stroke:var(--off)}.rg .x{stroke:var(--fill)}.rg .t{stroke:var(--today)}
-.rg+i{width:56%;height:56%;background:var(--sf2);box-shadow:none}.rg+i svg{width:50%;height:50%;opacity:var(--dim,.5)}
-.r:is(.new,.up) .ck i{animation:stick .25s ease-out}.r.new .t,.r.up .l{animation:draw .35s ease-out}
-@keyframes draw{from{stroke-dasharray:0 100}}
+.r:is(.new,.up) .ck i{animation:stick .25s ease-out}
 /* 할 일은 긴 이름을 줄여 쓰지 않는다 */
 .t .nm{padding:8px 0}.t .nm>span{white-space:normal;overflow-wrap:anywhere}.t .nm small{margin-left:auto}
 .t.on .nm span{text-decoration:line-through}.t.over small{color:var(--hol);font-weight:700}
@@ -92,18 +89,18 @@ h2>span:first-child{white-space:nowrap}
 .hd p,.ev{color:var(--mute);font-size:var(--fs-s)}.hd b{color:var(--now)}
 .sub>h2{min-height:24px;margin-bottom:12px;line-height:24px}
 .tdo>.card{padding-block:8px}
-/* 세로 카드(.tq): 항목마다 한 장. 그림과 이름 · 고리 · 덧붙임의 세 줄을 옆 카드와 같이 써서(subgrid) 이름이 두 줄이 되어도 고리의 높이가 같다
-   고리는 카드 폭에서 양옆 --p를 뺀 만큼, --m까지 커진다. --g: 옆 카드와의 사이 */
-.tq{--g:8px;--p:4px;--m:80px;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px var(--g)}.tq+.tq{margin-top:8px}
-.tq .r{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start;justify-items:center;padding:12px 0 4px;border-radius:12px;background:var(--cd,var(--sf))}
+/* 세로 카드(.tq): 항목마다 한 장. 그림과 이름 · 체크 · 덧붙임의 세 줄을 옆 카드와 같이 써서(subgrid) 이름이 두 줄이 되어도 체크의 높이가 같다. --c: 체크 동그라미의 지름 */
+.tq{--c:44px;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}.tq+.tq{margin-top:8px}
+.tq .r{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-items:start;justify-items:center;padding:12px 0 8px;border-radius:12px;background:var(--cd,var(--sf))}
 .tq .nm{display:grid;justify-items:center;gap:4px;width:100%;font-size:var(--fs-s);line-height:20px;text-align:center}
 .tq .nm>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:calc(100% - 4px);white-space:normal}.tq .it{width:28px;height:28px}
-.tq .ck{width:clamp(44px,calc((100cqi - (var(--n) - 1)*var(--g))/var(--n) - 2*var(--p)),var(--m));height:auto;aspect-ratio:1;margin:0}
+.tq .ck{width:100%;max-width:80px;height:calc(var(--c) + 8px);margin:0}
+.tq .ck i{width:var(--c);height:var(--c);background:var(--sf2);box-shadow:none;font-size:var(--fs-xl)}.tq .ck i svg{width:50%;height:50%;opacity:var(--dim,.5)}
+.tq .ck[aria-pressed=true] i{background:var(--today);color:var(--ontoday)}.tq .ck[aria-pressed=true] i svg{opacity:1}
 .tq small{max-width:calc(100% - 4px);margin-top:-4px;padding-bottom:4px;color:var(--mute);font-size:var(--fs-s);line-height:20px;text-align:center;overflow-wrap:anywhere}
 @container(min-width:352px){.tq .nm{font-size:var(--fs-m);line-height:24px}.tq .it{width:32px;height:32px}}
-.tq .ck i{font-size:var(--fs-l)}
 /* 우선순위 */
-.rks{--p:8px}.rks .r .nm{color:var(--ink);font-size:var(--fs-l);font-weight:700;line-height:24px}.rks small{color:var(--ink)}
+.rks{--c:56px}.rks .r .nm{color:var(--ink);font-size:var(--fs-l);font-weight:700;line-height:24px}.rks small{color:var(--ink)}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
 .ad{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;color:var(--mute)}.ad svg{width:24px;height:24px;padding:2px}
 
@@ -111,70 +108,75 @@ h2>span:first-child{white-space:nowrap}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--sf)}.panel .seg{background:var(--sf2)}
 .seg button{min-height:44px;border-radius:8px;color:var(--mute);text-align:center}
 .seg [aria-pressed=true]{background:var(--fill);color:var(--onfill);font-weight:700}
-.per{margin-bottom:16px}
-.rec{display:grid;gap:16px;align-items:start}
-.p-w>:not(.wkc),.p-m>:not(.moc),.p-y>:not(.yrc){display:none}
+/* 남색 머리의 목표 고리. 고리 안에는 항목의 그림 */
+.top .seg,.gc{--mute:#dfe6f6}.top .seg{background:#ffffff1a}.top .seg [aria-pressed=true]{background:#fff;color:#16203f}
+.gls{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:8px}
+.gc{display:grid;justify-items:center;align-content:start;padding:12px 0 8px;border-radius:12px;background:var(--cd);text-align:center}
+.gr{display:grid;width:64px;height:64px;margin-bottom:8px}.gr>*{grid-area:1/1;place-self:center}.gr .it{width:26px;height:26px}
+.gc>b{font-size:var(--fs-m);line-height:24px}.gc small{color:var(--mute);font-size:var(--fs-xs);line-height:20px;letter-spacing:-.02em}.gc small b{color:var(--ink);font-size:var(--fs-m)}
+.top .chip{background:#fff;color:#16203f}
+.gc[aria-pressed=true]{background:#fff;--ink:#16203f;--mute:#56617f;--off:#dde3ef;--fill:#2b3f74;--today:#deae4a;color:var(--ink)}
+.rec{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;margin-top:24px}.rct .hd{align-items:center}.rct .ib{flex:none}
 .mv{display:flex;align-items:center;margin-right:-16px}
 .tod{position:relative;height:32px;padding:0 12px;border-radius:16px;background:var(--sf2);font-size:var(--fs-s);font-weight:700}.tod::after{content:"";position:absolute;inset:-8px 0}
 table{width:100%;border-collapse:separate;border-spacing:0}
 th,td{padding:0;font-weight:400;text-align:center}
 /* 표와 달력의 칸들은 글 줄보다 양옆으로 4px씩 넓다 */
-.wt{width:calc(100% + 8px);margin:12px -4px 0;table-layout:fixed}
-.wt tr>:first-child{width:68px}.wt tr>:last-child{width:36px;padding-right:4px}
-#v-today .wt tr>:last-child{display:none}
-.wt tbody th{height:44px;padding-left:4px;font-size:var(--fs-s);text-align:left}.wt tbody th span,.yr tbody span:not(.sr){display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wt{width:calc(100% + 8px);margin:0 -4px;table-layout:fixed}h2+.wt{margin-top:12px}
+.wt tr>:first-child{width:92px}
+.wt tbody th{height:44px;padding-left:4px;font-size:var(--fs-s);text-align:left}.nmi{display:flex;align-items:center;gap:8px}.nmi span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nmi .it{width:20px;height:20px;color:var(--fill)}
 /* 묶음 사이는 줄 대신 여백, 오늘은 위에서 아래까지 옅은 금색 띠 */
 .wt tbody+tbody tr:first-child>*{padding-top:12px}
 .wt .td{background:var(--band)}.wt thead .td{border-radius:12px 12px 0 0}.wt tbody:last-child tr:last-child .td{border-radius:0 0 12px 12px}
-.dh{position:relative;display:grid;justify-items:center;width:100%;min-height:52px;padding:8px 0 4px;line-height:20px}
-.dh small{color:var(--mute);line-height:16px}.dh b{font-weight:400}.td .dh :is(b,small){color:var(--now);font-weight:700}.sun,.dh.sun small,.td .dh.sun b{color:var(--hol)}
-.hb{display:grid;place-items:center;width:100%;height:44px;border-radius:8px}
-/* 한 날은 막대, 안 한 날은 점. 이어서 한 날은 막대끼리 잇는다(jl 앞날과, jr 뒷날과). 실금이 보이지 않게 1px 겹친다 */
-.hb i{display:grid;place-items:center;width:6px;height:6px;border-radius:50%;background:var(--dot);color:var(--onfill);font-size:var(--fs-xs);font-weight:700;line-height:1}
-.hb.on i{--e:calc(50% - 12px);justify-self:stretch;width:auto;height:16px;margin:0 var(--e);border-radius:8px;background:var(--fill)}.hb.on i:not(:empty){height:20px;border-radius:10px}.td .hb.on i{background:var(--today);color:var(--ontoday)}
-.hb.on.jl i{margin-left:0;border-start-start-radius:0;border-end-start-radius:0}.hb.on.jr i{margin-right:-1px;border-start-end-radius:0;border-end-end-radius:0}.td .hb.on.jl i{margin-left:3px}
-.wt td{position:relative}
-.hb:disabled i{opacity:.55}.hb.no i{background:none}
-.hb.nu.on i,.td .hb.nu.on i{margin:0;background:none;color:var(--ink)}.td .hb.nu.on i{color:var(--now)}.hb i.sm{letter-spacing:-.06em}
-.hb:is(.new,.up) i{animation:stick .25s ease-out}.hb.new.jl i{transform-origin:0 50%;animation:grow .35s ease-out}
-@keyframes grow{from{transform:scaleX(0)}}
+.dh{position:relative;display:grid;justify-items:center;gap:4px;width:100%;padding:8px 0}
+.dh small{color:var(--mute);line-height:16px}.td .dh small{color:var(--now);font-weight:700}.dh.sun small{color:var(--hol)}
+.hb{position:relative;display:grid;place-items:center;width:100%;height:44px}
+/* 한 날은 꽉 찬 동그라미, 안 한 날은 빈 동그라미, 앞날은 점. 이어서 한 날 사이(jr)는 옅은 띠 */
+.hb i{position:relative;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--dot);color:var(--onfill);font-size:var(--fs-xs);font-weight:700;line-height:1}
+.hb.on i{background:var(--fill);box-shadow:none}.td .hb i{box-shadow:inset 0 0 0 1.5px var(--today)}.td .hb.on i{background:var(--today);color:var(--ontoday)}
+.hb.jr::before{content:"";position:absolute;left:50%;top:50%;width:100%;height:22px;margin-top:-11px;background:color-mix(in srgb,var(--fill) 18%,transparent)}
+.hb:disabled i{width:4px;height:4px;background:var(--dot);box-shadow:none;opacity:.7}.hb.no:not(.on) i{background:none;box-shadow:none}
+.hb.nu.on i,.td .hb.nu.on i{background:none;color:var(--ink)}.td .hb.nu.on i{color:var(--now)}.hb i.sm{letter-spacing:-.06em}
+.hb:is(.new,.up) i{animation:stick .25s ease-out}
 @keyframes stick{from{transform:scale(1.4);opacity:.3}}
-.ty{color:var(--mute);font-size:var(--fs-xs);text-align:right;white-space:nowrap}
 .lc{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px;width:100%;min-height:44px;color:var(--fill)}.lc .it{width:16px;height:16px}
 .moc{scroll-margin-top:12px}.chip{position:relative;display:inline-flex;align-items:center;gap:4px;height:32px;margin-left:8px;padding:0 8px 0 12px;border-radius:16px;background:var(--fill);color:var(--onfill);font-size:var(--fs-s)}.chip::after{content:"";position:absolute;inset:-6px 0}.chip svg{width:16px;height:16px;stroke-width:2.4}
 .wh,.wr{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
-.wh{margin:12px -4px 4px;color:var(--mute);font-size:var(--fs-xs);text-align:center}
+.wh{margin:0 -4px 4px;color:var(--mute);font-size:var(--fs-xs);text-align:center}h2+.wh{margin-top:12px}.wh .sun{color:var(--hol)}
 .wr{position:relative;margin:0 -4px;padding:4px 0}
 .dc{grid-row:1/-1;position:relative;display:flex;flex-direction:column;align-items:center;border-radius:8px;text-align:center}
-.dn{display:grid;place-items:center;width:32px;height:32px;margin:6px 0;border-radius:50%;font-weight:400}
-.l0{box-shadow:inset 0 0 0 2px var(--off)}.l1{background:var(--off)}.l2{background:var(--half);color:var(--onhalf)}.l3{background:var(--fill);color:var(--onfill)}
-.dn.l2.l2,.dn.l3.l3{font-weight:700}.dn.sun:not(.l2):not(.l3){color:var(--hol)}.dn.l1.sun.sun{color:color-mix(in srgb,var(--hol) 80%,var(--ink))}
-.fu .dn:not(.sun):not(.l3){color:var(--mute)}
-.td .dn{box-shadow:0 0 0 2px var(--sf),0 0 0 4px var(--today);font-weight:700}
+/* 날짜: 고리는 그날 할 일 가운데 한 만큼, 다 한 날은 꽉 찬 동그라미 */
+.dn{display:grid;place-items:center;width:36px;height:36px;margin:4px 0;border-radius:50%;font-weight:400;line-height:1}.dn>*{grid-area:1/1}.dn .rg{stroke-width:3}
+.dh .dn{width:min(32px,100% - 2px);height:auto;aspect-ratio:1;margin:0;font-size:var(--fs-s)}
+.dn.sun{color:var(--hol)}.fu .dn:not(.sun,.l3){color:var(--mute)}
+.l0{box-shadow:inset 0 0 0 2px var(--off)}.dn.l3{background:var(--fill);color:var(--onfill);font-weight:700}
+.dn.nw{background:var(--band);color:var(--now);font-weight:700}.dn.nw.l3{background:var(--today);color:var(--ontoday)}.td .dn.nw:not(.l3){background:none}.dn.nw .o{stroke:color-mix(in srgb,var(--today) 32%,transparent)}
 .ft{display:flex;align-items:center;justify-content:center;gap:2px;height:20px;margin-top:auto;color:var(--mute);font-size:var(--fs-xs);white-space:nowrap}.ft .it{width:14px;height:14px}
 .ft i{width:12px;height:12px;border:1.5px solid var(--mute);border-radius:4px}.ft i.x{background:var(--mute)}
 .br{align-self:center;height:18px;margin:0 2px;padding:0 4px;overflow:hidden;border-radius:4px;background:var(--off);color:var(--ink);font-size:var(--fs-xs);line-height:18px;letter-spacing:-.04em;white-space:nowrap;text-align:center;pointer-events:none}
 .br.hol{justify-self:center;width:max-content;margin:0;padding:0;overflow:visible;background:none;color:var(--hol)}.br.ex{background:var(--fill);color:var(--onfill);font-weight:700}
 .br:not(.st){margin-left:0;border-radius:0 4px 4px 0}.br:not(.en){margin-right:0;border-radius:4px 0 0 4px}.br:not(.st):not(.en){border-radius:0}
-/* 달 합계: 이름 · 수 · 막대 */
-.tot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;align-items:start;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
-.tot ul+ul{margin-top:16px}
-.tot button{display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;align-items:baseline;gap:4px 8px;width:100%;min-height:48px;padding:8px 0;font-size:var(--fs-s);line-height:1.3}
-.tot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tot b{font-size:var(--fs-m)}.tot small{color:var(--mute)}
+/* 달 합계: 그림 · 이름 · 수 · 막대 */
+.tot{display:grid;gap:16px}.tot ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 24px}
+.tot button{display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-content:center;align-items:center;gap:8px;width:100%;min-height:52px;font-size:var(--fs-s);line-height:20px}
+.tot .it{color:var(--fill)}.tot span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tot b{font-size:var(--fs-m)}.tot small{color:var(--mute);font-size:var(--fs-xs)}
 .tot button>i{grid-column:1/-1;height:4px;border-radius:2px;overflow:hidden;background:var(--off)}.tot i i{display:block;height:100%;border-radius:2px;background:var(--fill)}
-.tot [aria-pressed=true]{color:var(--now);font-weight:700}.tot [aria-pressed=true] i i{background:var(--today)}
+.tot [aria-pressed=true]{color:var(--now);font-weight:700}.tot [aria-pressed=true] .it{color:var(--today)}.tot [aria-pressed=true] i i{background:var(--today)}
 /* 날짜가 앞에 오는 목록: 골라 본 기록 · 찾기 */
 .ls{margin-top:8px;border-top:1px solid var(--line)}
 .ls li>*{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:8px 0;text-align:left}.ls li+li{border-top:1px solid var(--line)}
 .d{flex:none;font-weight:700}.ls span{flex:1}.ls small{flex:none;color:var(--mute);font-size:var(--fs-s)}
-/* 1년 */
-.sums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
-.sums>div{padding:12px;border-radius:12px;background:var(--sf2)}.sums dt{color:var(--mute);font-size:var(--fs-s)}.sums dd{font-size:var(--fs-xl);font-weight:700;line-height:1.4}.sums small{margin-left:2px;color:var(--mute)}
+/* 1년: 작은 달력 열두 개, 다 한 날과 이어진 날, 항목마다 달별 막대 */
+.yc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 12px}
+.yc button{display:grid;gap:8px;align-content:start;width:100%;font-size:var(--fs-s);line-height:20px}.yc b{font-weight:400}.yc [aria-current] b{color:var(--now);font-weight:700}
+.mc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px}.mc i{aspect-ratio:1;border-radius:50%;background:color-mix(in srgb,var(--fill) var(--a,0%),var(--off))}.mc .gap{aspect-ratio:auto;background:none}.mc .fu{background:var(--sf2)}.mc .nw{background:color-mix(in srgb,var(--today) var(--a,0%),var(--off));box-shadow:0 0 0 1.5px var(--today)}
+.sums{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.sums>div{display:flex;align-items:baseline;justify-content:space-between;padding:8px 12px;border-radius:12px;background:var(--sf2)}.sums dt{color:var(--mute);font-size:var(--fs-s)}.sums dd{font-size:var(--fs-l);font-weight:700}.sums small{margin-left:2px;color:var(--mute)}
 .yr{table-layout:fixed}
-.yr tr>:first-child{width:64px;font-size:var(--fs-s);text-align:left}.yr tr>:last-child{width:52px;font-size:var(--fs-s);font-weight:700;text-align:right;white-space:nowrap}.yr small{margin-left:2px;color:var(--mute)}
+.yr tr>:first-child{width:92px;font-size:var(--fs-s);text-align:left}.yr tr>:last-child{width:52px;font-size:var(--fs-s);font-weight:700;text-align:right;white-space:nowrap}.yr small{margin-left:2px;color:var(--mute)}
 .yr thead th{height:24px;color:var(--mute);font-size:var(--fs-xs);white-space:nowrap}.yr thead span{margin:0 -8px}.yr .nw{color:var(--now);font-weight:700}
-.yr tbody tr>*{height:32px}.yr tbody+tbody tr:first-child>*{height:44px;padding-top:12px}
-.yr i{display:block;width:calc(100% - 2px);max-width:24px;aspect-ratio:1;margin:0 auto;border-radius:4px;background:color-mix(in srgb,var(--fill) var(--a),var(--off))}.yr i.no{background:radial-gradient(circle,var(--dot) 1.5px,transparent 2px)}
+.yr tbody tr>*{height:40px}.yr tbody+tbody tr:first-child>*{height:52px;padding-top:12px}
+.yr i{display:block;position:relative;width:8px;height:24px;margin:0 auto;border-radius:4px;background:var(--off);overflow:hidden}.yr i::after{content:"";position:absolute;inset:auto 0 0;height:var(--h);border-radius:4px;background:var(--fill)}.yr .no i{height:4px;width:4px;background:var(--dot)}.yr .no i::after{display:none}
 
 /* 1년 일정 */
 .year,.set{display:grid;gap:16px;align-items:start}.year>div,.set>div{display:grid;gap:16px;align-content:start}
@@ -235,10 +237,11 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
 @media(hover:hover){.nm:is(a,button):hover>span{text-decoration:underline;text-underline-offset:4px}.ib:not(:disabled):hover,.dc:hover,.dh:hover,.lc:hover,.hb:not(:disabled):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}.step button:not(:disabled):hover{background:color-mix(in srgb,currentColor 10%,transparent)}.ck:not(:disabled):hover i{outline:2px solid var(--ring);outline-offset:1px}.ad:hover{color:var(--ink)}}
 @media(max-width:799px){.year>div{display:contents}.year :is([data-d=exam],[data-d=hol]){order:1}}
 @media(max-width:379px){.panel{padding:16px 16px 0}.act{margin:24px -16px 0;padding-inline:16px}.duo{gap:24px 16px}}
-@media(max-width:359px){.wt tr>:first-child{width:56px}.wt tr>:last-child{width:32px}}
-@media(max-width:339px){.tq{--g:4px}.wkc,.moc{padding-inline:12px}.btn{min-width:44px;padding-inline:4px}.chip{gap:0;margin-left:4px;padding:0 4px 0 8px}}
-.yrc{container-type:inline-size}@container(max-width:540px){.yr .mi span{visibility:hidden}}
-@media(min-width:600px){.hb.on i{--e:calc(50% - 14px)}.wt tr>:first-child,.yr tr>:first-child{width:88px}.wt tr>:last-child{width:44px}.pics{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:379px){.gc small b{font-size:var(--fs-s)}}
+@media(max-width:359px){.wt tr>:first-child,.yr tr>:first-child{width:80px}.nmi{gap:4px}.nmi .it{width:16px;height:16px}.gr{width:56px;height:56px}}
+@media(max-width:339px){.tq,.gls{gap:4px}.gc small{letter-spacing:-.05em}.rct .hd{gap:0}.tot ul{gap:4px 12px}.tot button{gap:4px}.wkc,.moc{padding-inline:12px}.btn{min-width:44px;padding-inline:4px}.chip{gap:0;margin-left:4px;padding:0 4px 0 8px}}
+@media(max-width:599px){.yr .mi span{visibility:hidden}}
+@media(min-width:600px){.wt tr>:first-child,.yr tr>:first-child{width:108px}.yc{grid-template-columns:repeat(6,minmax(0,1fr))}.pics{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(min-width:700px){.sheet{place-items:center}.panel{border-radius:16px}}
 @media(min-width:800px){
   .tabs{position:static;display:flex;gap:4px;max-width:1328px;margin:0 auto;padding:16px 32px 0;border:0;background:none}
@@ -247,18 +250,21 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
   body:not([data-net=ok]) #setTab::after{left:auto;right:8px}
   main{max-width:1328px;margin:0 auto;padding:24px 32px 32px}
   .card,details.card>summary+.dbody{padding-inline:24px}.card{padding-block:24px}.tdo>.card{padding-block:12px}summary{padding-inline:24px}
-  /* 세로로 놓은 태블릿: 머리 아래 왼쪽은 할 일 · 매일 · 이번 주, 오른쪽은 한 주 표 */
-  .now{grid-template:auto auto 1fr/repeat(2,minmax(0,1fr));align-items:start}.now>.top{grid-column:1/-1}.now>.wkc{grid-area:2/2/4}
+  .tq{--c:56px;gap:12px}.tq+.tq{margin-top:12px}.tq .r{padding:16px 0 12px}.tq .nm{font-size:var(--fs-l)}.tq .it{width:36px;height:36px}.rks{--c:64px}
   .top{gap:24px;margin:0;padding:24px 32px;border-radius:16px}.hd{justify-content:flex-start;gap:16px}
   .tdo .r,.tdo .nm{min-height:48px}
-  .per,.rec{max-width:640px;margin-inline:auto}.rec,.year,.set,.year>div,.set>div{gap:24px}
+  .rec,.year,.set,.year>div,.set>div{gap:24px}
+  /* 기록의 머리: 왼쪽에 기간과 넘기기, 오른쪽에 한 주 · 한 달 · 1년 */
+  .rct{grid-template-columns:minmax(0,1fr) 320px}.rct .per{grid-area:1/2}.rct .hd{grid-area:1/1}.rct .gls{grid-column:1/-1}
   .year{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin:0 auto}
 }
-@media(min-width:1000px){.per{display:none}.rec.rec{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rec.rec>*{display:block}.yrc{grid-column:1/-1}}
-/* 가로로 놓은 태블릿과 컴퓨터: 첫 화면에 매일이 다 보이게 왼쪽 위에 두고 화면을 내려도 따라온다. 오른쪽은 할 일과 한 주 표 */
-@media(min-width:1000px){.top{grid-template-columns:200px minmax(0,1fr);align-items:center;padding-block:16px}.hd{flex-direction:column;align-items:flex-start;gap:4px}.rks{--g:12px}
-  .now>.c2{grid-area:2/1/4;position:sticky;top:24px}.now>.tdo{grid-area:2/2}.now>.wkc{grid-area:3/2}}
-@media(min-width:1280px){.rec.rec{grid-template-columns:420px minmax(0,1fr) minmax(0,1fr)}.yrc{grid-column:auto}}
+@media(min-width:1000px){.rec{grid-template-columns:repeat(2,minmax(0,1fr))}.yc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 가로로 놓은 태블릿과 컴퓨터: 첫 화면에 오늘 것이 다 보이게 왼쪽에 매일, 오른쪽에 할 일 */
+@media(min-width:1000px){.top{grid-template-columns:200px minmax(0,1fr);align-items:center;padding-block:16px}.hd{flex-direction:column;align-items:flex-start;gap:4px}.tq.rks,.gls{gap:12px}
+  .rct{grid-template-columns:240px minmax(0,1fr);gap:12px 32px}.rct .per{grid-area:1/1;align-self:end}.rct .hd{grid-area:2/1;align-self:start;align-items:flex-start}.rct .hd .mv{margin-left:-12px}.rct .hd>.ib{margin-left:-12px}.rct .gls{grid-area:1/2/3}
+  .now{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}.now>.top{grid-column:1/-1}.now>.c2{grid-area:2/1}.now>.tdo{grid-area:2/2}}
+/* 높이가 낮은 컴퓨터 화면에서도 오늘 것이 한 화면에 */
+@media(min-width:1000px) and (max-height:799px){main{padding-top:16px}.now{gap:16px 24px}.top{padding-block:12px}.tq{--c:48px}.tq .r{padding:12px 0 8px}.rks{--c:56px}}
 @media(max-width:799px){.tdo>h2{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -563,36 +569,37 @@ const dayAttr=(r,d)=>`${r.num?'data-nu':'data-ck'}="${r.k}" data-k="${d}"`;
 // 그날 그 항목에 덧붙이는 글: 한 양이나 할 양
 const itemTx=(r,o,by)=>r.k==='h'?(by[o.k]?by[o.k]+'자':''):r.k==='s'&&o.sam?o.sam+'꼭지':'';
 const scoreTx=(k,d)=>{const x=scores[k]&&scores[k][d];return!x?'':k==='m'?(x[0]<x[2]?x[0]+'/':'')+x[2]+'장':x[0]<x[2]||x[1]===null?x[0]+'문제':x[1]+'/'+x[2]}; // 맞은 수/문제 수. 덜 풀었거나 맞은 수를 모르면 푼 수. 마인드는 본 장의 수
-// 이번 주에 한 만큼, 고리 칸 수(더 하면 늘어난다), 목표: 매일은 할 날만큼, 횟수를 정한 것은 그만큼, 자유는 목표 없이 일곱 칸. 벨리는 하루 1시간이라 시간으로 센다
-function weekOf(r,wk){const ds=r.day?wk.filter(x=>r.has(dayOf(x))):wk,n=sumOf(r,ds),g=r.day?ds.length:goal(r.k);return[n,Math.max(n,g||7),g]}
-/* 고리: 이번 주 목표만큼 똑같이 나눈 칸. 한 칸이 한 번(벨리는 한 시간, 나머지는 하루)이라 수를 따로 적지 않는다. 위에서 시계 방향으로 차고, 오늘 한 것(now)은 금색. 목표보다 더 하면 그만큼 잘게 나눈다
-   반지름은 둘레가 100이 되는 값. 칸 사이 6은 둥근 끝 3.6과 틈 2.4이고, 칸이 스물을 넘으면 나누지 않는다 */
-const ring=(n,t,now)=>{const u=100/t,l=t>1?Math.max(.01,u-6):100,f=x=>+x.toFixed(2),arc=(c,s,l)=>`<circle class="${c}" cx="19" cy="19" r="15.9155" stroke-dasharray="${f(l)} 100" stroke-dashoffset="${f(-s)}"/>`;
-  return`<svg class="rg" viewBox="0 0 38 38" data-b="${n}/${t}" aria-hidden="true">${t>20?arc('x',0,(n-now)*u)+(now?arc('t',(n-now)*u,now*u):''):[...Array(t)].map((_,i)=>arc(i<n-now?'x':i<n?i===n-1?'t l':'t':'o',i*u+(u-l)/2,l)).join('')}</svg>`};
-// 항목 하나: 체크 · 이름(사이트가 있으면 누르면 그리로) · 덧붙임. rg: 체크를 두른 고리 [한 만큼, 칸 수, 오늘 한 만큼]. tile: 오늘 화면의 세로 카드. 위에서부터 그림 · 이름 · 고리 · 덧붙임. off: 아직 시작하지 않은 것, rest: 쉬는 날
+// 그 기간(날들)에 한 만큼과 목표: 매일은 할 날만큼(벨리는 하루 1시간), 횟수를 정한 것은 한 주의 횟수를 날 수에 맞춰, 자유는 목표 없음(0)
+function goalIn(r,ks){const ds=r.day?ks.filter(x=>r.has(dayOf(x))):ks;return[sumOf(r,ds),r.day?ds.length:Math.round(goal(r.k)*ks.length/7)]}
+/* 고리: 기록에서만. 목표 가운데 한 만큼 위에서 시계 방향으로 차고, 오늘 한 것(now)은 금색이다. 목표보다 더 하면 그만큼 잘게 나눈다
+   한 주는 목표만큼 똑같이 나눈 칸(cut), 한 달과 1년은 나누지 않는다. 반지름은 둘레가 100이 되는 값. 칸 사이 6은 둥근 끝 3.6과 틈 2.4 */
+const arc=(c,s,l)=>{const f=x=>+x.toFixed(2);return`<circle class="${c}" cx="19" cy="19" r="15.9155" stroke-dasharray="${f(l)} 100" stroke-dashoffset="${f(-s)}"/>`};
+const ring=(n,t,now,cut)=>{const u=100/t,l=t>1?Math.max(.01,u-6):100;
+  return`<svg class="rg" viewBox="0 0 38 38" data-b="${n}/${t}" aria-hidden="true">${cut&&t<21?[...Array(t)].map((_,i)=>arc(i<n-now?'x':i<n?'t':'o',i*u+(u-l)/2,l)).join(''):arc('o',0,100)+(n-now>0?arc('x',0,(n-now)*u):'')+(now?arc('t',(n-now)*u,now*u):'')}</svg>`};
+// 항목 하나: 체크 · 이름(사이트가 있으면 누르면 그리로) · 덧붙임. tile: 오늘 화면의 세로 카드. 위에서부터 그림 · 이름 · 체크 · 덧붙임. off: 아직 시작하지 않은 것, rest: 쉬는 날
 // 시간이나 횟수를 세는 것은 누를 때마다 하나씩 늘고, 둘부터는 체크 대신 수가 보인다
-function line(r,k,{dt='',rg,say='',dis,off,rest,url=r.url,tile}){const v=store(r.k)[k],n=many(r)?amt(r,k):0,go=url&&!off,tx=r.num&&v?num(v,1)+(tile?'<wbr>':'')+esc(r.unit):dt,g=rg?ring(...rg):'',sm=tx?`<small>${tx}</small>`:'';
+function line(r,k,{dt='',say='',dis,off,rest,url=r.url,tile}){const v=store(r.k)[k],n=many(r)?amt(r,k):0,go=url&&!off,tx=r.num&&v?num(v,1)+(tile?'<wbr>':'')+esc(r.unit):dt,sm=tx?`<small>${tx}</small>`:'';
   const x=tile?`${ico(r)}<span>${esc(r.name)}</span>`:`<span>${esc(r.name)}</span>${go?IC.go:''}${sm}`,nm=go?`<a class="nm" href="${esc(url)}">${x}</a>`:`<div class="nm">${x}</div>`;
-  const ck=off?`<span class="ck">${g}<i></i></span>`:`<button class="ck" ${dayAttr(r,k)} aria-pressed="${!!v}" aria-label="${esc(r.name+(r.num&&v?' '+num(v)+r.unit:n?` ${n}${unitOf(r)}`:'')+say)}"${dis?' disabled':''}>${g}<i>${n>1?n:IC.check}</i></button>`;
+  const ck=off?`<span class="ck"><i></i></span>`:`<button class="ck" ${dayAttr(r,k)} aria-pressed="${!!v}" aria-label="${esc(r.name+(r.num&&v?' '+num(v)+r.unit:n?` ${n}${unitOf(r)}`:'')+say)}"${dis?' disabled':''}><i>${n>1?n:IC.check}</i></button>`;
   return`<div class="r${v?' on':''}${off?' off':''}${rest?' rest':''}${popC(r,k)}">${tile?nm+ck+sm:ck+nm}</div>`}
 // 할 일 한 줄. 화면에서 넣은 것은 이름을 누르면 고친다. win: 그날 창이라 날짜를 붙이지 않는다
 function todoRow(t,k,win){const own=!t.name,fin=own?t.f:st.td[t.id],n=own?t.n:t.name,dt=win?'':own?(!t.d?'':t.d===k?'오늘':md(t.d)):t.dt,x=`<span>${esc(n)}</span>${dt?`<small>${dt}</small>`:''}`;
   return`<div class="r t${fin?' on':own&&t.d&&t.d<k?' over':''}"><button class="ck sq" data-${own?'to':'td'}="${t.id}" aria-pressed="${!!fin}" aria-label="${esc(n)}"><i>${IC.check}</i></button>${own?`<button class="nm" data-te="${t.id}">${x}</button>`:`<div class="nm">${x}</div>`}</div>`}
 const todoRows=(L,k,win)=>L.map(t=>todoRow(t,k,win)).join('');
 const kinds=L=>L.filter((l,i)=>L.findIndex(x=>x.k===l.k)===i); // 같은 취미는 한 번만
-const wide=matchMedia('(min-width:800px)'); // 태블릿과 컴퓨터는 오늘에 한 주 표를 함께 보인다
+const wide=matchMedia('(min-width:800px)'); // 태블릿과 컴퓨터
 
-/* 오늘: 남색 머리(날짜와 우선순위) → 할 일 → 매일(한 줄에 다섯 장) · 이번 주. 항목은 모두 세로 카드 한 장씩 */
+/* 오늘: 남색 머리(날짜와 우선순위) → 할 일 → 매일(한 줄에 다섯 장) · 이번 주. 항목은 모두 세로 카드 한 장씩이고, 오늘 한 것만 보인다. 이번 주에 얼마나 했는지는 기록에 있다 */
 let popK=''; // 방금 누른 칸. 앞에 +가 붙으면 이미 한 것에 하나를 더한 칸
 const popC=(r,k)=>popK===r.k+k?' new':popK==='+'+r.k+k?' up':'';
 function hero(o){const x=nextEx(o.k);
   return`<header class="hero"><div class="hd"><h2>${dateTx(o)}</h2>${x?`<p>${x.name} <b>${x.date>o.k?'D-'+dTo(x.date):x.end&&x.end>o.k?dOf(x.end)+'일까지':x.end?'오늘까지':'오늘'}</b></p>`:''}</div>${evs(o).map(e=>`<p class="ev">${esc(e[1])}</p>`).join('')}</header>`}
 function drawToday(){
-  const k=nowKey(),o=dayOf(k),wk=weekKeys(k),hz=hanjaNeed(),by=hanjaBy(),did=r=>store(r.k)[k],from={e:DAYS[0].k,s:SAM_START.k},soon=(r,n)=>[1,2,3,4,5,6,7].some(i=>r.has(dayOf(plus(k,i*n)))); // soon: 앞으로(1) · 지난(-1) 7일 안에 할 날이 있는지
+  const k=nowKey(),o=dayOf(k),hz=hanjaNeed(),by=hanjaBy(),did=r=>store(r.k)[k],from={e:DAYS[0].k,s:SAM_START.k},soon=(r,n)=>[1,2,3,4,5,6,7].some(i=>r.has(dayOf(plus(k,i*n)))); // soon: 앞으로(1) · 지난(-1) 7일 안에 할 날이 있는지
   const amount=r=>r.k==='h'&&!hz.left&&!by[k]?'복습':r.k==='h'&&!did(r)?(by[k]?by[k]+'/':'')+hz.per+'자':r.k==='m'?scoreTx('m',k)||(did(r)?'':MIND_N+'장'):itemTx(r,o,by);
   // 아직 시작하지 않은 것은 시작하는 날만 적는다. 카드가 날마다 같은 자리에 있게, 하던 것은 쉬는 날에도 흐리게 남긴다
-  const one=r=>{const due=!r.day||r.has(o),[n,t,w]=weekOf(r,wk),u=unitOf(r),x={rg:[n,t,due?amt(r,k):0],say:`, 이번 주 ${w?`목표 ${w}${u} 가운데 `:''}${n}${u}`,tile:1};
-    return due||did(r)?line(r,k,{...x,dt:amount(r)}):k<(from[r.k]||'')?line(r,k,{dt:md(from[r.k]),off:1,rg:[0,1,0],tile:1}):soon(r,1)&&(r.own||soon(r,-1))?line(r,k,{...x,dt:'쉬는 날',rest:1,say:', 쉬는 날'+x.say}):''};
+  const one=r=>{const x={tile:1};
+    return!r.day||r.has(o)||did(r)?line(r,k,{...x,dt:amount(r)}):k<(from[r.k]||'')?line(r,k,{...x,dt:md(from[r.k]),off:1}):soon(r,1)&&(r.own||soon(r,-1))?line(r,k,{...x,dt:'쉬는 날',rest:1,say:', 쉬는 날'}):''};
   // 카드 묶음. 한 줄에 매일과 이번 주는 다섯, 우선순위는 넷까지 줄을 채운다
   const tiles=(g,c=()=>5)=>{const L=group(g).filter(on).map(one).filter(x=>x);return L.length?`<div class="tq${g==='p'?' rks':''}" style="--n:${c(L.length)}">${L.join('')}</div>`:''};
   const P=tiles('p',n=>n<5?n:n<9?Math.ceil(n/2):4),T=tiles('d'),W=tiles('w');
@@ -601,13 +608,13 @@ function drawToday(){
   $('v-today').innerHTML=`${canStore?'':'<p class="note">체크 저장 안 됨 · GitHub 주소에서 열기</p>'}<div class="now">
   <section class="top" aria-label="우선순위">${hero(o)}${P}</section>
   ${sub('tdo','할 일',`<div class="card">${todoRows(td,k)}<button class="ad" data-add="to" aria-label="할 일 추가">${IC.plus}<span>할 일</span></button></div>`)}
-  <div class="c2">${T?sub('gd',GROUP.d,T):''}${W?sub('gw',GROUP.w,W):''}</div>
-  ${wide.matches?weekCard():''}</div>`;
-  if(wide.matches)slide($('v-today'));
+  <div class="c2">${T?sub('gd',GROUP.d,T):''}${W?sub('gw',GROUP.w,W):''}</div></div>`;
 }
 
-/* 기록: 한 주(항목 × 요일) · 한 달(날마다 한 만큼, 항목별 막대) · 1년(항목 × 달). 2026년 12월 ~ 2027년 12월 */
-let part='w',wkA=null,moI=null,fil=''; // 휴대폰에 보이는 기간(w · m · y) · 표에 나온 주의 한 날(비면 오늘이 든 주) · 달력의 달(비면 그 주의 달) · 달력에서 골라 보는 항목
+/* 기록: 한 주(항목 × 요일) · 한 달(달력) · 1년(달마다). 2026년 12월 ~ 2027년 12월. 남색 머리에 그 기간의 목표 고리가 나온다
+   폭 1000px부터는 한 주 표 옆에 그달의 달력을 함께 둔다 */
+let part='w',wkA=null,moI=null,fil=''; // 보고 있는 기간(w · m · y) · 표에 나온 주의 한 날(비면 오늘이 든 주) · 달력의 달(비면 그 주의 달) · 달력에서 골라 보는 항목
+const big=matchMedia('(min-width:1000px)');
 const PART={w:'한 주',m:'한 달',y:'1년'};
 const near=k=>BY[k]?k:k<FIRST.k?FIRST.k:LAST.k;
 const moOf=k=>BY[k].pre?0:BY[k].m;
@@ -615,49 +622,68 @@ const say=(o,B=[])=>[label(o),...evs(o).map(e=>e[1]),...B.filter(b=>b.c!=='hol'&
 const steps=(a,u,prev,next,back)=>`<span class="mv">${back?`<button class="tod" data-${a}="0">오늘</button>`:''}${ib(`data-${a}="-1"`,'이전 '+u,IC.l,!prev)}${ib(`data-${a}="1"`,'다음 '+u,IC.r,!next)}</span>`;
 // 위의 목록에 있는 매일 항목은 할 날이나 기록이 있는 주에만
 const inWeek=(r,days)=>on(r)&&(!r.day||r.own||days.some(o=>store(r.k)[o.k]||r.has(o)));
+const weekDays=()=>weekKeys(wkA||near(nowKey())).map(x=>BY[x]||null);
+function weekHead(){const k=nowKey(),a=wkA||near(k),days=weekDays().filter(Boolean),A=days[0],Z=days[days.length-1],can=n=>weekKeys(a,n).some(x=>BY[x]);
+  return[`${A.m}월 ${A.d}일 ~ ${A.m===Z.m?'':Z.m+'월 '}${Z.d}일`,steps('wk','주',can(-1),can(1),BY[k]&&!days.includes(BY[k])),days]}
+const red=o=>o.w===0||o.hol;
+// 날짜: 그날 할 일 가운데 한 만큼 고리가 차고, 다 한 날은 꽉 찬 동그라미가 된다. 앞날은 날만
+function dayNo(o){const k=nowKey(),pl=o.k>k?[]:duty(o),dn=pl.filter(r=>store(r.k)[o.k]).length,all=pl.length>0&&dn===pl.length;
+  return`<b class="dn${all?' l3':''}${o.k===k?' nw':''}${red(o)?' sun':''}">${pl.length&&!all?`<svg class="rg" viewBox="0 0 38 38" data-b="${dn}/${pl.length}" aria-hidden="true">${arc('o',0,100)}${dn?arc(o.k===k?'t':'x',0,100*dn/pl.length):''}</svg>`:''}<span>${o.d}</span></b>`}
+// 한 주 표. 한 날은 꽉 찬 동그라미, 안 한 날은 빈 동그라미, 앞날은 점. 이어서 한 날 사이는 옅은 띠로 잇는다
 function weekCard(){
-  const k=nowKey(),a=wkA||near(k),wk=weekKeys(a).map(x=>BY[x]||null),days=wk.filter(Boolean),A=days[0],Z=days[days.length-1],ks=days.map(o=>o.k),can=n=>weekKeys(a,n).some(x=>BY[x]),td=o=>o&&o.k===k?' class="td"':'';
-  const line=(r,o)=>o&&!r.num&&store(r.k)[o.k]&&!(store(r.k)[o.k]>1); // 막대를 옆 날과 이을 수 있는지: 숫자가 적힌 날은 잇지 않는다
-  const cell=(r,o,i)=>{if(!o)return'<td></td>';const v=store(r.k)[o.k],pl=r.has(o),t=r.num&&v?num(v,1):v>1?v:'',J=line(r,o);
-    return`<td${td(o)}><button class="hb${v?' on':r.day&&!pl?' no':''}${r.num?' nu':''}${J&&line(r,wk[i-1])?' jl':''}${J&&line(r,wk[i+1])?' jr':''}${popC(r,o.k)}" data-${r.num?'nu':'hk'}="${r.k}" data-k="${o.k}" aria-pressed="${!!v}" aria-label="${o.m}월 ${o.d}일 ${esc(r.name)}, ${r.num&&v?num(v)+esc(r.unit):v>1?v+unitOf(r):v?'완료':pl?'할 날':r.day?'쉬는 날':'기록 없음'}"${o.k>k?' disabled':''}><i${String(t).length>3?' class="sm"':''}>${t}</i></button></td>`};
-  const total=r=>{const n=sumOf(r,r.day&&!many(r)?days.filter(r.has).map(o=>o.k):ks),t=r.day?days.filter(r.has).length:goal(r.k);return t?`${n}/${t}`:n?n+unitOf(r):''};
+  const k=nowKey(),wk=weekDays(),days=wk.filter(Boolean),td=o=>o&&o.k===k?' class="td"':'',did=(r,o)=>o&&!r.num&&store(r.k)[o.k];
+  const cell=(r,o,i)=>{if(!o)return'<td></td>';const v=store(r.k)[o.k],pl=r.has(o),t=r.num&&v?num(v,1):v>1?v:'';
+    return`<td${td(o)}><button class="hb${v?' on':r.day&&!pl?' no':''}${r.num?' nu':''}${did(r,o)&&did(r,wk[i+1])?' jr':''}${popC(r,o.k)}" data-${r.num?'nu':'hk'}="${r.k}" data-k="${o.k}" aria-pressed="${!!v}" aria-label="${o.m}월 ${o.d}일 ${esc(r.name)}, ${r.num&&v?num(v)+esc(r.unit):v>1?v+unitOf(r):v?'완료':pl?'할 날':r.day?'쉬는 날':'기록 없음'}"${o.k>k?' disabled':''}><i${String(t).length>3?' class="sm"':''}>${t}</i></button></td>`};
   const G=GS.map(g=>group(g).filter(r=>inWeek(r,days))).filter(g=>g.length),logs=wk.map(o=>o?kinds(logsOn(o.k)):[]);
-  return card('wkc',`${A.m}월 ${A.d}일 ~ ${A.m===Z.m?'':Z.m+'월 '}${Z.d}일`,steps('wk','주',can(-1),can(1),BY[k]&&!days.includes(BY[k])),`<table class="wt"><thead><tr><td></td>${wk.map(o=>o?`<th scope="col"${td(o)}${o.k===k?' aria-current="date"':''}><button class="dh${o.w===0||o.hol?' sun':''}" data-day="${o.k}" aria-label="${esc(say(o))}"><small>${WD[o.w]}</small><b>${o.d}</b></button></th>`:'<td></td>').join('')}<td></td></tr></thead>
-  ${G.map(g=>`<tbody>${g.map(r=>`<tr><th scope="row"><span>${esc(r.name)}</span></th>${wk.map((o,i)=>cell(r,o,i)).join('')}<td class="ty">${total(r)}</td></tr>`).join('')}</tbody>`).join('')}
-  ${logs.some(x=>x.length)?`<tbody><tr><th scope="row"><span>취미</span></th>${wk.map((o,i)=>`<td${td(o)}>${logs[i].length?`<button class="lc" data-day="${o.k}" aria-label="${o.m}월 ${o.d}일 ${logs[i].map(l=>l.name).join(', ')}">${logs[i].map(ico).join('')}</button>`:''}</td>`).join('')}<td></td></tr></tbody>`:''}</table>`)}
+  return`<section class="card wkc" aria-label="한 주"><table class="wt"><thead><tr><td></td>${wk.map(o=>o?`<th scope="col"${td(o)}${o.k===k?' aria-current="date"':''}><button class="dh${red(o)?' sun':''}" data-day="${o.k}" aria-label="${esc(say(o))}${dayTx(o)}"><small>${WD[o.w]}</small>${dayNo(o)}</button></th>`:'<td></td>').join('')}</tr></thead>
+  ${G.map(g=>`<tbody>${g.map(r=>`<tr><th scope="row"><span class="nmi">${ico(r)}<span>${esc(r.name)}</span></span></th>${wk.map((o,i)=>cell(r,o,i)).join('')}</tr>`).join('')}</tbody>`).join('')}
+  ${logs.some(x=>x.length)?`<tbody><tr><th scope="row"><span class="nmi">${ico('star')}<span>취미</span></span></th>${wk.map((o,i)=>`<td${td(o)}>${logs[i].length?`<button class="lc" data-day="${o.k}" aria-label="${o.m}월 ${o.d}일 ${logs[i].map(l=>l.name).join(', ')}">${logs[i].map(ico).join('')}</button>`:''}</td>`).join('')}</tr></tbody>`:''}</table></section>`}
+const dayTx=o=>{const pl=o.k>nowKey()?[]:duty(o);return pl.length?`, 할 일 ${pl.length}개 가운데 ${pl.filter(r=>store(r.k)[o.k]).length}개 완료`:''};
 /* 골라 보기(fil): 아래 막대를 누르면 그 항목을 한 날만 달력에 칠하고, 달 이름 옆에 고른 항목이 붙는다. {name, plan(날): 할 날인지, at(날): 한 날이면 값, tx(날): 날짜 밑에 적을 글} */
 function picked(){const r=allI.find(r=>r.k===fil&&on(r)),l=LOGS.find(l=>'l.'+l.k===fil);
   if(r)return{name:r.name,plan:o=>r.day&&r.has(o),at:o=>store(r.k)[o.k],tx:o=>{const v=store(r.k)[o.k],x=scores[r.k]&&scores[r.k][o.k];return r.num?num(v,1):v>1?v+unitOf(r):x&&x[1]!==null?`${x[1]}/${x[2]}`:''}};
   if(l){const by={};for(const[d,n]of lg.d[l.k]||[])(by[d]=by[d]||[]).push(n);return{name:l.name,plan:()=>0,at:o=>by[o.k],tx:o=>by[o.k].length>1?by[o.k].length+l.u:''}}
   fil='';return null}
-/* 한 달. 날짜의 동그라미는 그날 매일 할 일을 한 만큼 진하고, 그 아래에 공휴일 · 시험 띠와 취미 그림, 할 일이 있는 날은 작은 네모. 하루짜리 띠에는 끝말만(시험 · 완성) 적고 이름은 그날 창에 보인다. more: 항목별 막대까지 */
-function monthCard(more){const k=nowKey(),mi=moI??moOf(wkA||near(k)),ds=MONTHS[mi],f=more?picked():null,B=bars(ds[0].k,ds[ds.length-1].k),S=B.filter(b=>b.c==='hol'||!f&&b.c!=='td').map(b=>b.c==='hol'||more&&b.e>b.s?b:{...b,n:b.n.split(' ').pop()}),W=[];let w=Array((ds[0].w+6)%7).fill(null);
+function monthHead(aside){const k=nowKey(),mi=moI??moOf(wkA||near(k)),ds=MONTHS[mi],f=aside?null:picked();
+  return[`${ds[0].pre?YEAR-1+'년 ':''}${ds[0].m}월${f?`<button class="chip" data-fl="${fil}" aria-label="${esc(f.name)} 골라 보기 끝내기">${esc(f.name)}${IC.x}</button>`:''}`,steps('mo','달',mi>0,mi<12,BY[k]&&mi!==moOf(k)),ds]}
+/* 한 달. 날짜의 고리는 그날 할 일을 한 만큼이고, 그 아래에 공휴일 · 시험 띠와 취미 그림, 할 일이 있는 날은 작은 네모. 하루짜리 띠에는 끝말만(시험 · 완성) 적고 이름은 그날 창에 보인다. aside: 한 주 표 옆에서는 제목을 붙이고 달 합계는 뺀다 */
+function monthCard(aside){const k=nowKey(),[t,ctl,ds]=monthHead(aside),f=aside?null:picked(),B=bars(ds[0].k,ds[ds.length-1].k),S=B.filter(b=>b.c==='hol'||!f&&b.c!=='td').map(b=>b.c==='hol'||b.e>b.s?b:{...b,n:b.n.split(' ').pop()}),W=[];let w=Array((ds[0].w+6)%7).fill(null);
   for(const o of ds){w.push(o);if(w.length===7){W.push(w);w=[]}}if(w.length)W.push([...w,...Array(7-w.length).fill(null)]);
-  const cell=(o,i,rest)=>{const fu=o.k>k,pl=duty(o),dn=pl.filter(r=>store(r.k)[o.k]).length,hit=f&&f.at(o),lo=f?[]:kinds(logsOn(o.k)),tdo=f?[]:B.filter(b=>b.c==='td'&&b.s===o.k),tx=hit?f.tx(o):'';
-    const lv=f?(hit?' l3':!fu&&f.plan(o)?' l0':''):!fu&&dn?dn===pl.length?' l3':dn*2>=pl.length?' l2':' l1':'';
-    return`<button class="dc${o.k===k?' td':''}${fu?' fu':''}" style="grid-column:${i+1}" data-dw="${o.k}" aria-label="${esc(say(o,B))}${f?(hit?`, ${esc(f.name)} ${esc(tx||'완료')}`:''):pl.length&&!fu?`, 매일 할 일 ${pl.length}개 가운데 ${dn}개 완료`:''}"><b class="dn${lv}${o.w===0||o.hol?' sun':''}">${o.d}</b>${tx||rest||lo.length||tdo.length?`<span class="ft">${tx?esc(tx):''}${rest?`+${rest}`:''}${tdo.length?`<i class="${tdo.every(b=>b.fin)?'x':''}"></i>`:''}${lo.map(ico).join('')}</span>`:''}</button>`};
+  const cell=(o,i,rest)=>{const fu=o.k>k,hit=f&&f.at(o),lo=f?[]:kinds(logsOn(o.k)),tdo=f?[]:B.filter(b=>b.c==='td'&&b.s===o.k),tx=hit?f.tx(o):'';
+    return`<button class="dc${fu?' fu':''}" style="grid-column:${i+1}" data-dw="${o.k}" aria-label="${esc(say(o,B))}${f?(hit?`, ${esc(f.name)} ${esc(tx||'완료')}`:''):dayTx(o)}">${f?`<b class="dn${hit?' l3':!fu&&f.plan(o)?' l0':''}${o.k===k?' nw':''}${red(o)?' sun':''}"><span>${o.d}</span></b>`:dayNo(o)}${tx||rest||lo.length||tdo.length?`<span class="ft">${tx?esc(tx):''}${rest?`+${rest}`:''}${tdo.length?`<i class="${tdo.every(b=>b.fin)?'x':''}"></i>`:''}${lo.map(ico).join('')}</span>`:''}</button>`};
   const list=f&&fil.startsWith('l.')?(lg.d[fil.slice(2)]||[]).filter(x=>ds.includes(BY[x[0]])).sort((x,y)=>x[0]<y[0]?-1:1).map(([d,n])=>`<li><button data-day="${d}"><b class="d">${dOf(d)}일</b><span>${esc(n)}</span></button></li>`).join(''):'';
-  return card('moc',`${ds[0].pre?YEAR-1+'년 ':''}${ds[0].m}월${f?`<button class="chip" data-fl="${fil}" aria-label="${esc(f.name)} 골라 보기 끝내기">${esc(f.name)}${IC.x}</button>`:''}`,steps('mo','달',mi>0,mi<12,BY[k]&&mi!==moOf(k)),`<div class="wh" aria-hidden="true">${[...WK].map((c,i)=>`<span${i===6?' class="sun"':''}>${c}</span>`).join('')}</div><div class="mg">${W.map(w=>{const L=lanes(S,w,3),foot=w.some((o,i)=>o&&(L.more[i]||(f?f.at(o)&&f.tx(o):logsOn(o.k).length||B.some(b=>b.c==='td'&&b.s===o.k))));
-    return`<div class="wr" style="grid-template-rows:44px${' 20px'.repeat(L.n+(foot?1:0))}">${w.map((o,i)=>o?cell(o,i,L.more[i]):'').join('')}${L.out.map(strip).join('')}</div>`}).join('')}</div>${list?`<ul class="ls">${list}</ul>`:''}${more?totals(ds):''}`)}
-/* 달 합계. 왼쪽 우선순위 · 이번 주 · 취미, 오른쪽 매일. 막대는 할 날(횟수를 정한 것은 그달의 목표 횟수, 자유는 그달의 날) 가운데 한 만큼. 누르면 골라 보기 */
-function totals(ds){const len=ds.length,li=(id,name,n,u,x)=>`<li><button data-fl="${id}" aria-pressed="${fil===id}"><span>${esc(name)}</span><b>${n}<small>${esc(u)}</small></b>${x===undefined?'':`<i><i style="width:${(100*Math.min(1,x)).toFixed(1)}%"></i></i>`}</button></li>`;
-  const one=r=>{const s=store(r.k),h=ds.filter(o=>s[o.k]&&(!r.day||r.has(o)||r.num||r.own)),n=h.length;if(r.num){const v=h.reduce((a,o)=>a+(+s[o.k]||0),0);return li(r.k,r.name,n?num(r.sum?v:v/n,1):0,r.unit)}
-    const t=r.day?ds.filter(r.has).length:goal(r.k)?Math.round(goal(r.k)*len/7):len;const q=many(r)?sumOf(r,ds.map(o=>o.k)):n;return li(r.k,r.name,q,r.k!=='v'&&(r.day||goal(r.k))?'/'+t:unitOf(r),q/t)};
-  const has=r=>on(r)&&ds.some(o=>store(r.k)[o.k]||(r.day?r.has(o):o.k>=(r.from||''))),G=g=>group(g).filter(has).map(one).join(''),lo=LOGS.map(l=>[l,(lg.d[l.k]||[]).filter(x=>ds.includes(BY[x[0]])).length]).filter(x=>x[1]||fil==='l.'+x[0].k).map(([l,n])=>li('l.'+l.k,l.name,n,l.u)).join('');
-  return`<div class="tot">${[[G('p'),G('w'),lo],[G('d')]].map(c=>c.filter(Boolean)).filter(c=>c.length).map(c=>`<div>${c.map(x=>`<ul>${x}</ul>`).join('')}</div>`).join('')}</div>`}
-/* 1년: 항목마다 달 칸 하나, 많이 한 달일수록 진하게. 매일은 할 날 가운데 한 날, 이번 주는 목표 횟수 가운데 한 횟수, 취미는 가장 많은 달에 견주어 */
+  const cal=`<div class="wh" aria-hidden="true">${[...WK].map((c,i)=>`<span${i===6?' class="sun"':''}>${c}</span>`).join('')}</div><div class="mg">${W.map(w=>{const L=lanes(S,w,3),foot=w.some((o,i)=>o&&(L.more[i]||(f?f.at(o)&&f.tx(o):logsOn(o.k).length||B.some(b=>b.c==='td'&&b.s===o.k))));
+    return`<div class="wr" style="grid-template-rows:44px${' 20px'.repeat(L.n+(foot?1:0))}">${w.map((o,i)=>o?cell(o,i,L.more[i]):'').join('')}${L.out.map(strip).join('')}</div>`}).join('')}</div>${list?`<ul class="ls">${list}</ul>`:''}`;
+  return aside?card('moc',t,ctl,cal):`<section class="card moc" aria-label="한 달">${cal}</section>${totals(ds)}`}
+/* 달 합계: 그림 · 이름 · 수 · 막대. 막대는 할 날(횟수를 정한 것은 그달의 목표 횟수, 자유는 그달의 날) 가운데 한 만큼. 누르면 골라 보기. 우선순위와 이번 주는 머리의 고리에 있다 */
+function totals(ds){const len=ds.length,li=(id,o,name,n,u,x)=>`<li><button data-fl="${id}" aria-pressed="${fil===id}">${ico(o)}<span>${esc(name)}</span><b>${n}<small>${esc(u)}</small></b>${x===undefined?'':`<i><i style="width:${(100*Math.min(1,x)).toFixed(1)}%"></i></i>`}</button></li>`;
+  const one=r=>{const s=store(r.k),h=ds.filter(o=>s[o.k]&&(!r.day||r.has(o)||r.num||r.own)),n=h.length;if(r.num){const v=h.reduce((a,o)=>a+(+s[o.k]||0),0);return li(r.k,r,r.name,n?num(r.sum?v:v/n,1):0,r.unit)}
+    const t=r.day?ds.filter(r.has).length:goal(r.k)?Math.round(goal(r.k)*len/7):len;const q=many(r)?sumOf(r,ds.map(o=>o.k)):n;return li(r.k,r,r.name,q,r.day||goal(r.k)?'/'+t+(r.k==='v'?'시간':''):unitOf(r),q/t)};
+  const has=r=>on(r)&&ds.some(o=>store(r.k)[o.k]||(r.day?r.has(o):o.k>=(r.from||''))),G=g=>group(g).filter(has).map(one).join(''),numG=()=>[...group('p'),...group('w')].filter(r=>r.num&&has(r)).map(one).join(''),lo=LOGS.map(l=>[l,(lg.d[l.k]||[]).filter(x=>ds.includes(BY[x[0]])).length]).filter(x=>x[1]||fil==='l.'+x[0].k).map(([l,n])=>li('l.'+l.k,l,l.name,n,l.u)).join('');
+  const L=[numG(),G('d'),lo].filter(Boolean);return L.length?`<section class="card tot" aria-label="달 합계">${L.map(x=>`<ul>${x}</ul>`).join('')}</section>`:''}
 // 매일 할 일을 모두 한 날 수, 이어진 날 수(오늘은 아직 안 했어도 끊기지 않는다)
 function stamps(){const T=nowKey();let all=0,run=0;for(const o of ALL){if(o.k<START||o.k>T)continue;if(allDone(o.k)){all++;run++}else if(o.k<T)run=0}return{all,run}}
-function yearCard(){const k=nowKey(),tm=BY[k]?moOf(k):k<FIRST.k?0:13,sp=stamps();
-  const box=(ds,a,u,no)=>`<td>${no?'<i class="no"></i>':`<i style="--a:${a}%" title="${ds[0].m}월 ${u}"></i>`}<span class="sr">${ds[0].m}월 ${u}</span></td>`,shade=(n,t)=>n?Math.round(25+75*Math.min(1,n/Math.max(1,t))):0;
-  const cell=(r,ds)=>{const n=sumOf(r,ds.map(o=>o.k)),past=ds.filter(o=>o.k<=k&&o.k>=(r.from||'')),t=r.day?past.filter(r.has).length:past.length/7*(goal(r.k)||7);
-    return box(ds,shade(n,t),n+unitOf(r),!n&&(!past.length||r.day&&!t))};
-  const row=(name,cells,n,u)=>`<tr><th scope="row"><span>${esc(name)}</span></th>${cells}<td>${n}<small>${u}</small></td></tr>`;
-  const tr=r=>row(r.name,MONTHS.map(ds=>cell(r,ds)).join(''),sumOf(r,Object.keys(store(r.k))),unitOf(r));
-  const trL=l=>{const ns=MONTHS.map(ds=>(lg.d[l.k]||[]).filter(y=>ds.includes(BY[y[0]])).length),mx=Math.max(...ns);return row(l.name,MONTHS.map((ds,i)=>box(ds,shade(ns[i],mx),ns[i]+l.u,!ns[i]&&ds[0].k>k)).join(''),ns.reduce((a,b)=>a+b,0),l.u)};
-  const G=[...GS.map(g=>group(g).filter(r=>on(r)&&!r.old).map(tr)),LOGS.filter(l=>(lg.d[l.k]||[]).length).map(trL)].filter(g=>g.length);
-  return card('yrc',YEAR+'년',ib('data-find=""','찾기',IC.find),`<dl class="sums"><div><dt>매일 할 일을 다 한 날</dt><dd>${sp.all}<small>일</small></dd></div><div><dt>이어진 날</dt><dd>${sp.run}<small>일</small></dd></div></dl><table class="yr"><thead><tr><td></td>${MONTHS.map((d,i)=>`<th scope="col" class="${i===tm?'nw':i%3!==1||Math.abs(i-tm)<2?'mi':''}"><span>${d[0].m}</span></th>`).join('')}<td></td></tr></thead>${G.map(g=>`<tbody>${g.join('')}</tbody>`).join('')}</table>`)}
-function drawCal(){$('v-cal').innerHTML=`<div class="seg per" role="group" aria-label="기간">${Object.entries(PART).map(([p,t])=>`<button data-part="${p}" aria-pressed="${p===part}">${t}</button>`).join('')}</div><div class="rec p-${part}">${weekCard()}${monthCard(1)}${yearCard()}</div>`;slide($('v-cal'))}
+/* 1년. 작은 달력 열두 개: 하루가 점 하나이고, 할 일을 많이 한 날일수록 진하다. 달을 누르면 한 달로. 해가 바뀌기 전에는 2026년 12월부터 열두 달 */
+const yearMonths=()=>MONTHS.slice(nowKey()<DAYS[0].k?0:1).slice(0,12);
+function yearHead(){const M=yearMonths(),A=M[0][0];return[A.pre?`${YEAR-1}년 ${A.m}월 ~ ${YEAR}년 ${M[11][0].m}월`:YEAR+'년',ib('data-find=""','찾기',IC.find),M.flat()]}
+function yearCard(){const k=nowKey(),M=yearMonths(),sp=stamps(),mix=(n,t)=>Math.round(20+80*Math.min(1,n/Math.max(1,t)));
+  const dot=o=>{const pl=o.k>k?[]:duty(o),n=pl.filter(r=>store(r.k)[o.k]).length;return`<i${o.k===k?' class="nw"':pl.length?'':' class="fu"'}${n?` style="--a:${mix(n,pl.length)}%"`:''}></i>`};
+  const mini=ds=>`<li><button data-mi="${MONTHS.indexOf(ds)}" aria-label="${ds[0].pre?YEAR-1+'년 ':''}${ds[0].m}월"${ds.includes(BY[k])?' aria-current="date"':''}><b>${ds[0].m}월</b><span class="mc">${`<i class="gap" style="grid-column:span ${(ds[0].w+6)%7}"></i>`.repeat((ds[0].w+6)%7?1:0)}${ds.map(dot).join('')}</span></button></li>`;
+  const col=(ds,p,u,no)=>`<td${no?' class="no"':''}><i style="--h:${p}%" title="${ds[0].m}월 ${u}"></i><span class="sr">${ds[0].m}월 ${u}</span></td>`,pc=(n,t)=>n?Math.round(Math.max(20,100*Math.min(1,n/Math.max(1,t)))):0;
+  const cell=(r,ds)=>{const n=sumOf(r,ds.map(o=>o.k)),past=ds.filter(o=>o.k<=k&&o.k>=(r.from||'')),t=r.day?past.filter(r.has).length:past.length/7*(goal(r.k)||7);return col(ds,pc(n,t),n+unitOf(r),!n&&(!past.length||r.day&&!t))};
+  const row=(o,name,cells,n,u)=>`<tr><th scope="row"><span class="nmi">${ico(o)}<span>${esc(name)}</span></span></th>${cells}<td>${n}<small>${u}</small></td></tr>`,ks=M.flat().map(o=>o.k);
+  const tr=r=>row(r,r.name,M.map(ds=>cell(r,ds)).join(''),sumOf(r,ks),unitOf(r));
+  const trL=l=>{const ns=M.map(ds=>(lg.d[l.k]||[]).filter(y=>ds.includes(BY[y[0]])).length),mx=Math.max(...ns);return row(l,l.name,M.map((ds,i)=>col(ds,pc(ns[i],mx),ns[i]+l.u,!ns[i]&&ds[0].k>k)).join(''),ns.reduce((a,b)=>a+b,0),l.u)};
+  const G=[...GS.map(g=>group(g).filter(r=>on(r)&&!r.old).map(tr)),LOGS.filter(l=>(lg.d[l.k]||[]).some(y=>ks.includes(y[0]))).map(trL)].filter(g=>g.length);
+  const cal=`<ul class="yc">${M.map(mini).join('')}</ul><dl class="sums"><div><dt>다 한 날</dt><dd>${sp.all}<small>일</small></dd></div><div><dt>이어진 날</dt><dd>${sp.run}<small>일</small></dd></div></dl>`;
+  return`<section class="card" aria-label="1년">${cal}</section><section class="card" aria-label="항목별 1년"><table class="yr"><thead><tr><td></td>${M.map((d,i)=>`<th scope="col"${d.includes(BY[k])?' class="nw"':d[0].m%3===1?'':' class="mi"'}><span>${d[0].m}</span></th>`).join('')}<td></td></tr></thead>${G.map(g=>`<tbody>${g.join('')}</tbody>`).join('')}</table></section>`}
+/* 남색 머리: 기간과 그 기간의 목표 고리(우선순위 · 이번 주 묶음). 한 달에서는 누르면 달력에서 골라 본다 */
+const HEAD={w:weekHead,m:monthHead,y:yearHead};
+function goalCards(p,ds){const k=nowKey(),ks=ds.map(o=>o.k),L=[...group('p'),...group('w')].filter(r=>on(r)&&!r.num&&ks.some(x=>store(r.k)[x]||(r.day?r.has(BY[x]):x>=(r.from||''))));if(!L.length)return'';
+  return`<div class="gls" style="--n:${L.length<5?L.length:L.length<9?Math.ceil(L.length/2):4}">${L.map(r=>{const n=goalIn(r,ks)[0],g=goalIn(r,p==='y'?DAYS.map(o=>o.k):ks)[1],now=ks.includes(k)&&(!r.day||r.has(BY[k]))?amt(r,k):0,u=unitOf(r),x=`<span class="gr">${ring(n,Math.max(n,g||(p==='w'?7:ks.length)),now,p==='w')}${ico(r)}</span><b>${esc(r.name)}</b><small><b>${n}</b>${g?'/'+g:''}<wbr>${u}</small>`,lb=`${esc(r.name)}, ${g?`목표 ${g}${u} 가운데 `:''}${n}${u}`;
+    return p==='m'?`<button class="gc" data-g="${r.k}" data-fl="${r.k}" aria-pressed="${fil===r.k}" aria-label="${lb}">${x}</button>`:`<div class="gc" data-g="${r.k}" role="img" aria-label="${lb}">${x}</div>`}).join('')}</div>`}
+function drawCal(){const[t,ctl,ds]=HEAD[part]();
+  $('v-cal').innerHTML=`<section class="top rct" aria-label="${PART[part]} 목표"><div class="seg per" role="group" aria-label="기간">${Object.entries(PART).map(([x,n])=>`<button data-part="${x}" aria-pressed="${x===part}">${n}</button>`).join('')}</div><div class="hd"><h2>${t}</h2>${ctl}</div>${goalCards(part,ds)}</section><div class="rec">${part==='w'?weekCard()+(big.matches?monthCard(1):''):part==='m'?monthCard():yearCard()}</div>`;slide($('v-cal'))}
 function setWeek(k){const T=nowKey();wkA=BY[T]&&weekKeys(k).includes(T)?null:k;moI=null}
 // 그날이 든 주와 달을 함께
 function showWeek(k){setWeek(k);if(moOf(wkA||near(nowKey()))!==moOf(k))moI=moOf(k);draw()}
@@ -832,7 +858,8 @@ const TAP={
   wk({wk:n}){moveWeek(+n);refocus(`[data-wk="${n}"]`)},
   mo({mo:n}){moveMonth(+n);refocus(`[data-mo="${n}"]`)},
   // 고르면 달력이 보이게 올라간다
-  fl({fl}){fil=fil===fl?'':fl;refresh(`.tot [data-fl="${fl}"]`);const c=$('v-cal').querySelector('.moc');if(fil&&c.getBoundingClientRect().top<0)c.scrollIntoView()},
+  mi({mi}){moI=+mi;part='m';refresh('[data-part="m"]');scrollTo(0,0)},
+  fl({fl}){fil=fil===fl?'':fl;refresh(`[data-fl="${fl}"]:not(.chip)`);const c=$('v-cal').querySelector('.moc');if(fil&&c.getBoundingClientRect().top<0)c.scrollIntoView()},
   // 적는 창 안
   sg({sg,v}){const was=formG();F[sg]=v;if(formG()!==was)F.a=slot();hold();refresh(`[data-sg="${sg}"][data-v="${v}"]`)},
   wd({wd}){F.wd=F.wd.includes(wd)?(F.wd.length>1?F.wd.replace(wd,''):F.wd):F.wd+wd;hold();refresh(`[data-wd="${wd}"]`)},
@@ -946,14 +973,14 @@ const LINK={
 /* 화면 전환 */
 const VIEWS=['today','cal','plan','set'],DRAW={today:drawToday,cal:drawCal,plan:drawPlan,set:drawSet};
 const cur=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
-// 휴대폰 위쪽 막대의 색: 오늘은 남색 머리와, 나머지는 바탕과 같게
-const tint=()=>document.querySelectorAll('[name=theme-color]').forEach(m=>{m.content=cur()==='today'&&!wide.matches?'#283c7b':m.dataset.bg});
+// 휴대폰 위쪽 막대의 색: 오늘과 기록은 남색 머리와, 나머지는 바탕과 같게
+const tint=()=>document.querySelectorAll('[name=theme-color]').forEach(m=>{m.content=/^(today|cal)$/.test(cur())&&!wide.matches?'#283c7b':m.dataset.bg});
 function draw(){DRAW[cur()]()}
 function route(){const v=cur();for(const x of VIEWS){const s=$('v-'+x);s.hidden=x!==v;if(x!==v)s.textContent=''}
   for(const a of $('tabs').children)a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   tint();draw();scrollTo(0,0)}
 addEventListener('hashchange',()=>{takeKey();route()});
-wide.addEventListener('change',()=>{tint();if(!typing())draw()});
+for(const q of[wide,big])q.addEventListener('change',()=>{tint();if(!typing())draw()});
 document.addEventListener('keydown',e=>{if(sheets.length&&e.key==='Escape')closeSheet()});
 // 다시 볼 때 · 다른 탭에서 바뀐 때 · 인터넷이 돌아온 때 · 1분마다. 저절로 체크는 연결한 기기면 저장소와 맞춘 뒤에(talk) 한다
 const linked=()=>cl.key&&!cl.bad,see=()=>document.visibilityState==='visible';
