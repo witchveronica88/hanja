@@ -97,11 +97,12 @@ h2>span:first-child{white-space:nowrap}
 .tq .nm>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:calc(100% - 4px);white-space:normal}.tq .it{width:28px;height:28px}
 .tq .ck{width:100%;max-width:80px;height:calc(var(--c) + 8px);margin:0}
 .tq .ck i{width:var(--c);height:var(--c);background:var(--sf2);box-shadow:none;font-size:var(--fs-xl)}.tq .ck i svg{width:50%;height:50%;opacity:var(--dim,.5)}
-.tq .ck[aria-pressed=true] i{background:var(--today);color:var(--ontoday)}.tq .ck[aria-pressed=true] i svg{opacity:1}
+/* 금색 체크는 흰 카드 · 남색 카드 · 어두운 화면에서 모두 같은 색 */
+.tq .ck[aria-pressed=true] i{background:#dfae4c;color:var(--ontoday)}.tq .r:is(.new,.up) .ck i{animation-name:pop}@keyframes pop{from{transform:scale(1.4)}}.tq .ck[aria-pressed=true] i svg{opacity:1}
 .tq .ck i.sm{font-size:var(--fs-s);letter-spacing:-.04em}
 @container(min-width:352px){.tq .nm{font-size:var(--fs-m);line-height:24px}.tq .it{width:32px;height:32px}}
 /* 한 것과 오늘 안 해도 되는 것은 그림과 이름이 흐려져, 남은 것과 금색 체크가 눈에 띈다 */
-.tq :is(.on,.rest,.off) .it{opacity:var(--gone,.28)}.tq .pr{--gone:.4}.tq :is(.rest,.off) .ck i{opacity:.5}
+.tq :is(.on,.rest,.off) .it{opacity:var(--gone,.14)}.tq .pr{--gone:.2}.tq :is(.rest,.off) .ck i{opacity:.5}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
 .ad{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;color:var(--mute)}.ad svg{width:24px;height:24px;padding:2px}
 
