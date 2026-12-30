@@ -269,7 +269,7 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
   body:not([data-net=ok]) #setTab::after{left:auto;right:8px}
   main{max-width:1328px;margin:0 auto;padding:24px 32px 32px}
   .card,details.card>summary+.dbody{padding-inline:24px}.card{padding-block:24px}.tdo>.card{padding-block:12px}summary{padding-inline:24px}
-  /* 머리 아래 왼쪽은 할 일 · 매일 · 이번 주, 오른쪽은 한 주 표 */
+  /* 세로로 놓은 태블릿: 머리 아래 왼쪽은 할 일 · 매일 · 이번 주, 오른쪽은 한 주 표 */
   .now{grid-template:auto auto 1fr/repeat(2,minmax(0,1fr));align-items:start}.now>.top{grid-column:1/-1}.now>.wkc{grid-area:2/2/4}
   .top{gap:24px;margin:0;padding:24px 32px;border-radius:16px}.hd{justify-content:flex-start;gap:16px}
   .rks{grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px}
@@ -278,6 +278,8 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
   .year{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin:0 auto}
 }
 @media(min-width:1000px){.per{display:none}.rec.rec{max-width:none;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.rec.rec>*{display:block}.yrc{grid-column:1/-1}}
+/* 가로로 놓은 태블릿과 컴퓨터: 첫 화면에 매일이 다 보이게 왼쪽 위에 두고 화면을 내려도 따라온다. 오른쪽은 할 일과 한 주 표 */
+@media(min-width:1000px){.now>.c2{grid-area:2/1/4;position:sticky;top:24px}.now>.tdo{grid-area:2/2}.now>.wkc{grid-area:3/2}}
 @media(min-width:1200px){.rks{--s:96px}.rks .r{min-height:96px}}
 @media(min-width:1280px){.rec.rec{grid-template-columns:420px minmax(0,1fr) minmax(0,1fr)}.yrc{grid-column:auto}}
 /* 태블릿과 아주 좁은 휴대폰: 고리가 위, 이름은 그 아래 가운데, 화살표는 이름 양옆 */
