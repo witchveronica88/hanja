@@ -11,15 +11,15 @@
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <script src="share.js" defer></script>
 <style>
-/* 밝은 바탕에 항목을 카드 한 장씩 놓고, 강조하는 항목(우선순위)만 남색 카드로 한다. 오늘은 하루 기준이라 동그라미 하나, 기록은 기간 기준이라 목표만큼 나눈 고리다
-   색은 뜻으로만 쓴다: 남색 카드 = 강조, 남색 고리와 점(머리 위에서는 흰색) = 그동안 한 것, 금색 = 오늘, 빨강 = 쉬는 날과 지난 것. 남은 일은 굵게, 끝낸 일은 흐리게
+/* 밝은 바탕에 항목을 카드 한 장씩 놓는다. 카드의 색은 했는지만 나타낸다: 파란 카드 = 아직 안 한 것, 흰 카드 = 한 것과 오늘 안 해도 되는 것. 오늘은 하루 기준이라 동그라미 하나, 기록은 기간 기준이라 목표만큼 나눈 고리다
+   색은 뜻으로만 쓴다: 남색 고리와 점(머리 위에서는 흰색) = 그동안 한 것, 금색 = 오늘, 빨강 = 쉬는 날과 지난 것. 남은 일은 굵게, 끝낸 일은 흐리게
    글자는 다섯 단계(20·18·16·14·12)에 굵기 두 가지. 여백은 4·8·12·16·24·32 */
 :root{color-scheme:light dark;
   --gut:16px;--fs-xl:20px;--fs-l:18px;--fs-m:16px;--fs-s:14px;--fs-xs:12px;--sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
   --bg:light-dark(#eef1f8,#0b1020);--sf:light-dark(#fff,#161f38);--sf2:light-dark(#edf0f7,#242f4f);--ink:light-dark(#16203f,#eef2fb);--mute:light-dark(#56617f,#a0acc8);--line:light-dark(#e4e8f1,#2a3556);--off:light-dark(#dde3ef,#303c61);--dot:light-dark(#c5cddd,#46547f);--ring:light-dark(#8390ad,#7f8eb5);
   --fill:light-dark(#2b3f74,#b7c6ea);--onfill:light-dark(#fff,#121a30);--today:light-dark(#dfae4c,#e3c07e);--ontoday:#16203f;--now:light-dark(#83601a,#e3c07e);--band:light-dark(#fbf6ea,#ffffff0d);--hol:light-dark(#b23a26,#ff9f89)}
-/* 남색 위의 색: 기록의 머리와 강조하는 카드 */
-.top,.tq .pr{--dim:.7;--ink:#fff;--mute:#c3cee9;--off:#ffffff2e;--fill:#fff;--today:#ecc987;--now:#ecc987;--sf2:#ffffff21;--cd:#ffffff1a;color:var(--ink)}
+/* 남색 위의 색: 기록의 머리와 아직 안 한 카드 */
+.top,.tq .r:not(.on,.rest,.off){--ink:#fff;--mute:#c3cee9;--off:#ffffff2e;--fill:#fff;--today:#ecc987;--now:#ecc987;--sf2:#ffffff21;--cd:#ffffff1a;color:var(--ink)}
 .top{background:#3650a0 radial-gradient(120% 130% at 85% 0,#3650a0 0,#22336a 42%,#16203f 100%)}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -95,17 +95,17 @@ h2>span:first-child{white-space:nowrap}
 .tqs{--gap:8px;display:grid;grid-auto-rows:1fr;gap:var(--gap)}
 .tq{container-type:inline-size;display:grid;grid-template:minmax(12px,1fr) auto auto minmax(12px,1fr)/repeat(var(--n),minmax(0,1fr));column-gap:var(--gap)}
 .tq .r{--c:clamp(40px,(100cqi - 32px)*.156,56px);--i:28px;display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;border-radius:12px;background:var(--sf)}
-.tq .pr{background:linear-gradient(160deg,#3a54a6,#22336a)}
+.tq .r:not(.on,.rest,.off){background:#324b9a}
 .tq .nm{grid-row:2;display:grid;justify-items:center;align-content:start;gap:8px;width:100%;font-size:var(--fs-s);line-height:20px;text-align:center}
 .tq .nm>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:calc(100% - 4px);white-space:normal}.tq .it{width:var(--i);height:var(--i)}
 .tq .ck{grid-row:3;width:100%;max-width:96px;height:calc(var(--c) + 8px);margin:clamp(4px,2svh - 4px,16px) 0 0}
-.tq .ck i{width:var(--c);height:var(--c);background:var(--sf2);box-shadow:none;font-size:var(--fs-xl)}.tq .ck i svg{width:50%;height:50%;opacity:var(--dim,.5)}
-/* 금색 체크는 흰 카드 · 남색 카드 · 어두운 화면에서 모두 같은 색 */
+.tq .ck i{width:var(--c);height:var(--c);background:var(--sf2);box-shadow:none;font-size:var(--fs-xl)}.tq .ck i svg{width:50%;height:50%}.tq .ck[aria-pressed=false] i{box-shadow:inset 0 0 0 2px #ffffff8c;background:none}
+/* 금색 체크는 밝은 화면과 어두운 화면에서 같은 색. 안 한 것은 빈 동그라미 */
 .tq .ck[aria-pressed=true] i{background:#dfae4c;color:var(--ontoday)}.tq .r:is(.new,.up) .ck i{animation-name:pop}@keyframes pop{from{transform:scale(1.4)}}.tq .ck[aria-pressed=true] i svg{opacity:1}
 .tq .ck i.sm{font-size:var(--fs-s);letter-spacing:-.04em}
 @container(min-width:352px){.tq .r{--i:36px}.tq .nm{font-size:var(--fs-m);line-height:24px}}
-/* 한 것과 오늘 안 해도 되는 것은 그림과 이름이 흐려져, 남은 것과 금색 체크가 눈에 띈다 */
-.tq :is(.on,.rest,.off) .it{opacity:var(--gone,.14)}.tq .pr{--gone:.2}.tq :is(.rest,.off) .ck i{opacity:.5}
+/* 한 것과 오늘 안 해도 되는 것은 그림과 이름이 흐려진다 */
+.tq :is(.on,.rest,.off) .it{opacity:.14}.tq :is(.rest,.off) .ck i{box-shadow:none;background:var(--sf2);opacity:.6}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
 .ad{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;color:var(--mute)}.ad svg{width:24px;height:24px;padding:2px}
 
@@ -206,7 +206,7 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
 
 /* 설정 */
 .cap{margin-top:24px;color:var(--mute);font-size:var(--fs-s);font-weight:400}#itBox{margin-top:8px}
-.items .nm{min-height:48px;gap:12px;font-weight:400}.items .nm small{margin-left:auto}.items .it{width:32px;height:32px;padding:6px;border-radius:8px;background:var(--sf2);color:var(--fill)}.items .pr .it{background:#2b3f74;color:#fff}
+.items .nm{min-height:48px;gap:12px;font-weight:400}.items .nm small{margin-left:auto}.items .it{width:32px;height:32px;padding:6px;border-radius:8px;background:var(--sf2);color:var(--fill)}
 .sw{flex:none;display:grid;place-items:center;width:52px;height:44px;margin:0 -4px 0 8px}
 .sw i{width:44px;height:24px;padding:4px;border-radius:12px;background:var(--ring)}.sw i::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:light-dark(#fff,#161f36);transition:transform .15s}
 .sw[aria-checked=true] i{background:var(--fill)}.sw[aria-checked=true] i::before{transform:translateX(20px)}
@@ -364,8 +364,8 @@ const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 �
   '07-17':'제헌절','07-19':'대체공휴일','08-15':'광복절','08-16':'대체공휴일',
   '09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-03':'개천절','10-04':'대체공휴일',
   '10-09':'한글날','10-11':'대체공휴일','12-25':'성탄절','12-27':'대체공휴일'};
-/* 약속은 구글 캘린더에 적고, 여기에는 되풀이하는 것과 할 일만 둔다. 묶음으로 나누지 않고 한곳에 놓는다. 강조하는 것(top)이 앞이고, 다음이 날마다 하는 것(DAILY), 횟수로 하는 것(WEEKLY)이다. 이름 · 차례 · 그림은 모든 화면이 같다.
-   k는 기록에 남는 이름이라 바꾸지 않는다. top: 강조하는 우선순위(화면에서 바꾸면 ad.it의 p가 앞선다), at: 차례, has: 그날 할 일인지, rule: 항목 창에 보이는 양, fix: 화면에서 주기를 바꾸지 않는 것(목표 진도와 이어져 있다) */
+/* 약속은 구글 캘린더에 적고, 여기에는 되풀이하는 것과 할 일만 둔다. 묶음으로 나누지 않고 한곳에 놓는다. 우선순위(top)가 앞이고, 다음이 날마다 하는 것(DAILY), 횟수로 하는 것(WEEKLY)이다. 이름 · 차례 · 그림은 모든 화면이 같다.
+   k는 기록에 남는 이름이라 바꾸지 않는다. top: 우선순위(화면에서 바꾸면 ad.it의 p가 앞선다), at: 차례, has: 그날 할 일인지, rule: 항목 창에 보이는 양, fix: 화면에서 주기를 바꾸지 않는 것(목표 진도와 이어져 있다) */
 const DAILY=[
   {k:'h',name:'한자',url:'../',rule:`평일 ${HANJA_DAY}자`,fix:1,has:o=>o.work&&o.k>=START},
   {k:'en',sw:'sp',name:'영어',old:1,has:o=>o.k>=START&&o.k<SP_START},
@@ -477,7 +477,7 @@ function build(){const mk=(r,base,o)=>{const x=J(ad.it[r.k]||''),g=Array.isArray
 const itemOf=k=>allI.find(r=>r.k===k);
 fresh();
 const on=r=>!st.off[r.sw||r.k];
-// 차례: p 강조하는 것(우선순위) → d 할 날이 있는 것 → w 틈날 때 몇 번 하는 것. 화면에는 나누지 않고 이어서 놓는다(inOrder)
+// 차례: p 우선순위 → d 할 날이 있는 것 → w 틈날 때 몇 번 하는 것. 화면에는 나누지 않고 이어서 놓는다(inOrder)
 const GS=['p','d','w'],grp=r=>r.top?'p':r.day?'d':'w',group=g=>allI.filter(r=>grp(r)===g),inOrder=()=>GS.flatMap(group);
 const goal=k=>Math.min(7,Math.max(0,Math.round(+(st.wk[k]??WEEKLY.find(r=>r.k===k)?.n??1))||0)); // 0이면 자유: 횟수를 정하지 않고 한 것만 남긴다
 // 하루에 여러 번 셀 수 있는 것: 벨리(시간)와 횟수로 하는 것(헬스장 · 골프). 누를 때마다 하나씩 늘고 빨리 두 번 누르면 0이 된다 (st.d.v[날짜] = 시간). 나머지는 한 날만 센다(퀴즈는 횟수로 바꿔도 하루에 한 번이다)
@@ -584,7 +584,7 @@ const ring=(n,t,now,cut)=>{const u=100/t,l=t>1?Math.max(.01,u-6):100;
 function line(r,k,{dt='',say='',dis,off,rest,url=r.url,tile}){const v=store(r.k)[k],n=many(r)?amt(r,k):0,go=url&&!off,nt=r.num&&v?num(v,1):'',tx=nt?nt+esc(r.unit):dt,sm=tx?`<small>${tx}</small>`:'';
   const x=tile?`${ico(r)}<span>${esc(r.name)}</span>`:`<span>${esc(r.name)}</span>${go?IC.go:''}${sm}`,nm=go?`<a class="nm" href="${esc(url)}">${x}</a>`:`<div class="nm">${x}</div>`;
   const ck=off?`<span class="ck" role="img" aria-label="${esc(r.name+say)}"><i></i></span>`:`<button class="ck" ${dayAttr(r,k)} aria-pressed="${!!v}" aria-label="${esc(r.name+(r.num&&v?' '+num(v)+r.unit:n?` ${n}${unitOf(r)}`:'')+say)}"${dis?' disabled':''}><i${tile&&nt.length>2?' class="sm"':''}>${tile&&nt?nt:n>1?n:IC.check}</i></button>`;
-  return`<div class="r${tile&&r.top?' pr':''}${v?' on':''}${off?' off':''}${rest?' rest':''}${popC(r,k)}">${tile?nm+ck:ck+nm}</div>`}
+  return`<div class="r${v?' on':''}${off?' off':''}${rest?' rest':''}${popC(r,k)}">${tile?nm+ck:ck+nm}</div>`}
 // 할 일 한 줄. 화면에서 넣은 것은 이름을 누르면 고친다. win: 그날 창이라 날짜를 붙이지 않는다
 function todoRow(t,k,win){const own=!t.name,fin=own?t.f:st.td[t.id],n=own?t.n:t.name,dt=win?'':own?(!t.d?'':t.d===k?'오늘':md(t.d)):t.dt,x=`<span>${esc(n)}</span>${dt?`<small>${dt}</small>`:''}`;
   return`<div class="r t${fin?' on':own&&t.d&&t.d<k?' over':''}"><button class="ck sq" data-${own?'to':'td'}="${t.id}" aria-pressed="${!!fin}" aria-label="${esc(n)}"><i>${IC.check}</i></button>${own?`<button class="nm" data-te="${t.id}">${x}</button>`:`<div class="nm">${x}</div>`}</div>`}
@@ -593,7 +593,7 @@ const kinds=L=>L.filter((l,i)=>L.findIndex(x=>x.k===l.k)===i); // 같은 취미�
 const wide=matchMedia('(min-width:800px)'); // 태블릿과 컴퓨터
 const broad=matchMedia('(min-width:800px) and (min-aspect-ratio:13/10) and (max-height:1020px)'); // 높이보다 폭이 넉넉한 화면: 오늘의 카드를 두 줄로
 
-/* 오늘: 날짜와 항목이 첫 화면을 꽉 채우고(.one), 내리면 할 일. 항목은 묶음과 제목 없이 한곳에 세로 카드 한 장씩 놓고, 강조하는 것만 남색 카드다. 카드에는 그림 · 이름 · 체크만 있다. 오늘 한 것만 보이고, 이번 주에 얼마나 했는지는 기록에 있다 */
+/* 오늘: 날짜와 항목이 첫 화면을 꽉 채우고(.one), 내리면 할 일. 항목은 묶음과 제목 없이 한곳에 세로 카드 한 장씩 놓고, 안 한 것은 파란 카드, 한 것은 금색 체크가 있는 흰 카드다. 카드에는 그림 · 이름 · 체크만 있다. 오늘 한 것만 보이고, 이번 주에 얼마나 했는지는 기록에 있다 */
 let popK=''; // 방금 누른 칸. 앞에 +가 붙으면 이미 한 것에 하나를 더한 칸
 const popC=(r,k)=>popK===r.k+k?' new':popK==='+'+r.k+k?' up':'';
 function hero(o){const x=nextEx(o.k);
@@ -735,7 +735,7 @@ function drawPlan(){
 }
 
 /* 설정: 항목(보일 것 고르기, 이름을 누르면 고치기) · 기기 연결 · 백업 */
-function itemsHTML(){const R=r=>`<div class="r${r.top?' pr':''}"><button class="nm" data-it="${r.k}">${ico(r)}<span>${esc(r.name)}</span><small>${ruleTx(r)}</small></button><button class="sw" role="switch" data-pk="${r.k}" aria-checked="${!!on(r)}" aria-label="${esc(r.name)}"><i></i></button></div>`;
+function itemsHTML(){const R=r=>`<div class="r"><button class="nm" data-it="${r.k}">${ico(r)}<span>${esc(r.name)}</span><small>${ruleTx(r)}</small></button><button class="sw" role="switch" data-pk="${r.k}" aria-checked="${!!on(r)}" aria-label="${esc(r.name)}"><i></i></button></div>`;
   return inOrder().filter(r=>!r.old).map(R).join('')}
 function drawSet(){if(!$('itBox'))$('v-set').innerHTML=`<div class="set"><div>${card('items','항목',plusBtn('it'),'<div id="itBox"></div>')}</div><div><section class="card link" id="lkBox"></section>
     <details class="card" id="bk"><summary>백업</summary><div class="dbody"><div class="two"><button class="btn" data-x="bout">백업 코드 만들기</button><button class="btn" data-x="bin">코드로 불러오기</button></div><div id="bkBox"></div></div></details></div></div>`;
@@ -785,7 +785,7 @@ const FORM={
       +(own?fld('그림',`<div class="pics" role="group" aria-label="그림">${PICS.map(([p,n])=>`<button type="button" data-pic="${p}" aria-pressed="${F.i===p}" aria-label="${n||'별'}">${ico(p)}</button>`).join('')}</div>`,1):'')
       +(F.fix?'':fld('주기',seg('g',[['d','매일'],['w','요일'],['n','횟수']],'주기'),1)
         +(F.g==='w'?`<div class="seg wd" role="group" aria-label="요일">${[...WK].map(c=>{const n=WD.indexOf(c);return`<button type="button" data-wd="${n}" aria-pressed="${F.wd.includes(n)}">${c}</button>`}).join('')}</div>`:F.g==='n'?`<div class="step"><button type="button" data-st="-1" aria-label="횟수 줄이기"${F.c<1?' disabled':''}>${IC.dn}</button><span>${F.c?`일주일에 ${F.c}번`:'자유'}</span><button type="button" data-st="1" aria-label="횟수 늘리기"${F.c>6?' disabled':''}>${IC.up}</button></div>`:''))
-      +fld('강조 색',seg('p',[['1','있음'],['','없음']],'강조 색'),1)
+      +fld('우선순위',seg('p',[['1','있음'],['','없음']],'우선순위'),1)
       +`<details class="more"${F.open?' open':''}><summary>세부 설정</summary><div>${own?fld('기록 방식',seg('v',[['','체크'],['1','숫자']],'기록 방식'),1)+(F.v?`<div class="two">${fld('단위',inp('m','maxlength="4"'))}${fld('달 통계',seg('s',[['','평균'],['1','합계']],'달 통계'),1)}</div>`:'')+fld('사이트 주소',inp('u','inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300"')):''}
         ${fld('순서',`<select class="inp" data-f="a"><option value="">맨 앞</option>${peers().map(r=>`<option value="${r.k}"${F.a===r.k?' selected':''}>${esc(r.name)} 다음</option>`).join('')}</select>`)}</div></details>`},
   nu:()=>fld(label(dayOf(F.k)),`<span class="nin">${inp('n','data-first inputmode="decimal" maxlength="9" pattern="-?[0-9]+([.][0-9]+)?"')}<b>${esc(itemOf(F.id).unit)}</b></span>`)};
