@@ -100,7 +100,8 @@ h2>span:first-child{white-space:nowrap}
 .tq .ck[aria-pressed=true] i{background:var(--today);color:var(--ontoday)}.tq .ck[aria-pressed=true] i svg{opacity:1}
 .tq .ck i.sm{font-size:var(--fs-s);letter-spacing:-.04em}
 @container(min-width:352px){.tq .nm{font-size:var(--fs-m);line-height:24px}.tq .it{width:32px;height:32px}}
-.tq .pr:not(.rest,.off) .nm{color:var(--ink);font-weight:700}
+/* 한 것과 오늘 안 해도 되는 것은 그림과 이름이 흐려져, 남은 것과 금색 체크가 눈에 띈다 */
+.tq :is(.on,.rest,.off) .it{opacity:var(--gone,.28)}.tq .pr{--gone:.4}.tq :is(.rest,.off) .ck i{opacity:.5}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
 .ad{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;color:var(--mute)}.ad svg{width:24px;height:24px;padding:2px}
 
