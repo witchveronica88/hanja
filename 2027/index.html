@@ -82,25 +82,28 @@ h2>span:first-child{white-space:nowrap}
 /* 오늘 */
 .now,.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start}
 .now{gap:16px}.note+.now{margin-top:32px}
+/* 첫 화면(.one)은 날짜와 항목 카드로 꽉 채우고, 할 일은 그 아래로 내려야 보인다. --use: 메뉴와 위아래 여백이 쓰는 높이 */
+.one{--use:calc(92px + env(safe-area-inset-bottom));display:grid;grid-template:auto 1fr/minmax(0,1fr);gap:16px;min-height:calc(100vh - var(--use));min-height:calc(100svh - var(--use))}
 /* 기록의 남색 머리. 휴대폰에서는 화면 위와 양옆에 붙는다 */
 .top{display:grid;gap:16px;margin:-16px calc(-1*var(--gut)) 0;padding:16px var(--gut) 24px;border-radius:0 0 16px 16px}
 .hd{display:flex;align-items:baseline;justify-content:space-between;gap:12px;white-space:nowrap}
 .hd h2{justify-content:flex-start;font-size:var(--fs-xl)}:is(.hd h2,.pt)>span{font-weight:400}
 .hd p,.ev{color:var(--mute);font-size:var(--fs-s)}.hd b{color:var(--now)}
 .tdo{padding-block:8px}
-/* 세로 카드(.tq): 항목마다 한 장. 그림과 이름 · 체크의 두 줄을 옆 카드와 같이 써서(subgrid) 이름이 두 줄이 되어도 체크의 높이가 같다. 한 줄(.tq)마다 폭을 꽉 채운다. --c: 체크 동그라미의 지름, --n: 그 줄에 놓는 수 */
-.tqs{--gap:8px;display:grid;gap:var(--gap)}
-.tq{--c:44px;container-type:inline-size;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--gap)}
-.tq .r{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:4px;align-items:start;justify-items:center;padding:16px 0 12px;border-radius:12px;background:var(--sf)}
+/* 세로 카드(.tq): 항목마다 한 장. 카드가 길어져도 그림 · 이름 · 체크가 가운데 모이고 남는 높이는 위아래 여백이 된다. 이름과 체크의 줄을 옆 카드와 같이 써서(subgrid) 이름이 두 줄이 되어도 체크의 높이가 같다
+   한 줄(.tq)마다 폭을 꽉 채운다. --c: 체크 동그라미의 지름, --i: 그림의 크기, --n: 그 줄에 놓는 수 */
+.tqs{--gap:8px;display:grid;grid-auto-rows:1fr;gap:var(--gap)}
+.tq{container-type:inline-size;display:grid;grid-template:minmax(12px,1fr) auto auto minmax(12px,1fr)/repeat(var(--n),minmax(0,1fr));column-gap:var(--gap)}
+.tq .r{--c:clamp(40px,(100cqi - 32px)*.156,56px);--i:28px;display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;border-radius:12px;background:var(--sf)}
 .tq .pr{background:linear-gradient(160deg,#3a54a6,#22336a)}
-.tq .nm{display:grid;justify-items:center;align-content:start;gap:4px;width:100%;font-size:var(--fs-s);line-height:20px;text-align:center}
-.tq .nm>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:calc(100% - 4px);white-space:normal}.tq .it{width:28px;height:28px}
-.tq .ck{width:100%;max-width:80px;height:calc(var(--c) + 8px);margin:0}
+.tq .nm{grid-row:2;display:grid;justify-items:center;align-content:start;gap:8px;width:100%;font-size:var(--fs-s);line-height:20px;text-align:center}
+.tq .nm>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:calc(100% - 4px);white-space:normal}.tq .it{width:var(--i);height:var(--i)}
+.tq .ck{grid-row:3;width:100%;max-width:96px;height:calc(var(--c) + 8px);margin:clamp(4px,2svh - 4px,16px) 0 0}
 .tq .ck i{width:var(--c);height:var(--c);background:var(--sf2);box-shadow:none;font-size:var(--fs-xl)}.tq .ck i svg{width:50%;height:50%;opacity:var(--dim,.5)}
 /* 금색 체크는 흰 카드 · 남색 카드 · 어두운 화면에서 모두 같은 색 */
 .tq .ck[aria-pressed=true] i{background:#dfae4c;color:var(--ontoday)}.tq .r:is(.new,.up) .ck i{animation-name:pop}@keyframes pop{from{transform:scale(1.4)}}.tq .ck[aria-pressed=true] i svg{opacity:1}
 .tq .ck i.sm{font-size:var(--fs-s);letter-spacing:-.04em}
-@container(min-width:352px){.tq .nm{font-size:var(--fs-m);line-height:24px}.tq .it{width:32px;height:32px}}
+@container(min-width:352px){.tq .r{--i:36px}.tq .nm{font-size:var(--fs-m);line-height:24px}}
 /* 한 것과 오늘 안 해도 되는 것은 그림과 이름이 흐려져, 남은 것과 금색 체크가 눈에 띈다 */
 .tq :is(.on,.rest,.off) .it{opacity:var(--gone,.14)}.tq .pr{--gone:.2}.tq :is(.rest,.off) .ck i{opacity:.5}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
@@ -253,7 +256,7 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
   body:not([data-net=ok]) #setTab::after{left:auto;right:8px}
   main{max-width:1328px;margin:0 auto;padding:24px 32px 32px}
   .card,details.card>summary+.dbody{padding-inline:24px}.card{padding-block:24px}.tdo{padding-block:12px}summary{padding-inline:24px}
-  .now{gap:24px}.tqs{--gap:12px}.tq{--c:56px}.tq .r{row-gap:12px;padding:24px 0 20px}.tq .nm{gap:8px;font-size:var(--fs-l)}.tq .it{width:36px;height:36px}
+  .now,.one{gap:24px}.one{--use:108px}.tqs{--gap:12px}.tq .r{--c:56px;--i:36px}.tq .nm{font-size:var(--fs-l)}
   .top{gap:24px;margin:0;padding:24px 32px;border-radius:16px}.hd{justify-content:flex-start;gap:16px}
   .tdo .r,.tdo .nm{min-height:48px}
   .rec,.year,.set,.year>div,.set>div{gap:24px}
@@ -262,10 +265,12 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
   .year{grid-template-columns:repeat(2,minmax(0,1fr))}.set{grid-template-columns:repeat(2,minmax(0,1fr));max-width:960px;margin:0 auto}
 }
 @media(min-width:1000px){.rec{grid-template-columns:repeat(2,minmax(0,1fr))}.yc{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(min-width:1000px){.top{grid-template-columns:200px minmax(0,1fr);align-items:center;padding-block:16px}.gls{gap:12px}.tq{--c:64px}.tq .it{width:40px;height:40px}
+@media(min-width:1000px){.top{grid-template-columns:200px minmax(0,1fr);align-items:center;padding-block:16px}.gls{gap:12px}
   .rct{grid-template-columns:240px minmax(0,1fr);gap:12px 32px}.rct .per{grid-area:1/1;align-self:end}.rct .hd{grid-area:2/1;align-self:start;align-items:flex-start}.rct .hd .mv{margin-left:-12px}.rct .hd>.ib{margin-left:-12px}.rct .gls{grid-area:1/2/3}}
 /* 높이가 낮은 컴퓨터 화면에서도 오늘 것이 한 화면에 */
-@media(min-width:1000px) and (max-height:799px){main{padding-top:16px}.now{gap:16px}.top{padding-block:12px}.tq{--c:56px}.tq .r{row-gap:8px;padding:16px 0 12px}}
+@media(min-width:1000px) and (max-height:799px){main{padding-top:16px}.now,.one{gap:16px}.one{--use:92px}.top{padding-block:12px}}
+/* 높이가 넉넉한 태블릿과 컴퓨터에서는 카드 안을 크게 */
+@media(min-width:800px) and (min-height:640px){.tq .r{--c:80px;--i:56px}.tq .nm{gap:12px;font-size:var(--fs-xl);line-height:28px}.tq .ck i{font-size:28px}.tq .ck i.sm{font-size:var(--fs-l)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -586,13 +591,14 @@ function todoRow(t,k,win){const own=!t.name,fin=own?t.f:st.td[t.id],n=own?t.n:t.
 const todoRows=(L,k,win)=>L.map(t=>todoRow(t,k,win)).join('');
 const kinds=L=>L.filter((l,i)=>L.findIndex(x=>x.k===l.k)===i); // 같은 취미는 한 번만
 const wide=matchMedia('(min-width:800px)'); // 태블릿과 컴퓨터
+const broad=matchMedia('(min-width:800px) and (min-aspect-ratio:13/10) and (max-height:1020px)'); // 높이보다 폭이 넉넉한 화면: 오늘의 카드를 두 줄로
 
-/* 오늘: 날짜 → 항목 → 할 일. 항목은 묶음과 제목 없이 한곳에 세로 카드 한 장씩 놓고, 강조하는 것만 남색 카드다. 카드에는 그림 · 이름 · 체크만 있다. 오늘 한 것만 보이고, 이번 주에 얼마나 했는지는 기록에 있다 */
+/* 오늘: 날짜와 항목이 첫 화면을 꽉 채우고(.one), 내리면 할 일. 항목은 묶음과 제목 없이 한곳에 세로 카드 한 장씩 놓고, 강조하는 것만 남색 카드다. 카드에는 그림 · 이름 · 체크만 있다. 오늘 한 것만 보이고, 이번 주에 얼마나 했는지는 기록에 있다 */
 let popK=''; // 방금 누른 칸. 앞에 +가 붙으면 이미 한 것에 하나를 더한 칸
 const popC=(r,k)=>popK===r.k+k?' new':popK==='+'+r.k+k?' up':'';
 function hero(o){const x=nextEx(o.k);
   return`<header class="hero"><div class="hd"><h2>${dateTx(o)}</h2>${x?`<p>${x.name} <b>${x.date>o.k?'D-'+dTo(x.date):x.end&&x.end>o.k?dOf(x.end)+'일까지':x.end?'오늘까지':'오늘'}</b></p>`:''}</div>${evs(o).map(e=>`<p class="ev">${esc(e[1])}</p>`).join('')}</header>`}
-// 카드를 줄로 나눈다: 한 줄에 max까지, 빈 자리가 생기지 않게 줄마다 고르게 하고 윗줄을 적게(열넷이면 휴대폰은 4 · 5 · 5, 넓은 화면은 7 · 7)
+// 카드를 줄로 나눈다: 한 줄에 max까지, 빈 자리가 생기지 않게 줄마다 고르게 하고 윗줄을 적게(열넷이면 4 · 5 · 5, 옆으로 넓은 화면은 7 · 7)
 function inRows(L,max){const n=L.length,m=Math.ceil(n/max),b=Math.floor(n/m),out=[];for(let i=0,at=0;i<m;i++){const c=b+(i>=m-n%m?1:0);out.push(L.slice(at,at+c));at+=c}return out}
 function drawToday(){
   const k=nowKey(),o=dayOf(k),did=r=>store(r.k)[k],from={e:DAYS[0].k,s:SAM_START.k},soon=(r,n)=>[1,2,3,4,5,6,7].some(i=>r.has(dayOf(plus(k,i*n)))); // soon: 앞으로(1) · 지난(-1) 7일 안에 할 날이 있는지
@@ -602,7 +608,7 @@ function drawToday(){
   // 할 일: 밀린 것 → 오늘과 7일 안의 것 → 날짜 없는 것 → 이달 할 일 → 오늘 마친 것
   const mine=listOf('to').filter(t=>t.f?t.f===k:!t.d||t.d<=plus(k,7)).sort((a,b)=>!!a.f-!!b.f||((a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:a.id<b.id?-1:1)),td=[...mine.filter(t=>!t.f),...todoNow(o),...mine.filter(t=>t.f)];
   $('v-today').innerHTML=`${canStore?'':'<p class="note">체크 저장 안 됨 · GitHub 주소에서 열기</p>'}<div class="now">
-  ${hero(o)}${L.length?`<section class="tqs" aria-label="항목">${inRows(L,wide.matches?7:5).map(x=>`<div class="tq" style="--n:${Math.max(x.length,3)}">${x.join('')}</div>`).join('')}</section>`:''}
+  <div class="one">${hero(o)}${L.length?`<section class="tqs" aria-label="항목">${inRows(L,broad.matches?7:5).map(x=>`<div class="tq" style="--n:${Math.max(x.length,3)}">${x.join('')}</div>`).join('')}</section>`:''}</div>
   <section class="card tdo" aria-label="할 일">${todoRows(td,k)}<button class="ad" data-add="to" aria-label="할 일 추가">${IC.plus}<span>할 일</span></button></section></div>`;
 }
 
@@ -975,7 +981,7 @@ function route(){const v=cur();for(const x of VIEWS){const s=$('v-'+x);s.hidden=
   for(const a of $('tabs').children)a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
   tint();draw();scrollTo(0,0)}
 addEventListener('hashchange',()=>{takeKey();route()});
-for(const q of[wide,big])q.addEventListener('change',()=>{tint();if(!typing())draw()});
+for(const q of[wide,big,broad])q.addEventListener('change',()=>{tint();if(!typing())draw()});
 document.addEventListener('keydown',e=>{if(sheets.length&&e.key==='Escape')closeSheet()});
 // 다시 볼 때 · 다른 탭에서 바뀐 때 · 인터넷이 돌아온 때 · 1분마다. 저절로 체크는 연결한 기기면 저장소와 맞춘 뒤에(talk) 한다
 const linked=()=>cl.key&&!cl.bad,see=()=>document.visibilityState==='visible';
