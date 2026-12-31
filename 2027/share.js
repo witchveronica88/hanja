@@ -84,7 +84,7 @@
 
   /* 3) 퀴즈 기록. 기기마다 푼 답을 모두 모은다. 답은 지우지 않으므로 어느 기기에서나 같은 기록이 된다
      사이트마다 저장소의 상자(box)가 따로 있고, 칸은 다섯이다
-       a|날|문제 = 그날 그 문제의 답. 화면이 날짜별 기록에 적은 그대로에 n(그날 문제 수)을 더한다
+       a|날|문제 = 그날 그 문제의 답. 화면이 날짜별 기록에 적은 그대로에 n(오늘의 퀴즈 문제 수)을 더한다. x가 1이면 오늘의 퀴즈가 아니라 퀴즈 기록에서 더 푼 것(티룸)이라 다시 나올 날을 셀 때만 쓴다
        b|문제 = 날짜별 기록에 없는 몫 {k, r}. 날짜별 기록이 생기기 전에 푼 것
        s|set = 오늘의 문제 {day, items}. 먼저 연 기기의 것을 모두 쓴다
        l|사진 = 찜한 그림(아트). 담은 때, 뺐으면 뺀 때에 빼기 부호를 붙인 것. 같은 그림은 나중에 누른 쪽이 남는다
@@ -94,6 +94,7 @@
      사이트는 window.P27quiz를 알려 준다
        box: 상자 이름(역사 hi · 클래식 c · 와인 w · 아트 a · 경제노트 v · 차 노트 t · 티룸 tearoom), today(): 오늘, has(문제): 화면에 있는 문제인지
        keys: 저장 이름 [문제별, 오늘, 날짜별, 순서 문제]. 모양이 다른 사이트(와인)는 load() · save(기록)도 준다. save는 바뀐 것이 있으면 true
+       gaps: 단계마다 다시 나올 때까지의 날 수, first: 처음 보고 맞히면 가는 단계. 없으면 GAP과 1단계(티룸만 준다)
        likes: 찜한 그림의 저장 이름(아트만). 모양은 {사진: 담은 때, 뺐으면 빼기 부호를 붙인 뺀 때}
        notes: 통째로 맞추는 기록(아트만). get()은 이 기기의 기록 {id: {id, at, …}}, put({id: 기록})은 다른 기기에서 온 더 새것을 적고 바뀐 것이 있으면 true
        busy(): 풀이를 보는 중처럼 지금 바꾸면 안 될 때 true, again(): 바뀐 기록을 읽어 다시 그린다, quiet: 연결 단추를 보이지 않는다(여럿이 보는 사이트)
@@ -116,7 +117,7 @@
   const glue=k=>{const o=parse(M[k]);if(!o||!o.id||!(o.at>0))return null;let s='';for(let i=0;i<(o.n||0);i++){const x=M[k+'|'+i]||'',j=x.indexOf(':');if(x.slice(0,j)!==o.at.toString(36))return null;s+=x.slice(j+1)}return o.n?parse(s):o};
 
   function merge(L){ // 이 기기의 기록 L과 저장소의 칸 M을 합친다
-    const up={},mine={},days={},log={},rec={},ord={},base={},told={},now=Z.today(),bare=v=>{const{i,n,...o}=parse(v)||{};return JSON.stringify(o)};
+    const up={},mine={},days={},log={},rec={},ord={},base={},told={},now=Z.today(),gap=Z.gaps||GAP,bare=v=>{const{i,n,...o}=parse(v)||{};return JSON.stringify(o)};
     const list=d=>arr(L.log[d]&&L.log[d].a).filter(good),key=e=>isOrd(e)?'o'+events(e).join('\n'):'c'+e.id;
     // 답: 같은 날 같은 문제의 답이 다르면 큰 글이 남는다(저장소와 같은 규칙)
     for(const d in L.log)if(isDay(d)){const a=list(d);for(const e of a){mine[`a|${d}|${short(name(e))}`]=JSON.stringify({...e,n:+L.log[d].n||a.length});(told[key(e)]=told[key(e)]||[]).push(e)}}
@@ -124,7 +125,7 @@
       if(w&&(v===undefined||w>v&&bare(w)!==bare(v))){const old=sent[k]===w;if(!old)up[k]=w;if(!old||v===undefined)v=w}
       const e=parse(v),d=k.split('|')[1];if(good(e)&&isDay(d))(days[d]=days[d]||[]).push([e,k])}
     for(const d of Object.keys(days).sort()){const a=days[d].sort(([x,p],[y,q])=>(x.i||0)-(y.i||0)||(p<q?-1:1)).map(x=>x[0]);
-      log[d]={n:Math.max(a.length,...a.map(e=>+e.n||0)),a:a.map(({n,...e},i)=>({...e,i}))}}
+      log[d]={n:Math.max(a.filter(e=>!e.x).length,...a.map(e=>+e.n||0)),a:a.map(({n,...e},i)=>({...e,i}))}}
     // 날짜별 기록에 없는 몫: 많이 푼 쪽
     for(const k in M)if(k[0]==='b'){const o=parse(M[k]);if(o&&o.k&&o.r)base[o.k]=o.r}
     for(const[p,all]of[['c',L.rec],['o',L.ord]])for(const k in all){const r=all[k],a=told[p+k]||[];if(!r||typeof r!=='object')continue;
@@ -136,12 +137,13 @@
     for(const k in base)(k[0]==='o'?ord:rec)[k.slice(1)]={...base[k]};
     for(const d in log)for(const e of log[d].a){const g=e.ok?1:0;let r;
       if(isOrd(e)){const k=events(e).join('\n');r=ord[k]=ord[k]||{e:e.e,n:0,w:0};r.ok=g;if(g)delete r.d;else r.d=plus(d,1)}
-      else{r=rec[e.id]=rec[e.id]||{b:0,n:0,w:0};r.b=g?Math.min(r.b+1,4):0;r.d=plus(d,GAP[r.b])}
+      else{r=rec[e.id]=rec[e.id]||{b:0,n:0,w:0};r.b=g?Math.min(r.n?r.b+1:Z.first||1,gap.length-1):0;r.d=plus(d,gap[r.b])}
       r.n++;if(!g)r.w++}
     // 오늘의 문제
     let day=L.day;const st=parse(M['s|set']),own=L.day&&L.day.day===now?arr(L.day.items):[],their=st&&st.day===now?arr(st.items):[],set=their.length?their:own;
     if(!their.length&&own.length&&!(st&&st.day>now)){const v=JSON.stringify({day:now,items:own});if(sent['s|set']!==v)up['s|set']=v}
-    if(set.length){const a=log[now]?log[now].a:[],by=new Map(set.map(x=>[name(x),x])),done=new Set(a.map(name));
+    if(set.length){const by=new Map(set.map(x=>[name(x),x])),all=log[now]?log[now].a:[];for(const e of all)if(by.has(name(e)))delete e.x; // 다른 기기의 오늘의 문제를 여기서 더 풀었던 것이면 오늘의 문제로 센다
+      const a=all.filter(e=>!e.x),done=new Set(a.map(name));
       const item=e=>by.get(name(e))||(Array.isArray(set[0])?[e.id,0]:isOrd(e)?{t:'o',s:events(e),r:0}:{...(e.t&&{t:e.t}),id:e.id,r:0}),got=a.filter(e=>Z.has(item(e)));
       const items=got.map(item).concat(set.filter(x=>!done.has(name(x))&&Z.has(x)).slice(0,Math.max(0,set.length-a.length)));
       if(items.length)day={...(own.length&&L.day),day:now,i:got.length,right:got.filter(e=>e.ok).length,items}}

@@ -15,10 +15,10 @@ const QUIZ = ['hi', 'c', 'w', 'a', 'v', 't', 'tearoom']; // 퀴즈 상자
 const CARDS = 10, seen = m => { let n = 0; for (m &= 2 ** CARDS - 1; m; m &= m - 1) n++; return n };
 // 값의 길이: 상자 3000, 다른 기기에 알리는 줄(x) 40000, 일정 · 할 일 · 항목(ev · to · it) 4000, 메모(nt) 2000, 나머지는 체크 하나
 const room = (box, k) => box ? 3000 : k.startsWith('x|') ? 40000 : /^(ev|to|it)\|/.test(k) ? 4000 : k.startsWith('nt|') ? 2000 : 20;
-// 퀴즈 점수: 바뀐 날을 찾아 그날 답을 모두 센다. 이름 a|날|문제의 값에 ok(맞음)와 n(그날 문제 수)이 있다
+// 퀴즈 점수: 바뀐 날을 찾아 그날 답을 모두 센다. 이름 a|날|문제의 값에 ok(맞음)와 n(오늘의 퀴즈 문제 수)이 있다. x가 1이면 오늘의 퀴즈가 아니라 더 푼 문제라 세지 않는다
 const SCORE = `WITH c AS (SELECT DISTINCT r.o AS o, substr(r.k,3,10) AS d FROM json_each(?3) j JOIN rec r ON r.o=?1||'.'||j.value WHERE r.u>?2 AND r.k>='a|' AND r.k<'a}')
   SELECT c.o AS o, c.d AS d, count(*) AS a, coalesce(sum(CASE WHEN json_valid(r.v) THEN coalesce(json_extract(r.v,'$.ok'),0)<>0 ELSE 0 END),0) AS g, coalesce(max(CASE WHEN json_valid(r.v) THEN json_extract(r.v,'$.n') END),0) AS n
-  FROM c JOIN rec r ON r.o=c.o AND r.k>='a|'||c.d||'|' AND r.k<'a|'||c.d||'}' WHERE r.v<>'' GROUP BY c.o,c.d`;
+  FROM c JOIN rec r ON r.o=c.o AND r.k>='a|'||c.d||'|' AND r.k<'a|'||c.d||'}' WHERE r.v<>'' AND CASE WHEN json_valid(r.v) THEN coalesce(json_extract(r.v,'$.x'),0) ELSE 0 END=0 GROUP BY c.o,c.d`;
 
 async function same(a, b) { // 걸리는 시간으로 열쇠를 짐작하지 못하게 해시끼리 견준다
   if (typeof a !== 'string' || !a || !b) return false;
