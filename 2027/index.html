@@ -362,7 +362,7 @@ const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 �
 // 평일: 월 ~ 금에서 공휴일을 뺀 날(o.work). 필로소피만 책에 날짜가 적혀 있어 1월 1일부터 날마다 한다
 const wdOf=o=>o.work||o.k<WD_START;
 // 카드의 줄과 차례(2026년 12월 31일 사용자가 정함). 모든 화면이 이 차례를 따르고, 오늘 화면은 줄도 이대로다. 차례 값은 줄 × 100 + 자리 × 10이다
-const ROWS=[['gym','golf','bk','v'],['sp','h','e','s'],['a','hi','c','w'],['t','tearoom','m']];
+const ROWS=[['gym','golf','bk','v'],['sp','h','e','s'],['a','c','hi','w'],['t','tearoom','m']];
 const seat=k=>{const i=ROWS.findIndex(x=>x.includes(k));return i<0?201:(i+1)*100+ROWS[i].indexOf(k)*10}; // 줄에 없는 것은 스픽으로 바뀐 영어뿐이라 스픽 옆에 둔다
 const DAILY=[
   {k:'h',name:'한자',url:'../',rule:`평일 ${HANJA_DAY}자`,fix:1,has:o=>o.work&&o.k>=START},
@@ -394,7 +394,7 @@ const quoted=(t,name)=>{const m=new RegExp('const '+name+' = \\[([\\s\\S]*?)\\n\
 const readBooks=t=>[...quoted(t,'READ').matchAll(/\['(\d{4}-\d\d-\d\d)',\s*'((?:[^'\\]|\\.)*)'\]/g)].map(m=>[m[1],plain(m[2])]);
 const LOGS=[
   {k:'wine',name:'마신 와인',u:'병',pic:'w',url:'https://witchveronica88.github.io/wine/',src:['../../wine/data/wines.json'],read:t=>JSON.parse(t).map(x=>[x.consumed_date,x.name_ko||x.name])},
-  {k:'tea',name:'마신 차',u:'번',pic:'t',url:'https://witchveronica88.github.io/tearoom/',src:['../../tearoom/data/teas.json'],read:t=>JSON.parse(t).flatMap(x=>(x.sessions||[]).map(y=>[y.date,x.name_ko||x.name]))},
+  {k:'tea',name:'마신 차',u:'번',pic:'t',url:'https://witchveronica88.github.io/tearoom/#records',src:['../../tearoom/data/teas.json'],read:t=>JSON.parse(t).flatMap(x=>(x.sessions||[]).map(y=>[y.date,x.name_ko||x.name]))},
   {k:'book',name:'읽은 책',u:'권',pic:'book',url:'https://witchveronica88.github.io/book/',src:['../../book/','../../princess/'],read:readBooks}];
 /* ─────────────────────────────────────────────────────────────── */
 
