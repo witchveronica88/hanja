@@ -97,17 +97,17 @@ h2>span:first-child{white-space:nowrap}
 /* 세로 카드(.tq): 항목마다 한 장. 카드가 길어져도 그림 · 이름 · 체크가 가운데 모이고 남는 높이는 위아래 여백이 된다. 이름과 체크의 줄을 옆 카드와 같이 써서(subgrid) 이름이 두 줄이 되어도 체크의 높이가 같다
    한 줄(.tq)마다 폭을 꽉 채운다. --c: 체크 동그라미의 지름, --i: 그림의 크기, --n: 그 줄에 놓는 수 */
 .tqs{--gap:8px;display:grid;grid-auto-rows:1fr;gap:var(--gap)}
-.tq{container-type:inline-size;display:grid;grid-template:minmax(8px,1fr) auto auto minmax(8px,1fr)/repeat(var(--n),minmax(0,1fr));column-gap:var(--gap)}
-.tq .r{--c:clamp(40px,(100cqi - 32px)*.156,56px);--i:28px;display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;border-radius:12px;background:var(--sf)}
+.tq{container-type:inline-size;display:grid;grid-template:minmax(4px,1fr) auto auto minmax(4px,1fr)/repeat(var(--n),minmax(0,1fr));column-gap:var(--gap)}
+.tq .r{--c:clamp(40px,min(6.2svh,(100cqi - 32px)*.156),56px);--i:clamp(24px,4.2svh,36px);display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;border-radius:12px;background:var(--sf)}
 .tq .r:not(.on,.rest,.off){background:#324b9a}
-.tq .nm{grid-row:2;display:grid;justify-items:center;align-content:start;gap:8px;width:100%;font-size:var(--fs-s);line-height:20px;text-align:center}
+.tq .nm{grid-row:2;display:grid;justify-items:center;align-content:start;gap:clamp(4px,1svh,8px);width:100%;font-size:var(--fs-s);line-height:20px;text-align:center}
 .tq .nm>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;max-width:calc(100% - 4px);white-space:normal}.tq .it{width:var(--i);height:var(--i)}
 .tq .ck{grid-row:3;width:100%;max-width:96px;height:calc(var(--c) + 8px);margin:clamp(4px,2svh - 4px,16px) 0 0}
 .tq .ck i{width:var(--c);height:var(--c);background:var(--sf2);box-shadow:none;font-size:var(--fs-xl)}.tq .ck i svg{width:50%;height:50%}.tq .ck[aria-pressed=false] i{box-shadow:inset 0 0 0 2px #ffffff8c;background:none}
 /* 금색 체크는 밝은 화면과 어두운 화면에서 같은 색. 안 한 것은 빈 동그라미 */
 .tq .ck[aria-pressed=true] i{background:#dfae4c;color:var(--ontoday)}.tq .r:is(.new,.up) .ck i{animation-name:pop}@keyframes pop{from{transform:scale(1.4)}}.tq .ck[aria-pressed=true] i svg{opacity:1}
 .tq .ck i.sm{font-size:var(--fs-s);letter-spacing:-.04em}
-@container(min-width:352px){.tq .r{--i:36px}.tq .nm{font-size:var(--fs-m);line-height:24px}}
+@container(min-width:352px){.tq .nm{font-size:var(--fs-m);line-height:24px}}
 /* 한 것과 오늘 안 해도 되는 것은 그림과 이름이 흐려진다 */
 .tq :is(.on,.rest,.off) .it{opacity:.14}.tq :is(.rest,.off) .ck i{box-shadow:none;background:var(--sf2);opacity:.6}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
@@ -249,7 +249,7 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
 @media(min-width:800px){
   main{max-width:1328px;margin:0 auto;padding:24px 32px calc(84px + env(safe-area-inset-bottom))}
   .card,details.card>summary+.dbody{padding-inline:24px}.card{padding-block:24px}.tdo{padding-block:12px}summary{padding-inline:24px}
-  .now,.one{gap:24px}.one{--use:calc(108px + env(safe-area-inset-bottom))}.tqs{--gap:12px}.tq .r{--c:clamp(44px,8svh,80px);--i:clamp(30px,5.5svh,56px)}.tq .nm{font-size:var(--fs-l)}.tq .ck i:not(.sm){font-size:calc(var(--c)*.36)}
+  .now,.one{gap:24px}.one{--use:calc(108px + env(safe-area-inset-bottom))}.tqs{--gap:12px}.tq .r{--c:clamp(44px,5.6svh,80px);--i:clamp(28px,4svh,56px)}.tq .nm{font-size:var(--fs-l)}.tq .ck i:not(.sm){font-size:calc(var(--c)*.36)}
   .top{gap:24px;margin:0;padding:24px 32px;border-radius:16px}.top .hd{justify-content:flex-start;gap:16px}
   .tdo .r,.tdo .nm{min-height:48px}
   .rec,.year,.set,.year>div,.set>div{gap:24px}
@@ -358,9 +358,12 @@ const HOL={'01-01':'신정','02-06':'설 연휴','02-07':'설날','02-08':'설 �
   '09-14':'추석 연휴','09-15':'추석','09-16':'추석 연휴','10-03':'개천절','10-04':'대체공휴일',
   '10-09':'한글날','10-11':'대체공휴일','12-25':'성탄절','12-27':'대체공휴일'};
 /* 약속은 구글 캘린더에 적고, 여기에는 되풀이하는 것과 할 일만 둔다. 묶음으로 나누지 않고 한곳에 놓는다. 우선순위(top)가 앞이고, 다음이 날마다 하는 것(DAILY), 횟수로 하는 것(WEEKLY)이다. 이름 · 차례 · 그림은 모든 화면이 같다.
-   k는 기록에 남는 이름이라 바꾸지 않는다. top: 우선순위(화면에서 바꾸면 ad.it의 p가 앞선다), at: 차례, has: 그날 할 일인지, rule: 항목 창에 보이는 양, fix: 화면에서 주기를 바꾸지 않는 것(목표 진도와 이어져 있다) */
+   k는 기록에 남는 이름이라 바꾸지 않는다. top: 우선순위(화면에서 바꾸면 ad.it의 p가 앞선다), 차례는 아래의 ROWS, has: 그날 할 일인지, rule: 항목 창에 보이는 양, fix: 화면에서 주기를 바꾸지 않는 것(목표 진도와 이어져 있다) */
 // 평일: 월 ~ 금에서 공휴일을 뺀 날(o.work). 필로소피만 책에 날짜가 적혀 있어 1월 1일부터 날마다 한다
 const wdOf=o=>o.work||o.k<WD_START;
+// 카드의 줄과 차례(2026년 12월 31일 사용자가 정함). 모든 화면이 이 차례를 따르고, 오늘 화면은 줄도 이대로다. 차례 값은 줄 × 100 + 자리 × 10이다
+const ROWS=[['gym','golf','bk','v'],['sp','h','e','s'],['a','hi','c','w'],['t','tearoom','m']];
+const seat=k=>{const i=ROWS.findIndex(x=>x.includes(k));return i<0?201:(i+1)*100+ROWS[i].indexOf(k)*10}; // 줄에 없는 것은 스픽으로 바뀐 영어뿐이라 스픽 옆에 둔다
 const DAILY=[
   {k:'h',name:'한자',url:'../',rule:`평일 ${HANJA_DAY}자`,fix:1,has:o=>o.work&&o.k>=START},
   {k:'en',sw:'sp',name:'영어',old:1,has:o=>o.k>=START&&o.k<SP_START},
@@ -368,14 +371,14 @@ const DAILY=[
   {k:'v',name:'벨리',top:1,url:'https://valley.witchveronica88.workers.dev/',rule:'평일 1시간 이상',has:o=>o.k>=START&&wdOf(o)},
   {k:'e',name:'필로소피',rule:'매일 1편',fix:1,has:o=>o.i>=0},
   {k:'s',name:'샘터',rule:'평일 1꼭지',fix:1,has:o=>!!o.sam},
-  {k:'bk',name:'독서',top:1,at:515,pic:'book',url:'https://witchveronica88.github.io/book/',rule:'평일',has:o=>o.k>=BK_START&&wdOf(o)},
+  {k:'bk',name:'독서',top:1,pic:'book',url:'https://witchveronica88.github.io/book/',rule:'평일',has:o=>o.k>=BK_START&&wdOf(o)},
   {k:'m',name:'마인드',url:'https://mind.witchveronica88.workers.dev/',rule:`평일 ${MIND_N}장`,has:o=>o.k>=MIND_START&&wdOf(o)},
   {k:'a',name:'아트',url:'https://art.witchveronica88.workers.dev/',rule:'평일',has:o=>o.k>=START&&wdOf(o)},
   {k:'hi',name:'역사',url:'https://witchveronica88.github.io/history/',rule:'평일',has:o=>o.k>=START&&wdOf(o)},
   {k:'c',name:'클래식',url:'https://witchveronica88.github.io/classic/',rule:'평일',has:o=>o.k>=START&&wdOf(o)},
   {k:'w',name:'와인',url:'https://witchveronica88.github.io/wine/',rule:'평일',has:o=>o.k>=START&&wdOf(o)},
   {k:'t',name:'차 노트',url:'https://tea-note.witchveronica88.workers.dev/',rule:'평일',has:o=>o.k>=START&&wdOf(o)},
-  {k:'tearoom',name:'티룸',url:'https://witchveronica88.github.io/tearoom/',rule:'평일',has:o=>o.k>=TR_START&&o.work}];
+  {k:'tearoom',name:'티룸',url:'https://witchveronica88.github.io/tearoom/#notes',rule:'평일',has:o=>o.k>=TR_START&&o.work}];
 // 할 날을 정해 두지 않고 틈날 때 하는 것. n: 일주일(월~일)에 채울 횟수. 화면에서 바꾸면 st.wk가 앞서고, 0이면 자유라서 목표 없이 한 날만 센다
 const WEEKLY=[
   {k:'gym',name:'헬스장',top:1,n:2},
@@ -469,7 +472,7 @@ const ruleAt=(r,k)=>{let x=r.base;for(const[a,g]of r.g)if(a<=k)x=g;return x};
 function build(){const mk=(r,base,o)=>{const x=J(ad.it[r.k]||''),g=Array.isArray(x.g)?x.g:[],R={...r,base,g,src:r,name:x.n||r.name,o:x.o??o,o0:o,top:!!(x.p??r.top),num:x.v?1:0,unit:x.m||'',sum:x.s?1:0};
     R.has=q=>{const g=ruleAt(R,q.k);return g==='c'?r.has(q):g==='w12345'?q.work:g==='d'||g[0]==='w'&&g.includes(q.w)};R.day=ruleAt(R,'9')!=='n';return R};
   const own=Object.keys(ad.it).filter(k=>k[0]==='z').map(k=>{const x=J(ad.it[k]);return mk({k,name:'항목',pic:/^[a-z]+$/.test(x.i)?x.i:'star',url:/^https?:\/\//.test(x.u||'')?x.u:'',own:1,from:(x.g||[['']])[0][0]},'',1e6)});
-  allI=[...DAILY.map((r,i)=>mk(r,'c',r.at??i*10)),...WEEKLY.map((r,i)=>mk(r,'n',500+i*10)),...own].sort((a,b)=>a.o-b.o||(a.k<b.k?-1:1));}
+  allI=[...DAILY.map(r=>mk(r,'c',seat(r.k))),...WEEKLY.map(r=>mk(r,'n',seat(r.k))),...own].sort((a,b)=>a.o-b.o||(a.k<b.k?-1:1));}
 const itemOf=k=>allI.find(r=>r.k===k);
 fresh();
 const on=r=>!st.off[r.sw||r.k];
@@ -590,17 +593,18 @@ let popK=''; // 방금 누른 칸. 앞에 +가 붙으면 이미 한 것에 하�
 const popC=(r,k)=>popK===r.k+k?' new':popK==='+'+r.k+k?' up':'';
 function hero(o){const x=nextEx(o.k);
   return`<header class="hero"><div class="hd"><h2>${dateTx(o)}</h2>${x?`<p>${x.name} <b>${x.date>o.k?'D-'+dTo(x.date):x.end&&x.end>o.k?dOf(x.end)+'일까지':x.end?'오늘까지':'오늘'}</b></p>`:''}</div>${evs(o).map(e=>`<p class="ev">${esc(e[1])}</p>`).join('')}</header>`}
-// 카드를 줄로 나눈다: 한 줄에 다섯까지, 빈 자리가 생기지 않게 줄마다 고르게 하고 윗줄을 적게(열넷이면 4 · 5 · 5). 자리를 외울 수 있게 어느 기기에서나 같다
-function inRows(L){const n=L.length,m=Math.ceil(n/5),b=Math.floor(n/m),out=[];for(let i=0,at=0;i<m;i++){const c=b+(i>=m-n%m?1:0);out.push(L.slice(at,at+c));at+=c}return out}
+// 카드를 줄로 나눈다: 줄은 차례 값에서 나온다(ROWS). 항목을 끄거나 끝나도 다른 카드가 다른 줄로 옮겨 가지 않고, 그 줄의 남은 카드가 폭을 채운다. 새로 넣은 항목은 앞 항목의 줄에 들어가고, 한 줄이 다섯을 넘으면 둘로 나눈다. 자리를 외울 수 있게 어느 기기에서나 같다
+const rowOf=r=>Math.min(ROWS.length,Math.max(1,Math.floor(r.o/100)));
+function inRows(L){return ROWS.flatMap((_,i)=>{const x=L.filter(y=>y[0]===i+1).map(y=>y[1]),n=x.length,h=n>5?Math.ceil(n/Math.ceil(n/5)):n,out=[];for(let j=0;j<n;j+=h)out.push(x.slice(j,j+h));return out})}
 function drawToday(){
   const k=nowKey(),o=dayOf(k),did=r=>store(r.k)[k],from={e:DAYS[0].k,s:SAM_START.k};
   // 카드가 날마다 같은 자리에 있게, 아직 시작하지 않은 것과 쉬는 날인 것도 흐리게 남긴다
   const one=r=>did(r)||r.has(o)?line(r,k,{tile:1}):k<(from[r.k]||'')?line(r,k,{tile:1,off:1,say:`, ${md(from[r.k])} 시작`}):isRest(r,o)?line(r,k,{tile:1,rest:1,say:', 쉬는 날'}):r.day?'':line(r,k,{tile:1});
-  const L=inOrder().filter(on).map(one).filter(x=>x);
+  const L=inOrder().filter(on).map(r=>[rowOf(r),one(r)]).filter(x=>x[1]);
   // 할 일: 밀린 것 → 오늘과 7일 안의 것 → 날짜 없는 것 → 이달 할 일 → 오늘 마친 것
   const mine=listOf('to').filter(t=>t.f?t.f===k:!t.d||t.d<=plus(k,7)).sort((a,b)=>!!a.f-!!b.f||((a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:a.id<b.id?-1:1)),td=[...mine.filter(t=>!t.f),...todoNow(o),...mine.filter(t=>t.f)];
   $('v-today').innerHTML=`${canStore?'':'<p class="note">체크 저장 안 됨 · GitHub 주소에서 열기</p>'}<div class="now">
-  <div class="one">${hero(o)}${L.length?`<section class="tqs" aria-label="항목">${inRows(L).map(x=>`<div class="tq" style="--n:${Math.max(x.length,3)}">${x.join('')}</div>`).join('')}</section>`:''}</div>
+  <div class="one">${hero(o)}${L.length?`<section class="tqs" aria-label="항목">${inRows(L).map(x=>`<div class="tq" style="--n:${Math.max(x.length,2)}">${x.join('')}</div>`).join('')}</section>`:''}</div>
   <section class="card tdo" aria-label="할 일">${todoRows(td,k)}<button class="ad" data-add="to" aria-label="할 일 추가">${IC.plus}<span>할 일</span></button></section></div>`;
 }
 
