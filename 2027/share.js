@@ -10,8 +10,8 @@
 
   /* 1) 오늘의 퀴즈. 지난번에 보낸 것과 같으면 보내지 않는다 */
   const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=(h*33^s.charCodeAt(i))>>>0;return s.length+'.'+h};
-  // 문제를 모두 푼 날 (같은 셈이 index.html의 quizDays에도 있다)
-  const quiz=k=>{const g=get(k),a=Object.keys(g).filter(d=>{const x=g[d],n=x&&Array.isArray(x.a)?x.a.filter(Boolean).length:0;return/^\d{4}-\d\d-\d\d$/.test(d)&&n&&n>=(+x.n||n)}).sort();return a.length?JSON.stringify(a):''};
+  // 문제를 모두 푼 날. 퀴즈 기록에서 더 푼 답(x)은 세지 않는다 (같은 셈이 index.html의 quizDays에도 있다)
+  const quiz=k=>{const g=get(k),a=Object.keys(g).filter(d=>{const x=g[d],n=x&&Array.isArray(x.a)?x.a.filter(e=>e&&!e.x).length:0;return/^\d{4}-\d\d-\d\d$/.test(d)&&n&&n>=(+x.n||n)}).sort();return a.length?JSON.stringify(a):''};
   let busy=false;
   async function send(){
     const s=get('plan2027sync');if(!s.key||s.bad||!s.dev||busy)return;
@@ -84,7 +84,7 @@
 
   /* 3) 퀴즈 기록. 기기마다 푼 답을 모두 모은다. 답은 지우지 않으므로 어느 기기에서나 같은 기록이 된다
      사이트마다 저장소의 상자(box)가 따로 있고, 칸은 다섯이다
-       a|날|문제 = 그날 그 문제의 답. 화면이 날짜별 기록에 적은 그대로에 n(오늘의 퀴즈 문제 수)을 더한다. x가 1이면 오늘의 퀴즈가 아니라 퀴즈 기록에서 더 푼 것(티룸)이라 다시 나올 날을 셀 때만 쓴다
+       a|날|문제 = 그날 그 문제의 답. 화면이 날짜별 기록에 적은 그대로에 n(오늘의 퀴즈 문제 수)을 더한다. x가 1이면 오늘의 퀴즈가 아니라 퀴즈 기록에서 더 푼 것이라 다시 나올 날을 셀 때만 쓴다
        b|문제 = 날짜별 기록에 없는 몫 {k, r}. 날짜별 기록이 생기기 전에 푼 것
        s|set = 오늘의 문제 {day, items}. 먼저 연 기기의 것을 모두 쓴다
        l|사진 = 찜한 그림(아트). 담은 때, 뺐으면 뺀 때에 빼기 부호를 붙인 것. 같은 그림은 나중에 누른 쪽이 남는다
@@ -94,7 +94,7 @@
      사이트는 window.P27quiz를 알려 준다
        box: 상자 이름(역사 hi · 클래식 c · 와인 w · 아트 a · 경제노트 v · 차 노트 t · 티룸 tearoom), today(): 오늘, has(문제): 화면에 있는 문제인지
        keys: 저장 이름 [문제별, 오늘, 날짜별, 순서 문제]. 모양이 다른 사이트(와인)는 load() · save(기록)도 준다. save는 바뀐 것이 있으면 true
-       gaps: 단계마다 다시 나올 때까지의 날 수, first: 처음 보고 맞히면 가는 단계. 없으면 GAP과 1단계(티룸만 준다)
+       gaps: 단계마다 다시 나올 때까지의 날 수, first: 처음 보고 맞히면 가는 단계. 없으면 GAP과 1단계(기기에 남은 옛 화면)
        likes: 찜한 그림의 저장 이름(아트만). 모양은 {사진: 담은 때, 뺐으면 빼기 부호를 붙인 뺀 때}
        notes: 통째로 맞추는 기록(아트만). get()은 이 기기의 기록 {id: {id, at, …}}, put({id: 기록})은 다른 기기에서 온 더 새것을 적고 바뀐 것이 있으면 true
        busy(): 풀이를 보는 중처럼 지금 바꾸면 안 될 때 true, again(): 바뀐 기록을 읽어 다시 그린다, quiet: 연결 단추를 보이지 않는다(여럿이 보는 사이트)

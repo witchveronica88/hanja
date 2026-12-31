@@ -504,7 +504,7 @@ function hanjaDays(){ // 하루치 새 글자를 배운 날. 그 급수를 다 �
   const by=hanjaBy(),learned=k=>Object.keys(by).reduce((a,x)=>a+(x<k?by[x]:0),0);
   const rev=hanjaAll().act.map(dayN).filter(k=>{const n=learned(k),t=n>TESTS[0].all||k>=TESTS[1].from?TESTS[1]:TESTS[0];return n>=t.all});
   return[...Object.keys(by).filter(k=>by[k]>=HANJA_DAY),...rev].filter(k=>k>=START)}
-function quizLog(k){ // 이 기기의 퀴즈 기록 {날: [푼 수, 맞은 수(모르면 null), 문제 수]}. 와인만 모양이 다르다. x는 티룸의 퀴즈 기록에서 더 푼 문제라 세지 않는다
+function quizLog(k){ // 이 기기의 퀴즈 기록 {날: [푼 수, 맞은 수(모르면 null), 문제 수]}. 와인만 모양이 다르다. x(와인은 extra)는 퀴즈 기록에서 더 푼 문제라 세지 않는다
   const out={},g=QUIZ_LOG[k]?readLS(QUIZ_LOG[k]):{},w=k==='w',days=w?g.days||{}:g;
   for(const d in days){const x=days[d];if(!isDay(d)||!x)continue;const l=Array.isArray(x.a)?x.a.filter(e=>e&&!e.x):[],a=w?cnt(x.answers||{}):l.length;if(a)out[d]=[a,w?null:l.filter(e=>e.ok).length,Math.max(a,+x.n||0,w?(x.ids||[]).length:0)]}
   return out}
