@@ -64,9 +64,16 @@ svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 }
 body.focus .appbar,body.focus .tabs{display:none}
 body.focus{padding-bottom:0}
+/* 뒤로 · 맨 위로: 내용의 오른쪽 끝, 아래 메뉴(--tb)보다 16px 위 */
+.fab{position:fixed;left:0;right:0;bottom:calc(var(--tb,0px) + 16px);z-index:9;max-width:1100px;margin:0 auto;padding:0 var(--gut);display:flex;justify-content:flex-end;gap:8px;pointer-events:none;transition:opacity .2s,visibility .2s}
+.fab button{width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--sf);color:var(--ink);display:grid;place-items:center;pointer-events:auto}
+.fab svg{width:20px;height:20px}
+.fab button:active{filter:brightness(.94)}
+.fab.off{opacity:0;visibility:hidden}
+body.focus .fab,.fab.kb{display:none}
 :root:has(body.focus){overscroll-behavior-y:none}
 /* 공통 */
-main{max-width:1100px;margin:0 auto;padding:0 var(--gut) 40px}
+main{max-width:1100px;margin:0 auto;padding:0 var(--gut) 76px}
 .vt{font-size:var(--fs-xl);line-height:1.25;margin:24px 0 16px;font-weight:700}
 .date{color:var(--mute);font-size:var(--fs-s);margin:24px 0 0}
 .date+.vt{margin-top:0;font-size:var(--fs-xl)}
@@ -426,6 +433,7 @@ td.n,th.n{text-align:right;white-space:nowrap}
   </section>
   <section class="view play" id="v-play" hidden></section>
 </main>
+<div class="fab" id="fab"><button id="fBack" type="button" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button id="fTop" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 21V9M6 15l6-6 6 6"/></svg></button></div>
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true" aria-label="자세히"></div></div>
 <script>
 {
@@ -3371,19 +3379,18 @@ const badList=b=>b.length?`<div class="pairs" style="justify-content:center">${b
 /* 집중 화면 */
 let KEYH=null,roPad=null,tick=0,SES=null,lockT=0,leaving=false;
 const locked=()=>performance.now()<lockT,lock=(ms=350)=>{lockT=Math.max(lockT,performance.now()+ms)};
-/* 공부 화면은 방문 기록에 한 칸만 쌓는다. 닫기 · 뒤로 가기 · 끝 화면의 단추가 모두 시작한 화면(from)의 시작한 자리(y)로 돌아간다. 정리는 route가 한다 */
-function startSession(s){const v=view();if(v==='play'&&SES){s.from=SES.from;s.y=SES.y;SES=s;route();return}
-  s.from=v;s.y=scrollY;SES=s;history.pushState({from:v,t:s.type},'','#play');route()}
-function quit(){if(leaving)return;leaving=true;setTimeout(()=>{leaving=false},1000);if(history.state&&history.state.from)history.back();else location.replace('#'+(SES&&SES.from||'today'))}
+/* 공부 화면은 방문 기록에 한 칸만 쌓는다. 닫기 · 뒤로 가기 · 끝 화면의 단추가 모두 시작한 화면(from)의 보던 모습으로 돌아간다. 정리는 paint가 한다 */
+function startSession(s){if(at==='play'&&SES){s.from=SES.from;SES=s;paint('play');return}
+  s.from=at;SES=s;put('#play',{from:at,t:s.type});paint('play')}
+const goBack=()=>{if(leaving)return;leaving=true;setTimeout(()=>{leaving=false},1000);history.back()};
+function quit(){if(cur.n&&cur.from){goBack();return}const v=SES&&SES.from||'today';cur={k:newK(),n:cur.n};history.replaceState(cur,'','#'+v);paint(v)}
 const HOME={today:'오늘 화면',plan:'계획 화면',practice:'연습 화면',exam:'시험대비 화면'},homeBtn=(c='')=>[HOME[SES&&SES.from]||HOME.today,c,quit];
 const studied=()=>{act();drawHead()};
 function prog(f,label){const e=$('pFill');if(e&&f!=null)e.style.width=Math.max(0,Math.min(1,f))*100+'%';if(label!=null&&$('pCount'))$('pCount').textContent=label}
 function mkDock(dock,bs){dock.innerHTML=bs.length?`<div class="${bs.length>1?'row':'stackb'}">${bs.map((b,k)=>`<button class="btn big ${b[1]||''}" data-d="${k}">${b[0]}</button>`).join('')}</div>`:'';
   dock.querySelectorAll('[data-d]').forEach(el=>el.onclick=()=>{if(locked())return;bs[+el.dataset.d][2]()})}
 function drawPlay(){
-  if(!SES){ // 새로고침했거나 앞으로 가기로 들어온 때: 풀던 모의고사는 이어 풀고, 나머지는 시작한 화면으로
-    const h=history.state||{},sv=h.t==='mock'?mockGet():null;if(!sv){location.replace('#'+(HOME[h.from]?h.from:'today'));return}
-    SES={type:'mock',from:h.from,y:0,sv,run:runMock}}
+  if(!SES)SES={type:'mock',from:cur.from,sv:mockGet(),run:runMock}; // 새로고침했거나 앞으로 가기로 들어온 때: 풀던 모의고사를 이어 푼다(나머지는 ghost)
   $('v-play').innerHTML=`<div class="pbar"><button class="x" id="pX" aria-label="그만하기">${IC.x}</button><div class="pprog"><i id="pFill"></i></div><span class="pcount" id="pCount"></span><button class="btn text sm pstop" id="pStop" hidden>채점하기</button></div><div class="pbody" id="pBody"></div>`;
   $('pX').onclick=quit;
   SES.run();
@@ -3595,7 +3602,7 @@ function drawPractice(){
     <p class="lbl">방식</p>
     <div class="modes" id="pModes">${MODES.map(([k,t,max,u])=>{const n=cnt[k],off=k==='wread'&&n<4;
       return`<button class="mode" data-pm="${k}"${off?' disabled':''}><span class="pv pv-${k}" aria-hidden="true">${MPV[k]}</span><span class="mt"><b>${t}</b><small>${off?'단어 부족':Math.min(n,max)+u}</small></span><span class="go" aria-hidden="true">${PLAY}</span></button>`}).join('')}</div>`;
-  $('psSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;st.ps=b.dataset.v;save();drawPractice()};
+  $('psSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;pill('ps',b.dataset.v)};
   $('pModes').onclick=e=>{const b=e.target.closest('[data-pm]');if(!b||b.disabled)return;const m=b.dataset.pm;startSession({type:'prac',run(){runPrac(m)}})};
 }
 function runPrac(m){
@@ -3647,7 +3654,7 @@ function drawExam(){
     <details class="card"><summary>필순 원칙</summary><div class="dbody">
       <ol><li>위에서 아래로: 三, 言</li><li>왼쪽에서 오른쪽으로: 川, 林</li><li>가로획 먼저, 세로획 나중: 十, 王, 田</li><li>삐침(丿) 먼저, 파임(乀) 나중: 人, 父</li><li>바깥쪽 먼저, 안쪽 나중: 日, 國</li><li>안을 채운 뒤 아래를 마지막에 닫기: 日, 國</li><li>가운데 먼저, 양쪽 나중: 小, 水</li><li>꿰뚫는 획은 마지막에: 中, 車</li><li>짧은 획 먼저: 右(丿 먼저), 左(一 먼저)</li></ol></div></details>
   </div></div>`;
-  $('exsSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;st.exs=b.dataset.v;save();drawExam()};
+  $('exsSeg').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.disabled)return;pill('exs',b.dataset.v)};
 }
 function runDrill(k){
   const et=ETYPES.find(x=>x[0]===k),{cs,ws,note}=exPool(),qs=G[k](10,cs,ws),box=$('pBody');
@@ -3681,7 +3688,7 @@ function drawRef(){
   for(const k of ['list','pairs','idioms','tea','yak'])$('r-'+k).hidden=k!==st.ref;
   ({list:drawList,pairs:drawPairs,idioms:drawIdioms,tea:drawTea,yak:drawYak})[st.ref]();
 }
-$('refSeg').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;st.ref=b.dataset.r;save();drawRef()};
+$('refSeg').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;pill('ref',b.dataset.r)};
 function drawList(){
   const q=$('lQ').value.replace(/\s/g,''),m=c=>!q||c[0].includes(q)||c[1].replace(/\s/g,'').includes(q);
   $('lG').className=$('lHide').checked?'hide':'';
@@ -3690,7 +3697,7 @@ function drawList(){
   $('lG').innerHTML=html||'<p class="note">찾는 글자가 없어요.</p>';
 }
 $('lQ').oninput=drawList;$('lHide').onchange=drawList;
-$('lG').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if($('lHide').checked&&!t.classList.contains('open')){t.classList.add('open');return}toggleDetail(t,charDetail(t.dataset.h,false))};
+$('lG').onclick=e=>{const t=e.target.closest('.tile');if(!t)return;if($('lHide').checked&&!t.classList.contains('open')){t.classList.add('open');return}toggleDetail(t,detailOf(t))};
 function drawPairs(){
   const op=OPP.filter(p=>inSet(p,ASET)),sm=SIM.filter(g=>inSet(g,ASET)),dp=P.map(([ax,ps])=>[ax,ps.filter(([a,b])=>inSet((a+b).replace(/·/g,''),ASET))]).filter(x=>x[1].length);
   $('pG').innerHTML=`<h2 class="h2s">반대 글자<small>${op.length}쌍</small></h2><div class="pairs">${op.map(p=>`<button class="pair" data-open>${esc(p[0])}<i>↔</i><span class="b">${esc(p[1])}</span></button>`).join('')}</div>
@@ -3726,13 +3733,14 @@ function charDetail(h,hun){
 `}
 function wordDetail(wd,ctx=''){const w=EXW.get(wd);return w?wordRow(w[0],w[1],w[2],ctx,' big'):''}
 function closeDetails(){document.querySelectorAll('.idet').forEach(e=>e.remove());document.querySelectorAll('.isel').forEach(e=>{e.classList.remove('isel');e.setAttribute('aria-expanded','false')})}
-function toggleDetail(a,html){
+const detailOf=a=>{const d=a.dataset;return d.h?charDetail(d.h,false):d.sheet?charDetail(d.sheet,d.hun==='1'):wordDetail(d.word,d.ctx||'')};
+function toggleDetail(a,html,still){
   const key=a.dataset.sheet||a.dataset.word||a.dataset.h||'',box=a.parentElement,open=document.querySelector('.idet'),same=open&&open.parentElement===box&&open.dataset.for===key;
   closeDetails();if(same||!html)return;
   let last=a;for(const e of box.children)if(e!==a&&e.offsetTop===a.offsetTop&&(a.compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING))last=e;
   const d=document.createElement('div');d.className='idet';d.dataset.for=key;d.innerHTML=html;last.after(d);a.classList.add('isel');a.setAttribute('aria-expanded','true');
   const ar=a.getBoundingClientRect(),dr=d.getBoundingClientRect();d.style.setProperty('--ax',Math.max(20,Math.min(dr.width-20,ar.left+ar.width/2-dr.left))+'px');
-  revealNear(a,d);
+  if(!still)revealNear(a,d);
 }
 /* 설명이 화면 아래로 넘치면 조금만 올려 보여 주되, 누른 글자는 화면 위에 남겨 둔다 */
 function revealNear(a,d){
@@ -3745,17 +3753,40 @@ function revealNear(a,d){
   if(ar.top<top)dy=ar.top-top;
   if(Math.abs(dy)>1){const o={top:dy,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'};sp?sp.scrollBy(o):scrollBy(o)}
 }
-function confirmBox(title,body,yes,fn){$('panel').innerHTML=`<div class="psc"><h3 style="margin:4px 0 8px;font-size:var(--fs-l)">${esc(title)}</h3>${body?`<p style="margin:0">${esc(body)}</p>`:''}</div><div class="pft"><div class="row"><button class="btn" id="sX">취소</button><button class="btn pri" id="sY">${esc(yes)}</button></div></div>`;showSheet();$('sY').onclick=()=>{closeSheet();fn()}}
+function confirmBox(title,body,yes,fn){$('panel').innerHTML=`<div class="psc"><h3 style="margin:4px 0 8px;font-size:var(--fs-l)">${esc(title)}</h3>${body?`<p style="margin:0">${esc(body)}</p>`:''}</div><div class="pft"><div class="row"><button class="btn" id="sX">취소</button><button class="btn pri" id="sY">${esc(yes)}</button></div></div>`;showSheet();$('sY').onclick=()=>{hideSheet();fn();if(cur.sheet)history.back()}}
 let lastFocus=null;
-function showSheet(){lastFocus=document.activeElement;$('sheet').hidden=false;$('sX').onclick=closeSheet;$('sX').focus()}
-function closeSheet(){$('sheet').hidden=true;if(!$('v-ref').hidden&&st.ref==='list')drawList();lastFocus&&lastFocus.isConnected&&lastFocus.focus({preventScroll:true})}
+/* 창도 방문 기록 한 칸이다. 취소 · 바깥 누르기 · Esc · 뒤로 가기는 그 칸을 빼고, 확인 뒤에 다른 화면으로 가면 그 화면이 창의 칸을 대신한다(put) */
+function showSheet(){lastFocus=document.activeElement;put(undefined,{from:cur.from,t:cur.t,sheet:1,on:cur.k});$('sheet').hidden=false;$('sX').onclick=closeSheet;$('sX').focus()}
+function hideSheet(){if($('sheet').hidden)return;$('sheet').hidden=true;lastFocus&&lastFocus.isConnected&&lastFocus.focus({preventScroll:true})}
+function closeSheet(){hideSheet();if(cur.sheet)history.back()}
 $('sheet').onclick=e=>{if(e.target.id==='sheet')closeSheet()};
 
 /* 화면 전환 */
 const VIEWS=['today','plan','practice','exam','ref','play'];
 const DRAW={today:drawToday,plan:drawPlan,practice:drawPractice,exam:drawExam,ref:drawRef,play:drawPlay};
-function go(v){if(location.hash==='#'+v)route();else location.hash=v}
 const view=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'today';
+/* 방문 기록 한 칸 = {k: 칸의 이름, n: 처음 화면에서 몇 번째}. 메뉴 · 알약(연습과 시험대비의 범위, 자료의 종류) · 공부 화면 · 창이 한 칸씩이다.
+   학습 범위와 하루 글자 수는 모든 기기에 저장되는 설정이라 칸을 쌓지 않는다(뒤로 가기가 설정을 되돌리지 않게).
+   새 칸(pushState)은 사용자가 누른 순간에만 쌓고 popstate 안에서는 쌓지 않는다. 어기면 크롬이 이 사이트의 기록을 모두 건너뛰어 사이트가 닫힌다.
+   화면을 떠날 때 보던 모습(shot)을 적어 두고, 돌아오면 그대로 되살린다 */
+const PILL={practice:'ps',exam:'exs',ref:'ref'},CKS=['lHide','pHide','iHr','iHm','yHide'],SHOT='hanja-shots';
+let cur={k:0,n:0},at='today',shots={};try{shots=JSON.parse(sessionStorage.getItem(SHOT)||'{}')}catch(e){}
+const newK=()=>Math.max(Date.now(),cur.k+1),vbox=v=>$(v==='ref'?'r-'+st.ref:'v-'+v),OPN='.tile,[data-open]';
+function keepShot(){if(at==='play'||cur.sheet)return;
+  const all=s=>[...vbox(at).querySelectorAll(s)],on=(s,f)=>all(s).flatMap((e,i)=>f(e)?[i]:[]),sel=all('.isel')[0],ta=at==='plan'&&$('bkTa');let m=null;
+  if(sel){const a=['data-h','data-sheet','data-word'].find(x=>sel.hasAttribute(x)),x=sel.getAttribute(a);m=[a,x,all(`[${a}]`).filter(e=>e.getAttribute(a)===x).indexOf(sel)]}
+  shots[cur.k]={v:at,y:scrollY,p:st[PILL[at]],q:$('lQ').value,ck:CKS.map(i=>$(i).checked),m,op:on(OPN,e=>e.classList.contains('open')),on:all(OPN).length,dt:on('details',e=>e.open),bk:ta?[ta.readOnly?'bkOut':'bkIn',ta.value]:null};
+  const ks=Object.keys(shots);if(ks.length>60)delete shots[ks[0]];
+  try{sessionStorage.setItem(SHOT,JSON.stringify(shots))}catch(e){}}
+function revive(v,s){const all=q=>[...vbox(v).querySelectorAll(q)],o=all(OPN);
+  if(o.length===s.on)for(const i of s.op)o[i].classList.add('open');
+  all('details').forEach((d,i)=>{d.open=s.dt.includes(i)});
+  if(s.bk){$(s.bk[0]).onclick();if(s.bk[0]==='bkIn')$('bkTa').value=s.bk[1]}
+  if(s.m){const a=all(`[${s.m[0]}]`).filter(e=>e.getAttribute(s.m[0])===s.m[1])[s.m[2]];if(a)toggleDetail(a,detailOf(a),true)}}
+/* 새 칸. 창이 떠 있으면 창의 칸을 대신한다 */
+function put(hash,x){keepShot();const c={k:newK(),n:cur.sheet?cur.n:cur.n+1,...x};history[cur.sheet?'replaceState':'pushState'](c,'',hash);cur=c}
+function go(v,set){put('#'+v);if(set)set();paint(v)}
+function pill(k,x){if(st[k]===x)return;put();st[k]=x;save();DRAW[at]();foot()}
 /* 다른 탭 · 다른 기기에서 바뀐 기록과 바뀐 날짜를 화면에. 공부 중이거나, 펼쳐 둔 것 · 적던 것이 있으면 그대로 두고 나중에 그린다 */
 let stale=false,press=0,day=today();
 function fresh(){let a='';try{a=localStorage.getItem(KEY)||''}catch(e){return}if(a===raw)return;
@@ -3766,31 +3797,70 @@ function repaint(){if(today()!==day){day=today();stale=true}if(!stale)return;
   if(v==='play'||!$('sheet').hidden||[...$('v-'+v).querySelectorAll('.idet,.open,details[open],#bkBox>*')].some(e=>e.offsetParent))return;
   const a=document.activeElement,q=a&&a.closest('.view')?a.id?'#'+a.id:Object.entries(a.dataset).map(([k,x])=>`[data-${k}="${x}"]`).join(''):'';
   redo();DRAW[v]();if(q&&!a.isConnected)$('v-'+v).querySelector(q)?.focus({preventScroll:true})}
-function route(){
-  leaving=false;KEYH=null;clearInterval(tick);const v=view();let y=0;
-  if(v!=='play'&&SES){SES.keep&&SES.keep();if(SES.from===v)y=SES.y;SES=null}
+function paint(v,s){
+  leaving=false;KEYH=null;clearInterval(tick);at=v;if(s&&s.v!==v)s=null;
+  if(v!=='play'&&SES){SES.keep&&SES.keep();SES=null}
+  if(s&&PILL[v]&&s.p&&st[PILL[v]]!==s.p){st[PILL[v]]=s.p;save()}
   if(stale&&v!=='play')redo();
-  if(!$('sheet').hidden)$('sheet').hidden=true;
+  $('sheet').hidden=true;
   for(const x of VIEWS){$('v-'+x).hidden=x!==v;if(x!==v&&x!=='ref')$('v-'+x).innerHTML=''}
   document.body.classList.toggle('focus',v==='play');
   for(const a of $('tabs').children)a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  DRAW[v]();scrollTo(0,y);
+  if(s&&v==='ref'){$('lQ').value=s.q;CKS.forEach((i,k)=>{const e=$(i);if(e.checked!==s.ck[k]){e.checked=s.ck[k];e.onchange({target:e})}})}
+  DRAW[v]();if(s)revive(v,s);scrollTo(0,s?s.y:0);foot();
 }
-addEventListener('hashchange',route);
-const back=()=>{if(document.visibilityState==='visible'){fresh();repaint();cloud()}else if(SES&&SES.keep)SES.keep()};
-addEventListener('pagehide',()=>{if(SES&&SES.keep)SES.keep()});
+/* 되살릴 것이 없는 칸: 이미 닫힌 창, 끝났거나 새로고침으로 사라진 공부 화면 */
+const ghost=s=>!!s.sheet||view()==='play'&&!SES&&!(s.t==='mock'&&mockGet());
+function land(){
+  const s=history.state,was=cur;leaving=false;if(s&&s.k===cur.k)return;keepShot();
+  if(s&&s.k&&s.n&&ghost(s)){if(s.n<was.n)cur=s;history.back();return}
+  if(s&&was.sheet&&s.k===was.on){hideSheet();cur=s;foot();return}
+  if(s&&s.k)cur=s;else{cur={k:newK(),n:was.n+1};history.replaceState(cur,'')} // 주소를 직접 고친 때
+  paint(view(),shots[cur.k]);
+}
+addEventListener('popstate',land);addEventListener('hashchange',()=>{if(!(history.state&&history.state.k))land()});
+function start(){
+  history.scrollRestoration='manual';const h=history.state||{};cur=h.k?h:{...h,k:newK(),n:0};
+  const v=view(),dead=ghost(cur),to=v==='play'&&!(cur.t==='mock'&&mockGet())?HOME[cur.from]?cur.from:'today':v;
+  if(dead&&!cur.n)cur={k:newK(),n:0};
+  history.replaceState(cur,'',dead&&!cur.n?'#'+to:undefined);
+  paint(to,shots[cur.sheet?cur.on:cur.k]);if(dead&&cur.n)history.back();
+}
+
+/* 뒤로 · 맨 위로. 아래로 24px 넘게 내리면 숨고, 12px 올리거나 맨 위 · 맨 아래에 닿거나 화면을 옮기면 나온다 */
+let turn=0,tall=innerHeight,wide=innerWidth;
+function foot(){turn=scrollY;$('fab').classList.remove('off');fabs()}
+function fabs(){$('fBack').hidden=(cur.sheet?cur.n-1:cur.n)<1;$('fTop').hidden=scrollY<=300}
+addEventListener('scroll',()=>{
+  const y=scrollY,c=$('fab').classList,off=c.contains('off');
+  if(y<=0||y>=document.documentElement.scrollHeight-innerHeight-2){c.remove('off');turn=y}
+  else if(off?y>turn:y<turn)turn=y;
+  else if(off?turn-y>=12:y-turn>24){c.toggle('off');turn=y}
+  fabs()},{passive:true});
+$('fBack').onclick=goBack;
+$('fTop').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+/* 아래 메뉴의 높이를 재고, 글자판이 올라와 있으면 숨긴다 */
+function dockFab(){
+  if(innerWidth!==wide){wide=innerWidth;tall=innerHeight}tall=Math.max(tall,innerHeight);
+  const a=document.activeElement,t=$('tabs'),f=$('fab');
+  f.classList.toggle('kb',tall-innerHeight>150&&!!a&&a.matches('input:not([type=checkbox]),textarea'));
+  f.style.setProperty('--tb',getComputedStyle(t).position==='fixed'?t.offsetHeight+'px':'env(safe-area-inset-bottom)')}
+new ResizeObserver(dockFab).observe($('tabs'));addEventListener('resize',dockFab);
+const back=()=>{if(document.visibilityState==='visible'){fresh();repaint();cloud()}else{if(SES&&SES.keep)SES.keep();keepShot()}};
+addEventListener('pagehide',()=>{if(SES&&SES.keep)SES.keep();keepShot()});
 document.addEventListener('visibilitychange',back);addEventListener('pageshow',e=>{if(e.persisted)back()});setInterval(back,60000);
 addEventListener('storage',e=>{if(!e.key||e.key===KEY)fresh()});
 addEventListener('pointerdown',()=>{press=Date.now()},true);
 document.addEventListener('click',e=>{
+  const h=e.target.closest('a[href^="#"]');if(h&&VIEWS.includes(h.hash.slice(1))&&!(e.ctrlKey||e.metaKey||e.shiftKey)){e.preventDefault();const v=h.hash.slice(1);if(v!==at)go(v);return}
   const l=e.target.closest('[data-les]');if(l){openLesson(+l.dataset.les);return}
   if(e.target.closest('[data-review]')){startSession({type:'review',run:runReview});return}
   const mo=e.target.closest('[data-mock]');if(mo){startMock(mo.dataset.mock==='go');return}
   const d=e.target.closest('[data-dr]');if(d){const k=d.dataset.dr;startSession({type:'drill',run(){runDrill(k)}});return}
-  if(e.target.closest('[data-wrong]')){st.ps='wrong';save();go('practice');return}
+  if(e.target.closest('[data-wrong]')){go('practice',()=>{st.ps='wrong';save()});return}
   if(e.target.closest('.idet'))return;
-  const s=e.target.closest('[data-sheet]');if(s){toggleDetail(s,charDetail(s.dataset.sheet,s.dataset.hun==='1'));return}
-  const w=e.target.closest('[data-word]');if(w){toggleDetail(w,wordDetail(w.dataset.word,w.dataset.ctx||''));return}
+  const s=e.target.closest('[data-sheet]');if(s){toggleDetail(s,detailOf(s));return}
+  const w=e.target.closest('[data-word]');if(w){toggleDetail(w,detailOf(w));return}
   const o=e.target.closest('[data-open]');if(o)o.classList.toggle('open');
 });
 document.addEventListener('keydown',e=>{
@@ -3803,7 +3873,7 @@ function cloud(){let s={m:'off',n:0};try{if(window.P27state)s=P27state();else{co
   const c=$('cloud'),t={off:'기기 연결, 연결 안 됨',ok:'기기 연결, 모두 저장됨',wait:'기기 연결, '+(s.n?`저장 대기 ${s.n}개`:'연결 끊김')}[s.m];if(c.getAttribute('aria-label')===t)return;c.setAttribute('aria-label',t);c.dataset.s=s.m;
   c.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 18.5h9a4.3 4.3 0 0 0 .6-8.56A5.6 5.6 0 0 0 6.5 9.9a4.35 4.35 0 0 0 1.1 8.6Z${{off:'M4 4.5l16 16',ok:'m2.1-4.7 1.7 1.7 3.2-3.4',wait:'m4.4-1.9v-4.6m-2 2 2-2 2 2'}[s.m]}"/></svg>${s.m==='off'?'<span>연결</span>':''}`}
 addEventListener('p27',cloud);addEventListener('load',cloud);
-cloud();redo();route();
+cloud();redo();start();
 }
 </script>
 <!-- 기록을 모든 기기에서 같게 (2027 계획에 연결한 기기에서만) -->
