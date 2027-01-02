@@ -48,9 +48,14 @@ svg.it{fill:currentColor;stroke:none}
 .tabs [aria-current]{color:var(--ink);font-weight:700}
 /* 저장소와 이어져 있지 않으면 설정에 점 */
 body:not([data-net=ok]) #setTab::after{content:"";position:absolute;left:calc(50% + 10px);top:8px;width:8px;height:8px;border-radius:50%;background:var(--hol)}
-main{padding:16px var(--gut) calc(84px + env(safe-area-inset-bottom))}
+main{padding:16px var(--gut) calc(138px + env(safe-area-inset-bottom))}
 /* 글자판이 올라와 화면이 낮아졌을 때는 메뉴를 감춘다 */
 @media(max-height:520px){body:has(main :is(textarea,input):focus) .tabs{display:none}}
+
+/* 뒤로 · 맨 위로: 내용의 오른쪽 끝, 아래 메뉴(62px)보다 16px 위. 창(.sheet)보다 아래에 깔리고, 글을 적는 동안에는 감춘다 */
+.fab{position:fixed;inset:auto 0 calc(78px + env(safe-area-inset-bottom));z-index:9;display:flex;justify-content:flex-end;gap:8px;margin:0 auto;padding:0 var(--gut);pointer-events:none;transition:opacity .2s,visibility .2s}
+.fab button{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;background:var(--sf);color:var(--ink);pointer-events:auto}
+.fab.off{opacity:0;visibility:hidden}body:has(main :is(textarea,input):focus) .fab{display:none}
 
 /* 칸 */
 .card{padding:16px;border-radius:16px;background:var(--sf)}
@@ -94,7 +99,7 @@ h2>span:first-child{white-space:nowrap}
 .hd p,.ev{color:var(--mute);font-size:var(--fs-s)}.hd b{color:var(--now)}
 .tdo{padding-block:8px}
 /* 세로 카드(.tq): 항목마다 한 장. 카드가 길어져도 그림 · 이름 · 체크가 가운데 모이고 남는 높이는 위아래 여백이 된다. 이름과 체크의 줄을 옆 카드와 같이 써서(subgrid) 이름이 두 줄이 되어도 체크의 높이가 같다
-   한 줄(.tq)마다 폭을 꽉 채운다. --c: 체크 동그라미의 지름, --i: 그림의 크기, --n: 그 줄에 놓는 수 */
+   한 줄(.tq)마다 폭을 꽉 채우되, 마지막 줄은 오른쪽 끝에 '뒤로' 버튼이 놓일 한 칸을 비운다(버튼이 체크를 가리지 않게. 마지막 줄까지 네 장이면 카드 아래를 비운다). --c: 체크 동그라미의 지름, --i: 그림의 크기, --n: 그 줄에 놓는 수 */
 .tqs{--gap:8px;display:grid;grid-auto-rows:1fr;gap:var(--gap)}
 .tq{container-type:inline-size;display:grid;grid-template:minmax(4px,1fr) auto auto minmax(4px,1fr)/repeat(var(--n),minmax(0,1fr));column-gap:var(--gap)}
 .tq .r{--c:clamp(40px,min(6.2svh,(100cqi - 32px)*.156),56px);--i:clamp(24px,4.2svh,36px);display:grid;grid-row:1/-1;grid-template-rows:subgrid;justify-items:center;border-radius:12px;background:var(--sf)}
@@ -111,6 +116,8 @@ h2>span:first-child{white-space:nowrap}
 .tq :is(.on,.rest,.off) .it{opacity:.14}.tq :is(.rest,.off) .ck i{box-shadow:none;background:var(--sf2);opacity:.6}
 .rest .nm{font-weight:400;color:var(--mute)}.rest .ck i svg{opacity:0}
 .ad{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;color:var(--mute)}.ad svg{width:24px;height:24px;padding:2px}
+
+@media(max-width:599px){.one:has(.tq:last-child>.r:nth-child(4)){padding-bottom:46px}}
 
 /* 기록 */
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;padding:4px;border-radius:12px;background:var(--sf)}.panel .seg{background:var(--sf2)}
@@ -236,7 +243,7 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
 .del{min-width:44px;min-height:44px;color:var(--hol);font-weight:700;text-align:center}
 .nin{display:flex;align-items:center;gap:8px}.nin b{flex:none}
 
-@media(hover:hover){.nm:is(a,button):hover>span{text-decoration:underline;text-underline-offset:4px}.ib:not(:disabled):hover,.dc:hover,.dh:hover,.lc:hover,.hb:not(:disabled):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}.step button:not(:disabled):hover{background:color-mix(in srgb,currentColor 10%,transparent)}.ck:not(:disabled):hover i{outline:2px solid var(--ring);outline-offset:1px}.ad:hover{color:var(--ink)}}
+@media(hover:hover){.fab button:hover{background:color-mix(in srgb,var(--ink) 8%,var(--sf))}.nm:is(a,button):hover>span{text-decoration:underline;text-underline-offset:4px}.ib:not(:disabled):hover,.dc:hover,.dh:hover,.lc:hover,.hb:not(:disabled):hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}.step button:not(:disabled):hover{background:color-mix(in srgb,currentColor 10%,transparent)}.ck:not(:disabled):hover i{outline:2px solid var(--ring);outline-offset:1px}.ad:hover{color:var(--ink)}}
 @media(max-width:799px){.year>div{display:contents}.year :is([data-d=exam],[data-d=hol]){order:1}}
 @media(max-width:379px){.panel{padding:16px 16px 0}.act{margin:24px -16px 0;padding-inline:16px}.its{column-gap:16px}}
 @media(max-width:359px){.wt tr>:first-child,.yr tr>:first-child{width:80px}.nmi{gap:4px}.nmi .it{width:16px;height:16px}}
@@ -245,7 +252,8 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
 @media(min-width:600px){.wt tr>:first-child,.yr tr>:first-child{width:108px}.yc{grid-template-columns:repeat(6,minmax(0,1fr))}.pics{grid-template-columns:repeat(8,minmax(0,1fr))}}
 @media(min-width:700px){.sheet{place-items:center}.panel{border-radius:16px}}
 @media(min-width:800px){
-  main{max-width:1328px;margin:0 auto;padding:24px 32px calc(84px + env(safe-area-inset-bottom))}
+  main{max-width:1328px;margin:0 auto;padding:24px 32px calc(138px + env(safe-area-inset-bottom))}
+  .fab{max-width:1328px;padding:0 32px}
   .card,details.card>summary+.dbody{padding-inline:24px}.card{padding-block:24px}.tdo{padding-block:12px}summary{padding-inline:24px}
   .now,.one{gap:24px}.one{--use:calc(108px + env(safe-area-inset-bottom))}.tqs{--gap:12px}.tq .r{--c:clamp(44px,5.6svh,80px);--i:clamp(28px,4svh,56px)}.tq .nm{font-size:var(--fs-l)}.tq .ck i:not(.sm){font-size:calc(var(--c)*.36)}
   .top{gap:24px;margin:0;padding:24px 32px;border:2px solid var(--rule);border-radius:16px}.top .hd{justify-content:flex-start;gap:16px}
@@ -320,6 +328,7 @@ summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;bor
   <section id="v-plan" aria-label="1년 일정" hidden></section>
   <section id="v-set" aria-label="설정" hidden></section>
 </main>
+<div class="fab" id="fab"><button id="fBack" type="button" aria-label="뒤로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button><button id="fTop" type="button" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14M12 21V9M6 15l6-6 6 6"/></svg></button></div>
 <div class="sheet" id="sheet" hidden><div class="panel" id="panel" role="dialog" aria-modal="true"></div></div>
 <script>
 {
@@ -602,7 +611,7 @@ function drawToday(){
   // 할 일: 밀린 것 → 오늘과 7일 안의 것 → 날짜 없는 것 → 이달 할 일 → 오늘 마친 것
   const mine=listOf('to').filter(t=>t.f?t.f===k:!t.d||t.d<=plus(k,7)).sort((a,b)=>!!a.f-!!b.f||((a.d||'9')<(b.d||'9')?-1:(a.d||'9')>(b.d||'9')?1:a.id<b.id?-1:1)),td=[...mine.filter(t=>!t.f),...todoNow(o),...mine.filter(t=>t.f)];
   $('v-today').innerHTML=`${canStore?'':'<p class="note">체크 저장 안 됨 · GitHub 주소에서 열기</p>'}<div class="now">
-  <div class="one">${hero(o)}${L.length?`<section class="tqs" aria-label="항목">${inRows(L).map(x=>`<div class="tq" style="--n:${Math.max(x.length,2)}">${x.join('')}</div>`).join('')}</section>`:''}</div>
+  <div class="one">${hero(o)}${L.length?`<section class="tqs" aria-label="항목">${inRows(L).map((x,i,A)=>`<div class="tq" style="--n:${i<A.length-1?Math.max(x.length,2):Math.min(x.length+1,4)}">${x.join('')}</div>`).join('')}</section>`:''}</div>
   <section class="card tdo" aria-label="할 일">${todoRows(td,k)}<button class="ad" data-add="to" aria-label="할 일 추가">${IC.plus}<span>할 일</span></button></section></div>`;
 }
 
@@ -732,24 +741,26 @@ function drawSet(){if(!$('itBox'))$('v-set').innerHTML=`<div class="set"><div>${
     <details class="card" id="bk"><summary>백업</summary><div class="dbody"><div class="two"><button class="btn" data-x="bout">백업 코드 만들기</button><button class="btn" data-x="bin">코드로 불러오기</button></div><div id="bkBox"></div></div></details></div></div>`;
   $('itBox').innerHTML=itemsHTML();if(!$('lkBox').firstChild)drawLink();paint()}
 
-/* 아래에서 올라오는 창. 창 위에 창을 열 수 있고, 뒤로 가기나 닫기로 하나씩 닫힌다. {fn: 그리기, name, foc: 돌아갈 자리, form: 적는 창} */
-const sheets=[],top=()=>sheets[sheets.length-1];
+/* 아래에서 올라오는 창. 창 위에 창을 열 수 있고, 뒤로 가기나 닫기로 하나씩 닫힌다. 창 하나가 방문 기록 한 칸이다.
+   sheets: {t: 창의 종류, k: 그 창의 칸, on: 그 창을 연 칸, y: 읽던 자리, foc: 돌아갈 자리} · edit: 적는 창(바깥을 눌러도 닫히지 않는다) */
+const SHEET={day:{fn:()=>dayHTML(),name:()=>'그날'},find:{fn:()=>findHTML(),name:()=>'찾기',edit:1},form:{fn:()=>formHTML(),name:()=>NAMES[F.kind]||'기록',edit:1}};
+let sheets=[];const top=()=>sheets[sheets.length-1];
 const X='<button type="button" class="btn" id="sX">닫기</button>';
-function renderSheet(){const s=top();$('panel').innerHTML=s.fn();$('panel').setAttribute('aria-label',s.name);if($('sX'))$('sX').onclick=()=>closeSheet()}
-function openSheet(fn,name,form){sheets.push({fn,name,form,foc:document.activeElement});history.pushState({sheet:sheets.length},'');$('sheet').hidden=false;renderSheet();$('panel').scrollTop=0;
-  const i=form&&$('panel').querySelector('[data-first]');(i||$('sX')).focus({preventScroll:!i})}
-let closing=false; // 두 번 눌러도 한 번만
-const closeSheet=()=>{if(sheets.length&&!closing){closing=true;history.back()}};
-addEventListener('popstate',()=>{closing=false;const n=(history.state&&history.state.sheet)||0;if(sheets.length<=n)return;let s;while(sheets.length>n)s=sheets.pop();
-  if(sheets.length){draw();renderSheet();const f=s.foc&&s.foc.isConnected?s.foc:back(s.foc,$('panel'));(f||$('sX')).focus({preventScroll:true});return}
-  $('sheet').hidden=true;$('panel').innerHTML='';draw();const f=s.foc&&s.foc.isConnected?s.foc:back(s.foc,document);f&&f.focus({preventScroll:true})});
-$('sheet').onclick=e=>{if(e.target.id==='sheet'&&!top().form)closeSheet()};
+function renderSheet(){const d=SHEET[top().t];$('panel').innerHTML=d.fn();$('panel').setAttribute('aria-label',d.name());if($('sX'))$('sX').onclick=()=>closeSheet()}
+function openSheet(t){const on=cell.k,foc=document.activeElement;step(undefined,{s:t});sheets.push({t,k:cell.k,on,y:0,foc});$('sheet').hidden=false;renderSheet();$('panel').scrollTop=0;
+  const i=SHEET[t].edit&&$('panel').querySelector('[data-first]');(i||$('sX')).focus({preventScroll:!i})}
+const closeSheet=()=>{if(sheets.length)goBack()};
+// 위의 창을 닫고 n개만 남긴다
+function dropSheets(n){let s;while(sheets.length>n)s=sheets.pop();draw();
+  if(n){renderSheet();$('panel').scrollTop=top().y}else{$('sheet').hidden=true;$('panel').innerHTML=''}
+  const f=s.foc&&s.foc.isConnected?s.foc:back(s.foc,n?$('panel'):document);(f||(n?$('sX'):null))?.focus({preventScroll:true})}
+$('sheet').onclick=e=>{if(e.target.id==='sheet'&&!SHEET[top().t].edit)closeSheet()};
 // 다시 그려 사라진 단추 대신 같은 이름의 새 단추
 const back=(e,box)=>{if(!e||!e.dataset)return null;if(e.id)return $(e.id);const s=Object.entries(e.dataset).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join('');return s?box.querySelector(s):null};
 
 /* 그날 창: 항목(제목 없이 두 줄) → 할 일 → 취미 */
 let dayS='';
-function openDay(k){dayS=k;openSheet(dayHTML,'그날')}
+function openDay(k){dayS=k;openSheet('day')}
 function dayHTML(){const o=BY[dayS],k=o.k,fu=k>nowKey(),by=hanjaBy(),x=exOf(o),tags=[...(x?[x.name]:[]),...evs(o).map(e=>e[1])],lo=logsOn(k);
   const R=r=>line(r,k,{url:'',dis:fu,rest:!store(r.k)[k]&&isRest(r,o),dt:QUIZ.includes(r.k)&&r.k!=='v'?scoreTx(r.k,k):itemTx(r,o,by)});
   const td=[...TODOS.filter(t=>t.at===k&&!t.ex&&!st.off[t.k]),...listOf('to').filter(t=>t.d===k||!t.d&&t.f===k)],
@@ -783,7 +794,7 @@ const FORM={
 const NAMES={to:'할 일',it:'항목'};
 function formHTML(){const K=F.kind,ed=K==='nu'?store(F.id)[F.k]:F.id&&(K!=='it'||F.id[0]==='z');
   return`<form id="fm" autocomplete="off"><div class="fh"><h2 class="pt">${K==='nu'?esc(itemOf(F.id).name):NAMES[K]+(F.id?'':' 추가')}</h2>${ed?'<button type="button" class="del" data-x="del">삭제</button>':''}</div><div class="card frm">${FORM[K]()}</div><div class="act two">${X}<button class="btn pri">저장</button></div></form>`}
-function openForm(f){F=f;openSheet(formHTML,NAMES[f.kind]||'기록',1)}
+function openForm(f){F=f;openSheet('form')}
 const lastOf=g=>(group(g).filter(r=>!r.old).pop()||{k:''}).k;
 function editIt(k){const r=itemOf(k),g=ruleAt(r,'9'),L=group(grp(r)).filter(x=>!x.old),i=L.indexOf(r),a=i>0?L[i-1].k:'';
   return{kind:'it',id:k,n:r.name,i:r.pic,u:r.own?r.url:'',fix:r.fix,p:r.top?'1':'',g:g==='c'||g[0]==='w'?'w':g==='n'?'n':'d',wd:g[0]==='w'?g.slice(1):'12345',c:goal(k),v:r.num?'1':'',m:r.unit,s:r.sum?'1':'',a,was:a}}
@@ -806,7 +817,7 @@ function delForm(){const K=F.kind;fresh();
   if(K==='it')for(const o of[ad.it,st.d,st.wk,st.off,st.qa])delete o[F.id];else delete ad[K][F.id];save();closeSheet()}
 // 적는 대로 F에
 document.addEventListener('input',e=>{const t=e.target;if(t.dataset.f&&F)F[t.dataset.f]=t.value;else if(t.id==='fq'){fq=t.value;$('fr').innerHTML=foundHTML()}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fm'&&!closing)saveForm()});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='fm'&&!leaving)saveForm()});
 
 /* 찾기: 할 일 · 시험 · 공휴일 · 다른 사이트의 기록 */
 let fq='';
@@ -845,13 +856,13 @@ const TAP={
   add({add,k}){openForm(add==='it'?{kind:'it',id:'',n:'',i:'star',u:'',p:'',g:'w',wd:'12345',c:1,v:'',m:'',s:'',a:lastOf('d')}:{kind:'to',id:'',n:'',d:k||''})},
   te({te}){const o=J(ad.to[te]||'');if(o.n)openForm({kind:'to',d:'',...o,id:te})},
   it({it}){openForm(editIt(it))},
-  find(){fq='';openSheet(findHTML,'찾기',1)},
-  part({part:p}){part=p;refresh(`[data-part="${p}"]`)},
+  find(){fq='';openSheet('find')},
+  part({part:p}){if(p===part)return;step();part=p;refresh(`[data-part="${p}"]`);foot()},
   wk({wk:n}){moveWeek(+n);refocus(`[data-wk="${n}"]`)},
   mo({mo:n}){moveMonth(+n);refocus(`[data-mo="${n}"]`)},
   // 고르면 달력이 보이게 올라간다
-  mi({mi}){moI=+mi;part='m';refresh('[data-part="m"]');scrollTo(0,0)},
-  fl({fl}){fil=fil===fl?'':fl;refresh(`[data-fl="${fl}"]:not(.chip)`);const c=$('v-cal').querySelector('.moc');if(fil&&c.getBoundingClientRect().top<0)c.scrollIntoView()},
+  mi({mi}){step();moI=+mi;part='m';refresh('[data-part="m"]');scrollTo(0,0);foot()},
+  fl({fl}){step();fil=fil===fl?'':fl;refresh(`[data-fl="${fl}"]:not(.chip)`);const c=$('v-cal').querySelector('.moc');if(fil&&c.getBoundingClientRect().top<0)c.scrollIntoView();foot()},
   // 적는 창 안
   sg({sg,v}){const was=formG();F[sg]=v;if(formG()!==was)F.a=slot();hold();refresh(`[data-sg="${sg}"][data-v="${v}"]`)},
   wd({wd}){F.wd=F.wd.includes(wd)?(F.wd.length>1?F.wd.replace(wd,''):F.wd):F.wd+wd;hold();refresh(`[data-wd="${wd}"]`)},
@@ -915,7 +926,7 @@ async function talk(all,bye){
 let late=false;
 function repaint(){const w=press+400-Date.now();if(w>0&&w<=400){setTimeout(repaint,w);return}
   if(typing()){late=true;return}late=false;tally();
-  if(sheets.length){draw();if(top().form)return}const a=document.activeElement;
+  if(sheets.length){draw();if(SHEET[top().t].edit)return}const a=document.activeElement;
   refresh(!a||a===document.body?'':a.id?'#'+a.id:Object.entries(a.dataset).map(([k,v])=>`[data-${k}="${CSS.escape(v)}"]`).join(''))}
 addEventListener('focusout',()=>setTimeout(()=>{if(late&&!typing())repaint()},0));
 function join(k){if(cl.key!==k){gave={};qz={rev:0,d:{},n:QUIZ.length};put(QKEY,'')}cl={...loadCl({}),key:k,dev:cl.dev||(Math.random().toString(36)+'000000').slice(2,8),q:cl.key===k?cl.q:{}};net=true;keep();paint();talk(1)}
@@ -968,16 +979,57 @@ const cur=()=>VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'tod
 // 휴대폰 위쪽 막대의 색: 기록은 머리와, 나머지는 바탕과 같게
 const tint=()=>document.querySelectorAll('[name=theme-color]').forEach(m=>{m.content=cur()==='cal'&&!wide.matches?m.dataset.top:m.dataset.bg});
 function draw(){DRAW[cur()]()}
-function route(){const v=cur();for(const x of VIEWS){const s=$('v-'+x);s.hidden=x!==v;if(x!==v)s.textContent=''}
+/* 방문 기록 한 칸 = {k: 칸의 이름, n: 처음 화면에서 몇 번째, s: 창이면 그 종류}. 메뉴 · 알약(한 주 · 한 달 · 1년, 달력에서 골라 보기) · 창이 한 칸씩이다.
+   주와 달을 넘기는 것, 펼친 칸, 찾기에 적은 글, 위아래로 내리기, 설정의 스위치는 칸을 쌓지 않는다.
+   새 칸(step)은 사용자가 누른 순간에만 쌓고 popstate 안에서는 쌓지 않는다. 어기면 크롬이 이 사이트의 기록을 모두 건너뛰어 사이트가 닫힌다.
+   칸을 떠날 때 보던 모습(shots)을 적어 두고, 돌아오면 그대로 되살린다 */
+const SHOT='plan2027shots';
+let cell={k:0,n:0},at='today',shots={},leaving=0;try{shots=parse(sessionStorage.getItem(SHOT))}catch(e){}
+const newK=()=>Math.max(Date.now(),cell.k+1),folds=()=>[...$('v-'+at).querySelectorAll('details')],nameOf=d=>d.dataset.d||d.id;
+function keepShot(){if(sheets.length)top().y=$('panel').scrollTop;const ta=at==='set'&&$('bkTa');
+  shots[cell.k]={v:at,y:scrollY,part,wkA,moI,fil,op:folds().filter(d=>d.open).map(nameOf),bk:ta?ta.readOnly?['bout']:['bin',ta.value]:null,sh:sheets.map(({t,k,on,y})=>({t,k,on,y})),day:dayS,fq};
+  const ks=Object.keys(shots);if(ks.length>60)delete shots[ks[0]];
+  try{sessionStorage.setItem(SHOT,JSON.stringify(shots))}catch(e){}}
+function step(hash,x){keepShot();cell={k:newK(),n:cell.n+1,...x};history.pushState(cell,'',hash)}
+function goBack(){if(leaving)return;leaving=setTimeout(()=>{leaving=0},1000);history.back()} // 두 번 눌러도 한 번만
+// 화면을 그린다. o: 되살릴 모습
+function show(v,o){at=v;if(o&&o.v!==v)o=null;sheets=[];$('sheet').hidden=true;$('panel').innerHTML='';
+  if(o)({part,wkA,moI,fil}=o);
+  for(const x of VIEWS){const e=$('v-'+x);e.hidden=x!==v;if(x!==v)e.textContent=''}
   for(const a of $('tabs').children)a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');
-  tint();draw();scrollTo(0,0)}
-addEventListener('hashchange',()=>{takeKey();route()});
+  tint();draw();
+  if(o){for(const d of folds())d.open=o.op.includes(nameOf(d));if(o.bk){LINK[o.bk[0]]();if(o.bk[0]==='bin'){$('bkTa').value=o.bk[1];$('bkTa').blur()}}}
+  scrollTo(0,o?o.y:0);
+  if(o&&cell.s&&!ghost(cell)){dayS=o.day;fq=o.fq;sheets=o.sh.map(x=>({...x,foc:null}));$('sheet').hidden=false;renderSheet();$('panel').scrollTop=top().y;$('sX').focus({preventScroll:true})}
+  foot()}
+// 되살리지 않는 칸: 적던 창(이미 저장했거나 지운 것일 수 있다)과 보던 모습이 남아 있지 않은 창
+const ghost=c=>c.s==='form'||!!c.s&&!(shots[c.k]&&shots[c.k].sh.length);
+function land(){clearTimeout(leaving);leaving=0;const c=history.state,was=cell;if(c&&c.k===was.k)return;keepShot();
+  if(!c||!c.k){takeKey();cell={k:newK(),n:was.n+1};history.replaceState(cell,'');show(cur());return} // 주소를 직접 고쳤거나 연결 주소를 연 때
+  if(ghost(c)){if(c.n<was.n)cell=c;history.back();return}
+  cell=c;const i=sheets.findIndex(x=>x.on===c.k);if(i>=0){dropSheets(i);foot()}else show(cur(),shots[c.k])}
+addEventListener('popstate',land);addEventListener('hashchange',()=>{if(!(history.state&&history.state.k))land()});
+function start(){history.scrollRestoration='manual';const c=history.state;cell=c&&c.k?c:{k:newK(),n:0};history.replaceState(cell,'');show(cur(),shots[cell.k]);if(ghost(cell)&&cell.n)history.back()}
+$('tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();const v=a.hash.slice(1);if(v!==at){step('#'+v);show(v)}});
+
+/* 뒤로 · 맨 위로. 아래로 24px 넘게 내리면 숨고, 12px 올리거나 맨 위 · 맨 아래에 닿거나 화면을 옮기면 나온다 */
+let turn=0;
+function fabs(){$('fBack').hidden=cell.n-sheets.length<1;$('fTop').hidden=scrollY<=300}
+function foot(){turn=scrollY;$('fab').classList.remove('off');fabs()}
+addEventListener('scroll',()=>{const y=scrollY,c=$('fab').classList,off=c.contains('off');
+  if(y<=0||y>=document.documentElement.scrollHeight-innerHeight-2){c.remove('off');turn=y}
+  else if(off?y>turn:y<turn)turn=y;
+  else if(off?turn-y>=12:y-turn>24){c.toggle('off');turn=y}
+  fabs()},{passive:true});
+$('fBack').onclick=goBack;
+$('fTop').onclick=()=>scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
 for(const q of[wide,big])q.addEventListener('change',()=>{tint();if(!typing())draw()});
 document.addEventListener('keydown',e=>{if(sheets.length&&e.key==='Escape')closeSheet()});
 // 다시 볼 때 · 다른 탭에서 바뀐 때 · 인터넷이 돌아온 때 · 1분마다. 저절로 체크는 연결한 기기면 저장소와 맞춘 뒤에(talk) 한다
 const linked=()=>cl.key&&!cl.bad,see=()=>document.visibilityState==='visible';
 const again=()=>{fresh();if(linked())talk();else autoCheck();tally();if(!sheets.length&&!typing())draw();paint();pull()};
-document.addEventListener('visibilitychange',()=>{if(see())again();else if(cnt(cl.q))talk(0,1)});
+document.addEventListener('visibilitychange',()=>{if(see())again();else{keepShot();if(cnt(cl.q))talk(0,1)}});
+addEventListener('pagehide',keepShot);
 addEventListener('pageshow',e=>{if(e.persisted)again()});
 addEventListener('online',()=>talk());
 addEventListener('storage',e=>{if([HANJA,...Object.values(QUIZ_LOG)].includes(e.key))again();else if((!e.key||[KEY,KEY2,CKEY].includes(e.key))&&fresh()){repaint();paint()}});
@@ -988,9 +1040,8 @@ async function pull(){if(pulling||Date.now()-lg.at<36e5)return;pulling=true;cons
   for(const l of LOGS)try{const seen=new Set;d[l.k]=(await Promise.all(l.src.map(text))).flatMap(l.read).filter(x=>isDay(x[0]||'')&&x[1]&&x[0]>=FIRST.k&&x[0]<=LAST.k&&!seen.has(x.join())&&seen.add(x.join())).map(x=>[x[0],String(x[1]).slice(0,80)])}catch(e){ok=false;d[l.k]=lg.d[l.k]||[]}
   const was=JSON.stringify(lg.d);lg={at:ok?Date.now():lg.at,d};put(LKEY,JSON.stringify(lg));pulling=false;if(JSON.stringify(d)!==was)repaint()}
 
-if(history.state&&history.state.sheet)history.replaceState(null,'');
 const came=takeKey();if(!linked())autoCheck();tally();
-route();paint();if(!came)talk(1);setTimeout(pull,300);
+start();paint();if(!came)talk(1);setTimeout(pull,300);
 }
 </script>
 </body>
